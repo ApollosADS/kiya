@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Rôles et audit — KIYA Control</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-flow.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-control.js" defer></script>
+</head>
+<body class="k-root" data-control="audit" data-orders-url="../admin-orders/GestionCommandes.html" data-dispatch-url="../admin-dispatch/DashboardAdminDispatch.html">
+  <div class="k-admin">
+    <aside class="k-admin__side" aria-label="Menu KIYA Control">
+      <div class="k-admin__brand"><span class="k-wordmark">KIYA</span><span class="k-role">Control</span></div>
+      <nav class="k-admin__nav" aria-label="Navigation administration">
+        <span class="k-admin__navlabel">Pilotage</span>
+        <a href="../admin-overview/VueEnsemble.html"><i data-k-icon="layout-grid"></i>Vue d’ensemble</a>
+        <a href="../admin-dispatch/DashboardAdminDispatch.html"><i data-k-icon="map"></i>Supervision<span class="k-count" data-control-notifications hidden></span></a>
+        <a href="../admin-orders/GestionCommandes.html"><i data-k-icon="package"></i>Commandes</a>
+        <span class="k-admin__navlabel">Personnes</span>
+        <a href="../admin-couriers/GestionLivreurs.html"><i data-k-icon="bike"></i>Livreurs</a>
+        <a href="../admin-clients/GestionClients.html"><i data-k-icon="users"></i>Clients</a>
+        <a href="../admin-partners-finance/PartenairesEtFinances.html"><i data-k-icon="store"></i>Partenaires et finances</a>
+        <span class="k-admin__navlabel">Finance</span>
+        <a href="../admin-payments/PaiementsRemboursements.html"><i data-k-icon="wallet"></i>Paiements</a>
+        <a href="../admin-reports/RapportsExport.html"><i data-k-icon="chart-column"></i>Rapports et export</a>
+        <span class="k-admin__navlabel">Système</span>
+        <a href="../admin-roles-audit/RolesEtAudit.html" aria-current="page"><i data-k-icon="shield-check"></i>Rôles et audit</a>
+        <a href="../admin-settings/Parametres.html"><i data-k-icon="settings"></i>Paramètres</a>
+      </nav>
+      <div class="k-admin__user">
+        <span class="k-avatar" aria-hidden="true">AB</span>
+        <div style="min-width:0"><div class="k-label k-truncate">Adjovi Béatrice</div><div class="k-caption k-truncate">Dispatcher · chargée clientèle</div></div>
+      </div>
+    </aside>
+
+    <div style="min-width:0;display:flex;flex-direction:column">
+      <header class="k-admin__top">
+        <div><h1 class="k-h2">Rôles et audit</h1><p class="k-caption">Journal des opérations, délais et permissions</p></div>
+
+        <div class="k-admin__actions">
+          <a class="k-badge k-badge--outline" href="../admin-roles-audit/RolesEtAudit.html#clock-heading" style="text-decoration:none"><i data-k-icon="clock"></i>Horloge de démonstration</a>
+          <button class="k-btn k-btn--sm" type="button" data-control-refresh><i data-k-icon="refresh-cw" class="k-icon--sm"></i>Actualiser</button>
+          <a class="k-btn k-btn--icon k-btn--ghost k-has-count" href="../admin-orders/GestionCommandes.html" aria-label="Dossiers à traiter"><i data-k-icon="bell"></i><span class="k-count" data-control-notifications hidden></span></a>
+        </div>
+      </header>
+
+      <main id="main" class="k-admin__main" tabindex="-1">
+        <div id="control-error" class="k-alert k-alert--error" role="alert" hidden><i data-k-icon="circle-alert"></i><div></div></div>
+        <div class="k-admin__grid">
+          <section class="k-card k-stack k-span-5" style="--k-gap:14px" aria-labelledby="clock-heading">
+            <div class="k-panel-head"><h2 id="clock-heading" class="k-h3">Horloge de démonstration</h2><span class="k-badge k-badge--outline"><i data-k-icon="clock"></i><span id="clock-now">Temps simulé</span></span></div>
+            <p class="k-body-sm">Avancez le temps simulé pour tester les relances. La confirmation du destinataire garde son état.</p>
+            <form id="clock-form" class="k-row" style="--k-gap:8px;flex-wrap:wrap" aria-labelledby="clock-heading">
+              <button class="k-btn k-btn--sm" type="submit" value="30" disabled>+ 30 min</button>
+              <button class="k-btn k-btn--sm" type="submit" value="120" disabled>+ 2 h</button>
+              <button class="k-btn k-btn--sm" type="submit" value="1440" disabled>+ 24 h</button>
+            </form>
+            <p id="clock-status" class="k-status-line" role="status"></p>
+          </section>
+
+          <details class="k-collapsible k-span-7">
+            <summary><span class="k-item__icon k-item__icon--accent"><i data-k-icon="sliders"></i></span><span id="timing-heading">Délais de validation et de relance<small>Une relance ne confirme jamais la réception</small></span></summary>
+            <div class="k-collapsible__body">
+              <form id="settings-form" class="k-stack" style="--k-gap:18px">
+                <fieldset style="border:0;padding:0;margin:0"><legend class="k-label" style="margin-bottom:10px">Sur le terrain, depuis l’arrivée (secondes)</legend>
+                  <div class="k-field-grid">
+                    <div class="k-field"><label for="s1">Tentative normale</label><input id="s1" class="k-input" type="number" name="normalSeconds" min="1" max="86400" step="1" value="60" required></div>
+                    <div class="k-field"><label for="s2">Tentative alternative</label><input id="s2" class="k-input" type="number" name="alternativeSeconds" min="1" max="86400" step="1" value="120" required></div>
+                    <div class="k-field"><label for="s3">Relevé de preuves</label><input id="s3" class="k-input" type="number" name="releaseSeconds" min="1" max="86400" step="1" value="180" required></div>
+                  </div>
+                </fieldset>
+                <fieldset style="border:0;padding:0;margin:0"><legend class="k-label" style="margin-bottom:10px">Après déclaration de remise (minutes)</legend>
+                  <div class="k-field-grid">
+                    <div class="k-field"><label for="s4">Première relance</label><input id="s4" class="k-input" type="number" name="reminderMinutes" min="1" max="43200" step="1" value="30" required></div>
+                    <div class="k-field"><label for="s5">Deuxième relance</label><input id="s5" class="k-input" type="number" name="retryMinutes" min="1" max="43200" step="1" value="120" required></div>
+                    <div class="k-field"><label for="s6">Transmission supervision</label><input id="s6" class="k-input" type="number" name="supervisionMinutes" min="1" max="43200" step="1" value="1440" required></div>
+                  </div>
+                </fieldset>
+                <div class="k-row" style="--k-gap:12px"><button class="k-btn k-btn--primary" type="submit" disabled><i data-k-icon="check"></i>Enregistrer les délais</button><p id="settings-status" class="k-status-line" role="status"></p></div>
+              </form>
+            </div>
+          </details>
+        </div>
+
+        <section id="audit" class="k-stack" style="--k-gap:12px;scroll-margin-top:96px" aria-labelledby="audit-heading">
+          <div class="k-panel-head">
+            <div><h2 id="audit-heading" class="k-h3">Journal d’audit horodaté</h2><p class="k-caption">Heure du Bénin · <span id="audit-count">0 événement</span> · lecture seule</p></div>
+            <div class="k-search" style="max-width:320px"><i data-k-icon="search"></i><input class="k-input" type="search" id="audit-search" aria-label="Filtrer par référence du dossier" placeholder="Référence du dossier…"></div>
+          </div>
+          <div class="k-table-wrap" tabindex="0" role="region" aria-labelledby="audit-heading" style="max-height:520px">
+            <table class="k-table">
+              <thead><tr><th scope="col">Horodatage</th><th scope="col">Référence</th><th scope="col">Auteur</th><th scope="col">Opération</th><th scope="col">Détail</th></tr></thead>
+              <tbody id="audit-list"><tr class="k-table__empty"><td colspan="5">Chargement…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="k-stack" style="--k-gap:12px" aria-labelledby="roles-heading">
+          <div class="k-panel-head"><h2 id="roles-heading" class="k-h3">Rôles et permissions</h2><span class="k-caption">Moindre privilège · consultable dans la maquette</span></div>
+          <div class="k-table-wrap">
+            <table class="k-table">
+              <thead><tr><th scope="col">Rôle</th><th scope="col">Périmètre autorisé</th><th scope="col"><span class="k-sr">Remarque</span></th></tr></thead>
+              <tbody>
+                <tr><td><span class="k-row" style="--k-gap:10px"><span class="k-item__icon"><i data-k-icon="shield-check"></i></span><b>Super administrateur</b></span></td><td class="k-wrap">Rôles, sécurité, opérations, rapports, audit</td><td></td></tr>
+                <tr aria-selected="true"><td><span class="k-row" style="--k-gap:10px"><span class="k-item__icon"><i data-k-icon="map"></i></span><b>Dispatcher / Chargé clientèle</b></span></td><td class="k-wrap">Commandes, carte opérationnelle et affectations</td><td><span class="k-badge k-badge--accepted"><i data-k-icon="user"></i>Votre rôle</span></td></tr>
+                <tr><td><span class="k-row" style="--k-gap:10px"><span class="k-item__icon"><i data-k-icon="store"></i></span><b>Responsable partenaires</b></span></td><td class="k-wrap">Fiches commerces, points de collecte</td><td></td></tr>
+                <tr><td><span class="k-row" style="--k-gap:10px"><span class="k-item__icon"><i data-k-icon="wallet"></i></span><b>Finance</b></span></td><td class="k-wrap">Paiements, factures, remboursements tracés</td><td></td></tr>
+                <tr><td><span class="k-row" style="--k-gap:10px"><span class="k-item__icon"><i data-k-icon="help-circle"></i></span><b>Support</b></span></td><td class="k-wrap">Dossiers clients/livreurs et réclamations</td><td></td></tr>
+                <tr><td><span class="k-row" style="--k-gap:10px"><span class="k-item__icon"><i data-k-icon="chart-column"></i></span><b>Lecture seule / Analyste</b></span></td><td class="k-wrap">Indicateurs et rapports autorisés</td><td></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="k-alert"><i data-k-icon="lock"></i><div>Chaque action de supervision est tracée avec son auteur, son horodatage et sa justification. Le journal ne peut pas être modifié depuis l’interface.</div></div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Caméra et GPS — KIYA Pro</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root k-device-page" data-screen="device-issues">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+        <header class="k-appbar">
+          <a class="k-btn k-btn--icon k-btn--ghost" href="../courier-qr-scan/ScanQRCode.html" aria-label="Retour"><i data-k-icon="arrow-left"></i></a>
+          <div class="k-appbar__title">Autorisations<span class="k-appbar__sub">Caméra et localisation</span></div>
+          
+        </header>
+        <main class="k-scroll" tabindex="-1">
+          <div class="k-content">
+            <div class="k-segmented" role="group" aria-label="Problème à résoudre" data-panels="dev"><button type="button" aria-pressed="true" data-panel="cam">Caméra refusée</button><button type="button" aria-pressed="false" data-panel="gps">GPS perdu</button></div>
+            <section class="k-stack" style="--k-gap:16px" data-panel-of="dev" data-panel-id="cam">
+              <div class="k-hero-state" style="padding-top:8px">
+                <span class="k-hero-state__art k-hero-state__art--error"><i data-k-icon="camera-off"></i></span>
+                <h1 class="k-h1">La caméra est bloquée</h1>
+                <p class="k-body">KIYA Pro a besoin de la caméra pour scanner les QR de retrait et de remise. Aucune photo n’est prise sans votre action.</p>
+              </div>
+              <section class="k-card k-stack" style="--k-gap:10px"><h2 class="k-h3">Pour l’autoriser</h2>
+                <ol class="k-permission__list">
+                  <li><span class="k-item__icon"><i data-k-icon="settings"></i></span><span>Ouvrez <b>Paramètres</b> sur votre téléphone</span></li>
+                  <li><span class="k-item__icon"><i data-k-icon="smartphone"></i></span><span>Touchez <b>Applications → KIYA Pro → Autorisations</b></span></li>
+                  <li><span class="k-item__icon"><i data-k-icon="camera"></i></span><span>Choisissez <b>Caméra → Autoriser</b></span></li>
+                </ol>
+              </section>
+              <div class="k-stack" style="--k-gap:8px">
+                <button class="k-btn k-btn--primary k-btn--lg k-btn--block" type="button" data-toast="Ouverture des paramètres simulée."><i data-k-icon="settings"></i>Ouvrir les paramètres</button>
+                <a class="k-btn k-btn--block" href="../courier-otp-fallback/CodeOTPSecours.html"><i data-k-icon="key-round"></i>Utiliser le code de réception</a>
+              </div>
+            </section>
+            <section class="k-stack" style="--k-gap:16px" data-panel-of="dev" data-panel-id="gps" hidden>
+              <div class="k-hero-state" style="padding-top:8px">
+                <span class="k-hero-state__art k-hero-state__art--wait k-pulse"><i data-k-icon="locate"></i></span>
+                <h1 class="k-h1">Signal GPS perdu</h1>
+                <p class="k-body">Dernière position connue il y a 2 min, près du carrefour de l’Étoile Rouge. Vous pouvez continuer : les étapes seront horodatées.</p>
+              </div>
+              <div class="k-card k-stack" style="--k-gap:4px"><dl class="k-dl"><div><dt>Précision</dt><dd>Aucune · recherche en cours</dd></div><div><dt>Dernière position</dt><dd>14:39 · Étoile Rouge</dd></div><div><dt>Mode</dt><dd>Hors zone couverte possible</dd></div></dl></div>
+              <section class="k-card k-stack" style="--k-gap:10px"><h2 class="k-h3">Essayez</h2>
+                <label class="k-check"><input type="checkbox"><span>Activer la localisation en mode « haute précision »</span></label>
+                <label class="k-check"><input type="checkbox"><span>S’arrêter quelques secondes à découvert</span></label>
+                <label class="k-check"><input type="checkbox"><span>Vérifier que le mode avion est désactivé</span></label>
+              </section>
+              <div class="k-stack" style="--k-gap:8px">
+                <button class="k-btn k-btn--primary k-btn--lg k-btn--block" type="button" data-toast="Position retrouvée · précision 8 m (simulation)."><i data-k-icon="refresh-cw"></i>Relancer la localisation</button>
+                <a class="k-btn k-btn--block" href="../courier-mission-navigation/NavigationMission.html"><i data-k-icon="navigation"></i>Continuer sans GPS</a>
+              </div>
+            </section>
+          </div>
+        </main>
+        <nav class="k-tabbar" aria-label="Navigation livreur">
+          <a class="k-tab" href="../courier-home/AccueilLivreur.html"><span class="k-tab__pill"><i data-k-icon="clipboard-list"></i></span>Missions</a>
+          <a class="k-tab" href="../courier-mission-navigation/NavigationMission.html"><span class="k-tab__pill"><i data-k-icon="navigation"></i></span>Mission</a>
+          <a class="k-tab" href="../courier-qr-scan/ScanQRCode.html" aria-current="page"><span class="k-tab__pill"><i data-k-icon="scan-line"></i></span>Scanner</a>
+          <a class="k-tab" href="../courier-earnings/Revenus.html"><span class="k-tab__pill"><i data-k-icon="wallet"></i></span>Revenus</a>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Pro · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

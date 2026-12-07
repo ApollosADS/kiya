@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Nouvelle livraison — KIYA Client</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-flow.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-client.js" defer></script>
+</head>
+<body class="k-root k-device-page">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+
+        <header class="k-appbar">
+          <a id="client-create-back" class="k-btn k-btn--icon k-btn--ghost" href="../client-home/AccueilClient.html" data-partner-url="../partner-home/AccueilPartenaire.html" aria-label="Retour"><i data-k-icon="arrow-left"></i></a>
+          <div class="k-appbar__title">Nouvelle livraison<span class="k-appbar__sub">Cotonou · Tarifs en FCFA</span></div>
+          <div class="k-appbar__end">
+            <button id="client-create-example" class="k-btn k-btn--sm k-btn--ghost" type="button" title="Remplir avec un exemple fictif"><i data-k-icon="sparkles" class="k-icon--sm"></i>Exemple</button>
+          </div>
+        </header>
+
+        <main class="k-scroll" data-client-view="create" tabindex="-1">
+          <div class="k-content" style="gap:20px">
+            <ol id="client-stepper" class="k-stepper" aria-label="Étapes de la commande">
+              <li class="k-step is-current" aria-current="step"><span>Itinéraire</span></li>
+              <li class="k-step"><span>Colis</span></li>
+              <li class="k-step"><span>Paiement</span></li>
+            </ol>
+
+            <div id="sender-context" class="k-alert k-alert--brand" hidden><i data-k-icon="store"></i><div><span class="k-alert__title">Envoi professionnel</span>Facturé sur le compte entreprise #ENT-084.</div></div>
+
+            <form id="client-delivery-form" method="post" class="k-stack" style="--k-gap:20px" novalidate>
+
+              <!-- Étape 1 · Itinéraire -->
+              <section class="k-step-panel k-stack" data-step="1" aria-labelledby="step1-title">
+                <h2 id="step1-title" class="k-h2">Où va le colis ?</h2>
+                <div class="k-card k-stack" style="--k-gap:16px">
+                  <div class="k-field">
+                    <div class="k-row k-row--between"><label for="delivery-pickup">Adresse de collecte</label><button class="k-link" type="button" data-address-picker="delivery-pickup" data-address-kind="collecte" aria-label="Choisir la collecte sur la carte"><i data-k-icon="map" class="k-icon--sm"></i> Carte</button></div>
+                    <div class="k-input-wrap"><i data-k-icon="package" style="color:var(--k-ink)"></i><input id="delivery-pickup" class="k-input" name="pickup" required maxlength="200" type="text" autocomplete="street-address" value="Haie Vive, Rue 312, Cotonou"></div>
+                  </div>
+                  <div class="k-field">
+                    <div class="k-row k-row--between"><label for="delivery-destination">Adresse de destination</label><button class="k-link" type="button" data-address-picker="delivery-destination" data-address-kind="destination" aria-label="Choisir la destination sur la carte"><i data-k-icon="map" class="k-icon--sm"></i> Carte</button></div>
+                    <div class="k-input-wrap"><i data-k-icon="map-pin" style="color:var(--k-orange)"></i><input id="delivery-destination" class="k-input" name="destination" required maxlength="200" type="text" autocomplete="street-address" placeholder="Ex. : Fidjrossè Plage, près de la pharmacie" aria-describedby="address-hint"></div>
+                    <span id="address-hint" class="k-help">Indiquez le quartier ou un repère connu.</span>
+                  </div>
+                </div>
+
+                <h3 class="k-h3" style="margin-top:4px">Mode de livraison</h3>
+                <div id="service-choice" class="k-choice-grid" data-k-single role="radiogroup" aria-label="Mode de livraison">
+                  <button id="service-express" class="k-choice" type="button" role="radio" aria-checked="true" data-service="express">
+                    <span class="k-row" style="--k-gap:6px"><i data-k-icon="zap" class="k-icon--sm" style="color:var(--k-orange)"></i><span class="k-title">Express</span></span>
+                    <span class="k-caption">20–30 min</span>
+                    <span id="service-express-price" class="k-amount" style="margin-top:6px">1 500 FCFA</span>
+                  </button>
+                  <button id="service-standard" class="k-choice" type="button" role="radio" aria-checked="false" data-service="standard">
+                    <span class="k-row" style="--k-gap:6px"><i data-k-icon="bike" class="k-icon--sm"></i><span class="k-title">Standard</span></span>
+                    <span class="k-caption">45–60 min</span>
+                    <span id="service-standard-price" class="k-amount" style="margin-top:6px">1 000 FCFA</span>
+                  </button>
+                </div>
+              </section>
+
+              <!-- Étape 2 · Destinataire et colis -->
+              <section class="k-step-panel k-stack" data-step="2" aria-labelledby="step2-title" hidden>
+                <h2 id="step2-title" class="k-h2">Destinataire et colis</h2>
+                <div class="k-card k-stack" style="--k-gap:16px">
+                  <div class="k-field">
+                    <label for="recipient-name">Nom du destinataire</label>
+                    <input id="recipient-name" class="k-input" required maxlength="120" type="text" autocomplete="off" placeholder="Ex. : Clarisse Houngbédji">
+                  </div>
+                  <div class="k-field">
+                    <label for="recipient-phone">Téléphone</label>
+                    <div class="k-input-wrap"><i data-k-icon="phone"></i><input id="recipient-phone" class="k-input" required maxlength="24" type="tel" inputmode="tel" autocomplete="off" placeholder="+229 01 00 00 25 81"></div>
+                    <span class="k-help">Utilisé pour envoyer le lien de suivi et le code de réception.</span>
+                  </div>
+                  <div class="k-field">
+                    <label for="recipient-directions">Indications pour la remise</label>
+                    <textarea id="recipient-directions" class="k-input" rows="2" maxlength="240" required placeholder="Ex. : portail bleu, derrière la pharmacie" style="min-height:76px"></textarea>
+                  </div>
+                </div>
+                <div class="k-card k-stack" style="--k-gap:16px">
+                  <div class="k-field">
+                    <label for="delivery-item">Description du colis</label>
+                    <input id="delivery-item" class="k-input" required maxlength="180" type="text" autocomplete="off" placeholder="Ex. : Enveloppe A4 scellée, repas chaud…">
+                  </div>
+                  <div class="k-field">
+                    <label for="delivery-risk">Type de colis</label>
+                    <select id="delivery-risk" class="k-input" name="risk" aria-describedby="delivery-risk-help">
+                      <option value="standard">Standard · colis ordinaire</option>
+                      <option value="intermediate">Intermédiaire · preuves renforcées</option>
+                      <option value="high">Élevé · colis sensible ou de valeur</option>
+                      <option value="financial">Financier · encaissement à la livraison</option>
+                    </select>
+                    <span id="delivery-risk-help" class="k-help">Une confirmation différée est possible après remise déclarée et collecte de preuves.</span>
+                  </div>
+                  <div class="k-field">
+                    <label for="recipient-backup">Téléphone secondaire <span class="k-field__opt">(facultatif)</span></label>
+                    <input id="recipient-backup" class="k-input" type="tel" inputmode="tel" maxlength="24" autocomplete="off" placeholder="+229 01 00 00 00 02">
+                  </div>
+                </div>
+              </section>
+
+              <!-- Étape 3 · Paiement et récapitulatif -->
+              <section class="k-step-panel k-stack" data-step="3" aria-labelledby="step3-title" hidden>
+                <h2 id="step3-title" class="k-h2">Paiement</h2>
+                <div id="payment-methods" class="k-choice-grid" data-k-single role="radiogroup" aria-label="Mode de paiement">
+                  <button class="k-choice" type="button" role="radio" aria-checked="true" data-payment="prepaid">
+                    <i data-k-icon="smartphone" style="color:var(--k-orange)"></i>
+                    <span class="k-title">Mobile Money</span>
+                    <span class="k-caption">Payer maintenant</span>
+                  </button>
+                  <button class="k-choice" type="button" role="radio" aria-checked="false" data-payment="cash">
+                    <i data-k-icon="banknote"></i>
+                    <span class="k-title">À la livraison</span>
+                    <span class="k-caption">Espèces au livreur</span>
+                  </button>
+                </div>
+                <div id="delivery-cash-field" class="k-field" hidden>
+                  <label for="delivery-cash">Montant à encaisser (FCFA)</label>
+                  <input id="delivery-cash" class="k-input" type="number" min="1" step="1" inputmode="numeric" disabled>
+                </div>
+
+                <h3 class="k-h3" style="margin-top:4px">Récapitulatif</h3>
+                <div class="k-card">
+                  <dl id="client-recap" class="k-dl"></dl>
+                </div>
+                <div class="k-alert"><i data-k-icon="info"></i><div>Aucun paiement réel n’est effectué dans cette maquette. Le paiement Mobile Money est simulé.</div></div>
+              </section>
+
+              <p id="client-create-status" class="k-status-line" role="status"></p>
+            </form>
+          </div>
+        </main>
+
+        <footer class="k-actionbar">
+          <div class="k-actionbar__sum">
+            <span class="k-body-sm">Total estimé</span>
+            <span id="estimated-total" class="k-amount" role="status" aria-live="polite" aria-atomic="true">1 500 FCFA</span>
+          </div>
+          <button id="client-create-next" class="k-btn k-btn--primary k-btn--lg k-btn--block" type="button">Continuer<i data-k-icon="arrow-right"></i></button>
+          <button id="client-create-submit" class="k-btn k-btn--primary k-btn--lg k-btn--block" type="submit" form="client-delivery-form" data-tracking-url="../client-live-tracking/SuiviEnDirect.html" hidden disabled><i data-k-icon="check"></i>Confirmer la livraison</button>
+        </footer>
+
+        <!-- Choix sur la carte -->
+        <div class="k-sheet k-sheet--local" id="address-picker" hidden aria-labelledby="address-picker-title">
+          <div class="k-sheet__handle"></div>
+          <div class="k-sheet__head">
+            <h2 class="k-sheet__title" id="address-picker-title">Destination</h2>
+            <button class="k-btn k-btn--icon k-btn--sm k-btn--ghost" type="button" data-k-close aria-label="Fermer"><i data-k-icon="x"></i></button>
+          </div>
+          <div class="k-sheet__body">
+            <p class="k-body-sm">Touchez un quartier sur la carte ou dans la liste.</p>
+            <div class="k-map" data-k-map style="height:210px;min-height:0;flex:none" role="group" aria-label="Carte schématique de Cotonou">
+              <span class="k-map__label k-map__label--water" style="--x:52%;--y:95%">Lagune de Cotonou</span>
+            </div>
+            <div id="address-picker-list" class="k-list" aria-label="Quartiers de Cotonou"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Client · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

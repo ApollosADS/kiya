@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Navigation vers la collecte — KIYA Pro</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root k-device-page" data-screen="pickup-nav">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+        <header class="k-appbar">
+          <a class="k-btn k-btn--icon k-btn--ghost" href="../courier-mission-detail/DetailMission.html" aria-label="Retour"><i data-k-icon="arrow-left"></i></a>
+          <div class="k-appbar__title">Vers le retrait<span class="k-appbar__sub">KY-00263 · Pharmacie Camp Guézo</span></div>
+          
+        </header>
+        <main class="k-scroll" tabindex="-1">
+          <div class="k-content" style="gap:12px">
+            <div class="k-nav-banner" data-nav-banner>
+              <span class="k-nav-banner__icon" data-nav-icon><i data-k-icon="arrow-up"></i></span>
+              <div><span class="k-nav-banner__dist k-num" data-nav-dist>350 m</span><span class="k-nav-banner__text" data-nav-text>Continuez sur le boulevard de la Marina</span></div>
+            </div>
+            <div class="k-map" data-k-map data-k-route="12,84 26,70 40,66 52,50 66,40 80,26" data-k-progress="0.2" style="height:240px;border-radius:var(--k-r-lg)" role="img" aria-label="Carte de navigation vers le point de collecte"></div>
+            <div class="k-card k-row k-row--between"><div><span class="k-caption">Arrivée au point de collecte</span><div class="k-title k-num" data-nav-eta>14:39 · 4 min</div></div><span class="k-badge k-badge--transit"><i data-k-icon="navigation"></i>Vers le retrait</span></div>
+            <div class="k-alert k-alert--success" data-nav-arrived hidden><i data-k-icon="map-pin"></i><div><b>Vous êtes arrivé.</b> Demandez le colis KY-00263 au comptoir et scannez son QR de retrait.</div></div>
+            <section class="k-stack" style="--k-gap:8px"><h2 class="k-h3">Étapes</h2>
+              <ol class="k-list" style="list-style:none;padding:0;margin:0">
+                <li class="k-item" data-nav-step data-icon="arrow-up" data-dist="350 m" data-text="Continuez sur le boulevard de la Marina" data-eta="14:39 · 4 min"><span class="k-item__icon"><i data-k-icon="arrow-up"></i></span><span class="k-item__body"><span class="k-item__title">Continuez sur le boulevard de la Marina</span></span><span class="k-item__meta k-num">350 m</span></li>
+                <li class="k-item" data-nav-step data-icon="corner-up-right" data-dist="120 m" data-text="Tournez à droite vers l’avenue Steinmetz" data-eta="14:38 · 3 min"><span class="k-item__icon"><i data-k-icon="corner-up-right"></i></span><span class="k-item__body"><span class="k-item__title">Tournez à droite vers l’avenue Steinmetz</span></span><span class="k-item__meta k-num">120 m</span></li>
+                <li class="k-item" data-nav-step data-icon="corner-up-left" data-dist="80 m" data-text="Tournez à gauche, rue de la pharmacie" data-eta="14:37 · 2 min"><span class="k-item__icon"><i data-k-icon="corner-up-left"></i></span><span class="k-item__body"><span class="k-item__title">Tournez à gauche, rue de la pharmacie</span></span><span class="k-item__meta k-num">80 m</span></li>
+                <li class="k-item" data-nav-step data-icon="map-pin" data-dist="20 m" data-text="Pharmacie Camp Guézo, à droite" data-eta="14:36 · 1 min"><span class="k-item__icon"><i data-k-icon="map-pin"></i></span><span class="k-item__body"><span class="k-item__title">Pharmacie Camp Guézo, à droite</span></span><span class="k-item__meta k-num">20 m</span></li>
+              </ol>
+            </section>
+            <section class="k-card k-stack" style="--k-gap:4px"><h2 class="k-h3">Au point de collecte</h2>
+              <dl class="k-dl"><div><dt>Lieu</dt><dd>Pharmacie Camp Guézo</dd></div><div><dt>Contact</dt><dd class="k-num">+229 01 •• •• 30 12</dd></div><div><dt>Repère</dt><dd>Entrée latérale, sonnette verte</dd></div></dl>
+            </section>
+          </div>
+        </main>
+        <footer class="k-actionbar">
+          <a class="k-btn k-btn--icon k-btn--lg" href="#" data-toast="Appel simulé vers le point de collecte." data-toast-type="info" aria-label="Appeler le point de collecte"><i data-k-icon="phone"></i></a>
+          <button class="k-btn k-btn--lg" style="flex:1" type="button" data-nav-next><i data-k-icon="navigation"></i>Étape suivante (démo)</button>
+          <a class="k-btn k-btn--primary k-btn--lg" style="flex:1" href="../courier-pickup-confirmed/ColisRecupere.html"><i data-k-icon="scan-line"></i>Scanner</a>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Pro · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

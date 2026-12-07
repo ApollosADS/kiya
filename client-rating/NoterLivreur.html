@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Noter le livreur — KIYA Client</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root k-device-page" data-screen="rating">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+        <header class="k-appbar">
+          <a class="k-btn k-btn--icon k-btn--ghost" href="../client-order-detail/DetailCommande.html?ref=KY-00231" aria-label="Retour"><i data-k-icon="arrow-left"></i></a>
+          <div class="k-appbar__title">Votre avis</div>
+          <div class="k-appbar__end"><a class="k-btn k-btn--sm k-btn--ghost" href="../client-home/AccueilClient.html">Plus tard</a></div>
+        </header>
+        <main class="k-scroll" tabindex="-1">
+          <form class="k-content" style="gap:20px" data-rating-form>
+            <div class="k-stack" style="--k-gap:10px;align-items:center;text-align:center;padding-top:8px" data-rating-step="rate">
+              <span class="k-avatar k-avatar--xl">MK</span>
+              <h1 class="k-h1">Comment s’est passée la livraison ?</h1>
+              <p class="k-body-sm">Moussa Kora · KY-00231 · livrée hier à 19:42</p>
+              <div class="k-rating" style="margin-top:4px">
+                <input type="radio" name="score" id="r5" value="5"><label for="r5" aria-label="5 étoiles"><i data-k-star></i></label>
+                <input type="radio" name="score" id="r4" value="4"><label for="r4" aria-label="4 étoiles"><i data-k-star></i></label>
+                <input type="radio" name="score" id="r3" value="3"><label for="r3" aria-label="3 étoiles"><i data-k-star></i></label>
+                <input type="radio" name="score" id="r2" value="2"><label for="r2" aria-label="2 étoiles"><i data-k-star></i></label>
+                <input type="radio" name="score" id="r1" value="1"><label for="r1" aria-label="1 étoile"><i data-k-star></i></label>
+              </div>
+              <p class="k-caption" data-rating-label>Touchez une étoile</p>
+            </div>
+            <section class="k-stack" style="--k-gap:12px" data-rating-step="rate">
+              <h2 class="k-h3">Ce qui vous a plu</h2>
+              <div class="k-chips">
+                <button class="k-chip" type="button" aria-pressed="false">Ponctuel</button>
+                <button class="k-chip" type="button" aria-pressed="false">Aimable</button>
+                <button class="k-chip" type="button" aria-pressed="false">Colis intact</button>
+                <button class="k-chip" type="button" aria-pressed="false">Bien informé</button>
+                <button class="k-chip" type="button" aria-pressed="false">Conduite prudente</button>
+              </div>
+              <div class="k-field"><label for="rating-comment">Commentaire <span class="k-field__opt">(facultatif)</span></label><textarea id="rating-comment" class="k-input" rows="3" maxlength="300" placeholder="Un mot pour le livreur ou pour KIYA"></textarea></div>
+              <p class="k-status-line k-status-line--error" data-rating-status role="status"></p>
+            </section>
+            <section class="k-hero-state" data-rating-step="done" hidden>
+              <span class="k-hero-state__art k-hero-state__art--ok"><i data-k-icon="star"></i></span>
+              <h2 class="k-h1">Merci pour votre avis</h2>
+              <p class="k-body">Il aide KIYA à garder un service de qualité. Moussa recevra vos compliments, sans votre commentaire.</p>
+            </section>
+          </form>
+        </main>
+        <footer class="k-actionbar">
+          <button class="k-btn k-btn--primary k-btn--lg k-btn--block" type="button" data-rating-submit>Envoyer mon avis</button>
+          <a class="k-btn k-btn--primary k-btn--lg k-btn--block" href="../client-home/AccueilClient.html" data-rating-home hidden>Retour à l’accueil</a>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Client · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

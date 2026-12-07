@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Mission — KIYA Pro</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-flow.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-pro.js" defer></script>
+</head>
+<body class="k-root k-device-page" data-pro-page="mission" data-home="../courier-home/AccueilLivreur.html" data-mission="../courier-mission-navigation/NavigationMission.html" data-scan="../courier-qr-scan/ScanQRCode.html" data-code="../courier-otp-fallback/CodeOTPSecours.html" data-resolution="../courier-proof-resolution/PreuveEtIncident.html">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+
+        <header class="k-appbar">
+          <a class="k-btn k-btn--icon k-btn--ghost" data-pro-route="home" href="../courier-home/AccueilLivreur.html" aria-label="Retour aux missions"><i data-k-icon="arrow-left"></i></a>
+          <div class="k-appbar__title"><span id="mission-ref" class="k-num">Mission</span><span class="k-appbar__sub">Navigation · Cotonou</span></div>
+          <div class="k-appbar__end" id="mission-status"></div>
+        </header>
+        <div class="k-netbar" data-pro-netbar hidden><span data-pro-netbar-icon style="display:contents"></span><span data-pro-netbar-text></span><button class="k-netbar__action" type="button" data-pro-sync hidden>Synchroniser</button></div>
+
+        <main class="k-scroll" data-pro-content tabindex="-1">
+          <div id="mission-map" class="k-map k-map--flush" data-k-map data-k-route="50,86 48,62 30,58 22,40" data-k-progress="0" style="height:280px" role="img" aria-label="Carte de l’itinéraire de la mission">
+            <span class="k-map__label" style="--x:40%;--y:50%">Akpakpa</span>
+            <span class="k-map__label k-map__label--water" style="--x:60%;--y:94%">Lagune de Cotonou</span>
+            <div id="mission-pin-pick" class="k-pin" style="--x:22%;--y:40%"><span class="k-pin__head"><i data-k-icon="package"></i></span><span class="k-pin__label">Collecte</span></div>
+            <div id="mission-pin-drop" class="k-pin k-pin--drop" style="--x:78%;--y:26%" hidden><span class="k-pin__head"><i data-k-icon="home"></i></span><span class="k-pin__label">Destinataire</span></div>
+            <div id="mission-courier" class="k-courier-dot" hidden><span><i data-k-icon="bike"></i></span></div>
+            <div class="k-map__overlay k-map__overlay--tl"><span id="mission-gps" class="k-map-pill" hidden><span class="k-badge__dot" style="background:var(--k-success)"></span>GPS partagé</span></div>
+            <div class="k-map__overlay k-map__overlay--bl"><div class="k-map-eta"><i data-k-icon="navigation" style="color:var(--k-orange)"></i><div><div id="mission-eta" class="k-map-eta__value">—</div><div class="k-map-eta__label">Jusqu’au prochain arrêt</div></div></div></div>
+          </div>
+
+          <div class="k-content" style="margin-top:-20px;position:relative;z-index:4;border-radius:24px 24px 0 0;background:var(--k-canvas)">
+            <div class="k-alert" data-pro-feedback role="status" tabindex="-1" hidden></div>
+
+            <!-- Prochain arrêt -->
+            <section class="k-card k-stack" style="--k-gap:14px" aria-labelledby="mission-recipient">
+              <span id="mission-stop-label" class="k-overline">Prochain arrêt</span>
+              <div class="k-row" style="--k-gap:12px;align-items:flex-start">
+                <span id="mission-stop-icon" class="k-item__icon k-item__icon--accent"><i data-k-icon="map-pin"></i></span>
+                <div class="k-grow" style="min-width:0">
+                  <h1 id="mission-recipient" class="k-h3">Chargement…</h1>
+                  <p id="mission-address" class="k-body-sm"></p>
+                </div>
+              </div>
+              <div class="k-card k-card--muted k-row" style="--k-gap:10px;align-items:flex-start;padding:12px 14px">
+                <i data-k-icon="info" class="k-icon--sm" style="margin-top:2px;flex:none"></i>
+                <p id="mission-directions" class="k-body-sm"></p>
+              </div>
+              <div class="k-stack" style="--k-gap:8px">
+                <button class="k-btn k-btn--tonal k-btn--block" type="button" data-contact-toggle aria-controls="legacy-contact-details" aria-expanded="false"><i data-k-icon="phone"></i><span>Afficher le contact</span></button>
+                <p id="legacy-contact-details" class="k-body-sm k-num" style="text-align:center" hidden></p>
+              </div>
+            </section>
+
+            <!-- Actions -->
+            <div class="k-stack" style="--k-gap:10px" data-legacy-actions></div>
+
+            <div data-legacy-cash hidden></div>
+
+            <button class="k-detail-row" type="button" data-k-open="status-sheet"><span class="k-item__icon"><i data-k-icon="file-text"></i></span><span>États de la livraison<small>Colis, validation, livreur, règlement</small></span></button>
+          </div>
+        </main>
+
+        <nav class="k-tabbar" aria-label="Navigation livreur">
+          <a class="k-tab" data-pro-route="home" href="../courier-home/AccueilLivreur.html"><span class="k-tab__pill"><i data-k-icon="clipboard-list"></i></span>Missions</a>
+          <a class="k-tab" data-pro-route="mission" href="NavigationMission.html" aria-current="page"><span class="k-tab__pill"><i data-k-icon="navigation"></i></span>Mission</a>
+          <a class="k-tab" data-pro-route="scan" href="../courier-qr-scan/ScanQRCode.html"><span class="k-tab__pill"><i data-k-icon="scan-line"></i></span>Scanner</a>
+          <a class="k-tab" href="../courier-earnings/Revenus.html"><span class="k-tab__pill"><i data-k-icon="wallet"></i></span>Revenus</a>
+        </nav>
+
+        <div class="k-sheet k-sheet--local" id="status-sheet" hidden aria-labelledby="status-sheet-title">
+          <div class="k-sheet__handle"></div>
+          <div class="k-sheet__head"><h2 class="k-sheet__title" id="status-sheet-title">États de la livraison<span class="k-sheet__sub">Les quatre états suivis par KIYA pour cette course.</span></h2><button class="k-btn k-btn--icon" type="button" data-k-close aria-label="Fermer"><i data-k-icon="x"></i></button></div>
+          <div class="k-sheet__body">
+            <div class="k-stack" style="--k-gap:12px" data-legacy-statuses></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Pro · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

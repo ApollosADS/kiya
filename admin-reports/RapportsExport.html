@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Rapports et export — KIYA Control</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root" data-screen="admin-reports">
+  <div class="k-admin">
+    <aside class="k-admin__side" aria-label="Menu KIYA Control">
+      <div class="k-admin__brand"><span class="k-wordmark">KIYA</span><span class="k-role">Control</span></div>
+      <nav class="k-admin__nav" aria-label="Navigation administration">
+        <span class="k-admin__navlabel">Pilotage</span>
+        <a href="../admin-overview/VueEnsemble.html"><i data-k-icon="layout-grid"></i>Vue d’ensemble</a>
+        <a href="../admin-dispatch/DashboardAdminDispatch.html"><i data-k-icon="map"></i>Supervision<span class="k-count" data-control-notifications hidden></span></a>
+        <a href="../admin-orders/GestionCommandes.html"><i data-k-icon="package"></i>Commandes</a>
+        <span class="k-admin__navlabel">Personnes</span>
+        <a href="../admin-couriers/GestionLivreurs.html"><i data-k-icon="bike"></i>Livreurs</a>
+        <a href="../admin-clients/GestionClients.html"><i data-k-icon="users"></i>Clients</a>
+        <a href="../admin-partners-finance/PartenairesEtFinances.html"><i data-k-icon="store"></i>Partenaires et finances</a>
+        <span class="k-admin__navlabel">Finance</span>
+        <a href="../admin-payments/PaiementsRemboursements.html"><i data-k-icon="wallet"></i>Paiements</a>
+        <a href="../admin-reports/RapportsExport.html" aria-current="page"><i data-k-icon="chart-column"></i>Rapports et export</a>
+        <span class="k-admin__navlabel">Système</span>
+        <a href="../admin-roles-audit/RolesEtAudit.html"><i data-k-icon="shield-check"></i>Rôles et audit</a>
+        <a href="../admin-settings/Parametres.html"><i data-k-icon="settings"></i>Paramètres</a>
+      </nav>
+      <div class="k-admin__user">
+        <span class="k-avatar" aria-hidden="true">AB</span>
+        <div style="min-width:0"><div class="k-label k-truncate">Adjovi Béatrice</div><div class="k-caption k-truncate">Dispatcher · chargée clientèle</div></div>
+        <a class="k-btn k-btn--icon k-btn--ghost k-btn--sm" href="../admin-login/ConnexionAdmin.html" aria-label="Se déconnecter" style="margin-left:auto"><i data-k-icon="log-out"></i></a>
+      </div>
+    </aside>
+
+    <div style="min-width:0;display:flex;flex-direction:column">
+      <header class="k-admin__top">
+        <div><h1 class="k-h2">Rapports et export</h1><p class="k-caption">Indicateurs mensuels et fichiers à télécharger</p></div>
+
+        <div class="k-admin__actions">
+          <a class="k-btn k-btn--icon k-btn--ghost" href="../admin-orders/GestionCommandes.html" aria-label="Dossiers à traiter"><i data-k-icon="bell"></i></a>
+        </div>
+      </header>
+
+      <main id="main" class="k-admin__main" tabindex="-1">
+        <div class="k-admin__grid">
+          <section class="k-card k-span-8 k-stack" style="--k-gap:16px" aria-labelledby="rp-title">
+            <div class="k-panel-head"><h2 id="rp-title" class="k-h3">Livraisons et chiffre d’affaires</h2><span class="k-caption">Novembre 2026</span></div>
+            <div class="k-kpi-row"><div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="package" class="k-icon--sm"></i>Livraisons</span><span class="k-kpi__value">4 912</span><span class="k-kpi__meta"><span style="color:var(--k-success)">+14 %</span></span></div><div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="wallet" class="k-icon--sm"></i>CA</span><span class="k-kpi__value">6,9 M FCFA</span><span class="k-kpi__meta"><span style="color:var(--k-success)">+11 %</span></span></div><div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="clock" class="k-icon--sm"></i>Délai moyen</span><span class="k-kpi__value">27 min</span><span class="k-kpi__meta"><span style="color:var(--k-success)">−2 min</span></span></div></div>
+            <div class="k-bars" role="img" aria-label="S45 : 1080, S46 : 1190, S47 : 1235, S48 : 1407"><div class="k-bars__col"><span class="k-bars__val">1080</span><span class="k-bars__bar" style="height:77%"></span><span class="k-bars__lbl">S45</span></div><div class="k-bars__col"><span class="k-bars__val">1190</span><span class="k-bars__bar" style="height:85%"></span><span class="k-bars__lbl">S46</span></div><div class="k-bars__col"><span class="k-bars__val">1235</span><span class="k-bars__bar" style="height:88%"></span><span class="k-bars__lbl">S47</span></div><div class="k-bars__col is-hi"><span class="k-bars__val">1407</span><span class="k-bars__bar" style="height:100%"></span><span class="k-bars__lbl">S48</span></div></div>
+          </section>
+          <section class="k-card k-span-4 k-stack" style="--k-gap:14px" aria-labelledby="ex-title">
+            <h2 id="ex-title" class="k-h3">Nouvel export</h2>
+            <div class="k-field"><label for="ex-type">Rapport</label><select id="ex-type" class="k-input"><option>Livraisons détaillées</option><option>Paiements et encaissements</option><option>Performance des livreurs</option><option>Journal d’audit</option></select></div>
+            <div class="k-field"><label for="ex-period">Période</label><select id="ex-period" class="k-input" data-report-period><option>Novembre 2026</option><option>Semaine 49</option><option>Aujourd’hui</option><option>Année 2026</option></select></div>
+            <label class="k-check"><input type="checkbox" checked><span>Masquer les numéros de téléphone</span></label>
+            <div class="k-btn-group"><button class="k-btn k-btn--primary" type="button" data-export="CSV"><i data-k-icon="download"></i>CSV</button><button class="k-btn" type="button" data-export="PDF"><i data-k-icon="file-text"></i>PDF</button></div>
+          </section>
+          <section class="k-card k-span-6 k-stack" style="--k-gap:12px" aria-labelledby="rp-top">
+            <h2 id="rp-top" class="k-h3">Meilleurs livreurs du mois</h2>
+            <div class="k-list">
+              <div class="k-item"><span class="k-avatar">MK</span><span class="k-item__body"><span class="k-item__title">Moussa Kora</span><span class="k-item__sub">312 missions · 98 % réussite</span></span><span class="k-stars"><i data-k-star></i>4,9</span></div>
+              <div class="k-item"><span class="k-avatar">BH</span><span class="k-item__body"><span class="k-item__title">Bernadette Hounkpè</span><span class="k-item__sub">287 missions · 97 % réussite</span></span><span class="k-stars"><i data-k-star></i>4,9</span></div>
+              <div class="k-item"><span class="k-avatar">FA</span><span class="k-item__body"><span class="k-item__title">Fidèle Agossou</span><span class="k-item__sub">264 missions · 96 % réussite</span></span><span class="k-stars"><i data-k-star></i>4,8</span></div>
+            </div>
+          </section>
+          <section class="k-card k-span-6 k-stack" style="--k-gap:12px" aria-labelledby="rp-hist">
+            <h2 id="rp-hist" class="k-h3">Exports récents</h2>
+            <div class="k-list" data-export-list>
+              <div class="k-item"><span class="k-item__icon"><i data-k-icon="file-text"></i></span><span class="k-item__body"><span class="k-item__title">Paiements · Octobre 2026 · CSV</span><span class="k-item__sub">01/11 · 09:12 · Adjovi Béatrice</span></span><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Prêt</span></div>
+              <div class="k-item"><span class="k-item__icon"><i data-k-icon="file-text"></i></span><span class="k-item__body"><span class="k-item__title">Livraisons · Semaine 47 · PDF</span><span class="k-item__sub">24/11 · 18:40 · Koffi Ahyi</span></span><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Prêt</span></div>
+            </div>
+            <p class="k-caption">Les exports restent disponibles 30 jours. Chaque téléchargement est tracé.</p>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

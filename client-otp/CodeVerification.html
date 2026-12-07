@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Code de vérification — KIYA Client</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root k-device-page" data-screen="otp" data-next="../client-profile-type/ChoixProfil.html">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+        <header class="k-appbar">
+          <a class="k-btn k-btn--icon k-btn--ghost" href="../client-login/Connexion.html" aria-label="Retour"><i data-k-icon="arrow-left"></i></a>
+          <div class="k-appbar__title">Vérification</div>
+          
+        </header>
+        <main class="k-scroll" tabindex="-1">
+          <form class="k-content" style="gap:22px" data-otp-form novalidate>
+            <div class="k-stack" style="--k-gap:8px;padding-top:8px">
+              <h1 class="k-display">Code de vérification</h1>
+              <p class="k-body">Saisissez le code à 6 chiffres envoyé au <b class="k-num" data-otp-phone>+229 01 97 00 00 00</b>.</p>
+            </div>
+            <div class="k-otp" role="group" aria-label="Code à 6 chiffres" style="width:100%;max-width:none">
+              <input aria-label="Chiffre 1"><input aria-label="Chiffre 2"><input aria-label="Chiffre 3"><input aria-label="Chiffre 4"><input aria-label="Chiffre 5"><input aria-label="Chiffre 6">
+            </div>
+            <p class="k-status-line k-status-line--error" data-otp-status role="status"></p>
+            <div class="k-row k-row--between">
+              <span class="k-timer" data-otp-timer><i data-k-icon="clock" class="k-icon--sm"></i>Renvoyer dans <span data-otp-left>0:45</span></span>
+              <button class="k-link" type="button" data-otp-resend disabled>Renvoyer le code</button>
+            </div>
+            <a class="k-link" href="#" data-k-soon="L’appel vocal" style="align-self:flex-start">Recevoir le code par appel</a>
+            <div class="k-alert"><i data-k-icon="info"></i><div>Démo : tout code à 6 chiffres est accepté, sauf 000000 qui montre l’erreur.</div></div>
+          </form>
+        </main>
+        <footer class="k-actionbar">
+          <button class="k-btn k-btn--primary k-btn--lg k-btn--block" type="button" data-otp-submit>Vérifier</button>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Client · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

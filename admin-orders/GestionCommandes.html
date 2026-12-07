@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Commandes — KIYA Control</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-flow.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-control.js" defer></script>
+</head>
+<body class="k-root" data-control="orders" data-orders-url="../admin-orders/GestionCommandes.html" data-dispatch-url="../admin-dispatch/DashboardAdminDispatch.html">
+  <div class="k-admin">
+    <aside class="k-admin__side" aria-label="Menu KIYA Control">
+      <div class="k-admin__brand"><span class="k-wordmark">KIYA</span><span class="k-role">Control</span></div>
+      <nav class="k-admin__nav" aria-label="Navigation administration">
+        <span class="k-admin__navlabel">Pilotage</span>
+        <a href="../admin-overview/VueEnsemble.html"><i data-k-icon="layout-grid"></i>Vue d’ensemble</a>
+        <a href="../admin-dispatch/DashboardAdminDispatch.html"><i data-k-icon="map"></i>Supervision<span class="k-count" data-control-notifications hidden></span></a>
+        <a href="../admin-orders/GestionCommandes.html" aria-current="page"><i data-k-icon="package"></i>Commandes</a>
+        <span class="k-admin__navlabel">Personnes</span>
+        <a href="../admin-couriers/GestionLivreurs.html"><i data-k-icon="bike"></i>Livreurs</a>
+        <a href="../admin-clients/GestionClients.html"><i data-k-icon="users"></i>Clients</a>
+        <a href="../admin-partners-finance/PartenairesEtFinances.html"><i data-k-icon="store"></i>Partenaires et finances</a>
+        <span class="k-admin__navlabel">Finance</span>
+        <a href="../admin-payments/PaiementsRemboursements.html"><i data-k-icon="wallet"></i>Paiements</a>
+        <a href="../admin-reports/RapportsExport.html"><i data-k-icon="chart-column"></i>Rapports et export</a>
+        <span class="k-admin__navlabel">Système</span>
+        <a href="../admin-roles-audit/RolesEtAudit.html"><i data-k-icon="shield-check"></i>Rôles et audit</a>
+        <a href="../admin-settings/Parametres.html"><i data-k-icon="settings"></i>Paramètres</a>
+      </nav>
+      <div class="k-admin__user">
+        <span class="k-avatar" aria-hidden="true">AB</span>
+        <div style="min-width:0"><div class="k-label k-truncate">Adjovi Béatrice</div><div class="k-caption k-truncate">Dispatcher · chargée clientèle</div></div>
+      </div>
+    </aside>
+
+    <div style="min-width:0;display:flex;flex-direction:column">
+      <header class="k-admin__top">
+        <div><h1 class="k-h2">Commandes</h1><p class="k-caption">Toutes les livraisons et leurs dossiers</p></div>
+        <div class="k-search"><i data-k-icon="search"></i><input class="k-input" type="search" id="orders-search" aria-label="Rechercher une commande" placeholder="Référence, adresse, destinataire, livreur…"></div>
+        <div class="k-admin__actions">
+          <a class="k-badge k-badge--outline" href="../admin-roles-audit/RolesEtAudit.html#clock-heading" style="text-decoration:none"><i data-k-icon="clock"></i>Horloge de démonstration</a>
+          <button class="k-btn k-btn--sm" type="button" data-control-refresh><i data-k-icon="refresh-cw" class="k-icon--sm"></i>Actualiser</button>
+          <a class="k-btn k-btn--icon k-btn--ghost k-has-count" href="../admin-orders/GestionCommandes.html" aria-label="Dossiers à traiter"><i data-k-icon="bell"></i><span class="k-count" data-control-notifications hidden></span></a>
+        </div>
+      </header>
+
+      <main id="main" class="k-admin__main" tabindex="-1">
+        <div id="control-error" class="k-alert k-alert--error" role="alert" hidden><i data-k-icon="circle-alert"></i><div></div></div>
+        <div class="k-toolbar" aria-label="Filtres des commandes">
+          <div class="k-chips" data-k-single role="group" aria-label="Groupes de commandes">
+            <button class="k-chip" type="button" data-orders-filter="all" aria-pressed="true">Toutes <span class="k-chip__count">0</span></button>
+            <button class="k-chip" type="button" data-orders-filter="waiting" aria-pressed="false">En attente <span class="k-chip__count">0</span></button>
+            <button class="k-chip" type="button" data-orders-filter="active" aria-pressed="false">En cours <span class="k-chip__count">0</span></button>
+            <button class="k-chip" type="button" data-orders-filter="completed" aria-pressed="false">Confirmées <span class="k-chip__count">0</span></button>
+            <button class="k-chip" type="button" data-orders-filter="incident" aria-pressed="false">Incidents <span class="k-chip__count">0</span></button>
+          </div>
+          <div class="k-row" style="--k-gap:8px;margin-left:auto">
+            <label for="orders-filter" class="k-caption">État à examiner</label>
+            <select id="orders-filter" class="k-input" style="min-height:40px;width:auto"><option value="all">Tous les états</option><option value="review">Confirmations à vérifier</option><option value="disputed">Confirmations contestées</option><option value="return">Retours à traiter</option><option value="hold">Règlements suspendus</option></select>
+          </div>
+        </div>
+
+        <div class="k-admin__grid">
+          <div class="k-table-wrap k-span-8" tabindex="0" role="region" aria-label="Liste des commandes">
+            <table class="k-table">
+              <thead><tr><th scope="col">Référence</th><th scope="col">Trajet</th><th scope="col">Livreur</th><th scope="col">Colis</th><th scope="col" class="is-num">Montant</th></tr></thead>
+              <tbody id="orders-list"><tr class="k-table__empty"><td colspan="5">Chargement…</td></tr></tbody>
+            </table>
+          </div>
+
+          <div class="k-span-4 k-sticky">
+            <div id="dossier-empty" class="k-card k-card--flat"><div class="k-empty" style="padding:32px 12px"><span class="k-empty__art"><i data-k-icon="file-text"></i></span><span class="k-empty__title">Aucun dossier ouvert</span><span class="k-empty__text">Sélectionnez une commande pour voir ses quatre états, ses preuves et décider.</span></div></div>
+
+            <article id="dossier" class="k-card k-stack" style="--k-gap:16px;scroll-margin-top:96px" aria-labelledby="case-heading" hidden>
+              <div class="k-panel-head" style="align-items:flex-start">
+                <div style="min-width:0;flex:1"><h2 id="case-heading" class="k-h3 k-num" tabindex="-1">Dossier</h2><p id="case-meta" class="k-caption" style="margin-top:4px"></p></div>
+                <div class="k-stack" style="--k-gap:6px;align-items:flex-end"><span id="case-badge"></span><span id="case-amount" class="k-amount"></span></div>
+              </div>
+              <div id="case-route" class="k-order__route"></div>
+              <dl id="case-cycles" class="k-dl" aria-label="Les quatre états de la course"></dl>
+              <div id="case-incident" class="k-alert k-alert--warning" hidden><i data-k-icon="triangle-alert"></i><div></div></div>
+
+              <form id="case-form" class="k-stack" style="--k-gap:12px" hidden>
+                <div id="case-note" class="k-field"><label for="case-note-input">Justification de la décision</label><textarea id="case-note-input" class="k-input" name="note" rows="2" maxlength="500" placeholder="Indiquez les éléments vérifiés."></textarea></div>
+                <div class="k-stack" style="--k-gap:8px">
+                  <button class="k-btn k-btn--primary k-btn--block" type="submit" value="authorize" hidden><i data-k-icon="shield-check"></i>Autoriser la remise</button>
+                  <button class="k-btn k-btn--primary k-btn--block" type="submit" value="confirm" hidden><i data-k-icon="circle-check"></i>Confirmer après vérification</button>
+                  <button class="k-btn k-btn--primary k-btn--block" type="submit" value="return" hidden><i data-k-icon="history"></i>Enregistrer le retour</button>
+                </div>
+                <details id="case-actions-secondary" class="k-collapsible" hidden>
+                  <summary><span class="k-item__icon"><i data-k-icon="more-vertical"></i></span><span>Autres actions</span></summary>
+                  <div class="k-collapsible__body k-stack" style="--k-gap:8px">
+                    <button class="k-btn k-btn--block" type="submit" value="review" hidden>Maintenir en vérification</button>
+                    <button class="k-btn k-btn--block" type="submit" value="remind" hidden>Simuler une relance</button>
+                    <button class="k-btn k-btn--block" type="submit" value="escalate" hidden>Transmettre à la supervision</button>
+                    <button class="k-btn k-btn--danger k-btn--block" type="submit" value="dispute" hidden>Consigner une contestation</button>
+                  </div>
+                </details>
+              </form>
+              <a id="case-dispatch" class="k-btn k-btn--primary k-btn--block" href="../admin-dispatch/DashboardAdminDispatch.html#assignment-heading" hidden><i data-k-icon="route"></i>Affecter la course</a>
+              <p id="case-status" class="k-status-line" role="status"></p>
+
+              <details id="case-evidence-details" class="k-collapsible">
+                <summary><span class="k-item__icon"><i data-k-icon="camera"></i></span><span>Preuves et identification</span></summary>
+                <div class="k-collapsible__body">
+                  <div id="case-proofs"></div>
+                  <p class="k-caption">Une photo ou une position GPS est un élément complémentaire de vérification.</p>
+                  <div class="k-field"><label for="case-identification">Jeton du QR d’identification</label><input id="case-identification" class="k-input k-num" readonly></div>
+                </div>
+              </details>
+              <details class="k-collapsible">
+                <summary><span class="k-item__icon"><i data-k-icon="history"></i></span><span>Chronologie<small>Horodatée, heure du Bénin</small></span></summary>
+                <div class="k-collapsible__body"><ol id="case-history" class="k-timeline"></ol></div>
+              </details>
+              <details class="k-collapsible">
+                <summary><span class="k-item__icon"><i data-k-icon="bell"></i></span><span>Relances et supervision</span></summary>
+                <div class="k-collapsible__body"><div id="case-reminders"></div></div>
+              </details>
+            </article>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

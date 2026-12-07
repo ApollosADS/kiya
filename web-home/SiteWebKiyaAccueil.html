@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="KIYA livre vos colis à Cotonou, Abomey-Calavi et Porto-Novo. Estimez votre course et suivez la livraison, de la collecte à la remise.">
+  <title>Kiya. — Livraison urbaine au Bénin</title>
+  <script src="../assets/kiya-vitrine.js"></script>
+  <link rel="stylesheet" href="../assets/kiya-vitrine-m3.css">
+  <link rel="stylesheet" href="../assets/kiya-apps.css">
+  <link rel="stylesheet" href="../assets/kiya-scene-3d.css">
+  <script src="../assets/three-r149.min.js" defer></script>
+  <script src="../assets/kiya-scene-3d.js" defer></script>
+  <script src="../assets/kiya-parcours.js" defer></script>
+  <script src="../assets/kiya-apps.js" defer></script>
+</head>
+<body class="home">
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="shell site-bar">
+      <a class="brand" href="../web-home/SiteWebKiyaAccueil.html" aria-label="KIYA, accueil">Kiya<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+        <a href="../web-home/SiteWebKiyaAccueil.html" aria-current="page">Accueil</a>
+        <a href="#applications">Applications</a>
+        <a href="../web-solutions-pricing/SolutionsEtTarifs.html">Solutions &amp; tarifs</a>
+        <a href="../web-partners-couriers/DevenirPartenaireLivreur.html">Partenaires</a>
+        <a href="../web-tracking/SuiviColis.html">Suivre un colis</a>
+      </nav>
+      <a class="btn btn-primary header-cta store-cta" href="https://play.google.com/store/apps" target="_blank" rel="noopener" aria-label="Ouvrir Google Play dans un nouvel onglet"><span class="store-cta-icon" aria-hidden="true"></span>Google Play</a>
+      <button class="theme-toggle" type="button" aria-label="Thème sombre" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true"></span></button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section aria-labelledby="home-title">
+      <div class="campaign">
+        <picture class="campaign-media">
+          <source media="(max-width: 640px)" srcset="../assets/campagne-kiya-mobile.webp">
+          <img src="../assets/campagne-kiya.webp" alt="Illustration d’un livreur avec un sac orange Kiya. à côté de sa moto SPIRO" width="1672" height="941" fetchpriority="high">
+        </picture>
+        <div class="campaign-copy">
+          <p class="eyebrow">Livraison urbaine au Bénin</p>
+          <h1 class="display" id="home-title">Votre colis<br> <em>prend la route.</em></h1>
+          <p class="lead">À Cotonou, Abomey-Calavi et Porto-Novo, estimez votre course et suivez votre colis jusqu’à sa remise.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="../web-solutions-pricing/SolutionsEtTarifs.html#simulateur">Estimer une course</a>
+            <a class="btn btn-secondary" href="../web-tracking/SuiviColis.html">Suivre un colis</a>
+          </div>
+        </div>
+      </div>
+      <div class="shell">
+        <a class="story-entry" href="#scrollytelling-parcours"><span class="down-mark" aria-hidden="true">↓</span> Voir le trajet d’un colis</a>
+      </div>
+    </section>
+
+    <section id="scrollytelling-parcours" class="story-wide section" aria-labelledby="story-title">
+      <div class="shell section-head story-intro">
+        <p class="eyebrow">Une course, étape par étape</p>
+        <h2 id="story-title" class="section-title">Du colis prêt à la mission en route</h2>
+        <p class="muted">Le point A indique la collecte. Le point B indique la remise au destinataire.</p>
+      </div>
+      <div class="story-reel">
+        <div class="story-stage" data-story-stage hidden>
+          <div class="stage-scene stage-scene-3d" data-story-viewport role="img" aria-label="La moto SPIRO part du point A après la collecte, remet le colis au point B, puis quitte la scène.">
+            <img class="stage-scene-fallback" src="../assets/kiya-scene-fallback.webp" alt="" loading="lazy">
+            <div class="stage-scene-mount" data-scene-mount aria-hidden="true"></div>
+            <span class="stage-scene-marker" data-scene-pickup aria-hidden="true" hidden>Point A</span>
+            <span class="stage-scene-marker stage-scene-destination" data-scene-destination aria-hidden="true" hidden>Point B</span>
+            <div class="stage-scene-qr" data-scene-qr aria-hidden="true" hidden>
+              <div class="stage-scene-qr-box">
+                <img src="../assets/kiya-scene-qr.svg" alt="" width="44" height="44">
+                <span class="stage-scene-qr-check">✓</span>
+              </div>
+              <span data-scene-qr-label>Scan du QR…</span>
+            </div>
+          </div>
+          <div class="stage-legend shell" aria-label="Les deux points de la livraison">
+            <span class="stage-point stage-point-a"><strong>A</strong> Collecte</span>
+            <span class="stage-point stage-point-b"><strong>B</strong> Remise</span>
+            <span class="stage-state" data-story-state>Commande confirmée</span>
+          </div>
+          <div class="story-controls">
+            <div class="shell">
+              <div class="story-active-caption">
+                <strong data-story-caption-title>Commande confirmée</strong>
+                <p data-story-caption-copy>KIYA identifie le lieu de collecte et la destination, puis affecte un livreur.</p>
+              </div>
+              <nav class="story-timeline" aria-label="Étapes de la livraison">
+                <ol>
+                  <li><a href="#commande" data-story-jump="0" aria-current="step"><span class="timeline-dot" aria-hidden="true"></span><span>Commande</span></a></li>
+                  <li><a href="#collecte" data-story-jump="1"><span class="timeline-dot" aria-hidden="true"></span><span>Collecte</span></a></li>
+                  <li><a href="#trajet" data-story-jump="2"><span class="timeline-dot" aria-hidden="true"></span><span>En route</span></a></li>
+                  <li><a href="#remise" data-story-jump="3"><span class="timeline-dot" aria-hidden="true"></span><span>Remise</span></a></li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+        <ol class="story-narrative">
+          <li id="commande" data-story-step data-status="Commande confirmée">
+            <div class="story-beat">
+              <h3>Commande confirmée</h3>
+              <p>KIYA identifie le lieu de collecte et la destination, puis affecte un livreur.</p>
+            </div>
+          </li>
+          <li id="collecte" data-story-step data-status="Retrait confirmé">
+            <div class="story-beat">
+              <h3>Collecte au point A</h3>
+              <p>Le livreur récupère le colis au point A et confirme la collecte par QR code.</p>
+            </div>
+          </li>
+          <li id="trajet" data-story-step data-status="En cours de livraison">
+            <div class="story-beat">
+              <h3>En route vers le point B</h3>
+              <p>La moto SPIRO poursuit sa route. L’expéditeur et le destinataire peuvent consulter l’état de la course.</p>
+            </div>
+          </li>
+          <li id="remise" data-story-step data-status="Colis remis">
+            <div class="story-beat">
+              <h3>Remise au point B</h3>
+              <p>Le destinataire reçoit le colis. En cas de preuve alternative autorisée, le livreur reprend son activité pendant la vérification.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section apps-section" id="applications" aria-labelledby="apps-title">
+      <div class="shell">
+        <div class="section-head apps-intro">
+          <h2 class="section-title" id="apps-title">Une livraison organisée, un suivi en temps réel</h2>
+          <p class="lead">Du point A au point B, découvrez la même course côté client et côté livreur.</p>
+        </div>
+
+        <div class="apps-grid">
+          <article class="app-card app-card-client" data-app-preview aria-labelledby="client-app-title">
+            <div class="app-card-copy">
+              <h3 class="panel-title" id="client-app-title">Application client</h3>
+              <p>Créez une livraison, estimez son prix et consultez le statut du colis à chaque étape.</p>
+              <div class="app-preview-controls" role="group" aria-label="Aperçus de l’application client" hidden>
+                <button type="button" data-preview-target="preview-client-order" aria-controls="preview-client-order" aria-pressed="true">Commander</button>
+                <button type="button" data-preview-target="preview-client-track" aria-controls="preview-client-track" aria-pressed="false">Suivre</button>
+              </div>
+              <a class="btn btn-primary app-open" href="../client-home/AccueilClient.html">Essayer l’app client</a>
+            </div>
+
+            <div class="app-phone" role="group" aria-label="Aperçu côté client dans un cadre Pixel 8">
+              <div class="app-phone-status" aria-hidden="true">
+                <span>09:41</span>
+                <span class="app-phone-indicators"><span class="phone-signal"></span>4G<span class="phone-battery"></span></span>
+              </div>
+              <div class="app-phone-content" aria-live="polite">
+                <p class="app-screen-brand">Kiya<span>.</span></p>
+                <div class="app-screen" id="preview-client-order">
+                  <h4>Créer une livraison</h4>
+                  <dl class="app-screen-route">
+                    <div><dt>Collecte</dt><dd>Point A</dd></div>
+                    <div><dt>Destination</dt><dd>Point B</dd></div>
+                  </dl>
+                  <div class="app-screen-total"><span>Estimation indicative</span><strong>1 000 FCFA</strong></div>
+                </div>
+                <div class="app-screen" id="preview-client-track" hidden>
+                  <h4>Suivre mon colis</h4>
+                  <span class="app-screen-status">En cours de livraison</span>
+                  <ol class="app-screen-timeline">
+                    <li>Commande confirmée</li>
+                    <li>Retrait confirmé</li>
+                    <li aria-current="step">En route vers le point B</li>
+                  </ol>
+                </div>
+              </div>
+              <div class="app-phone-home" aria-hidden="true"></div>
+            </div>
+          </article>
+
+          <article class="app-card app-card-courier" data-app-preview aria-labelledby="courier-app-title">
+            <div class="app-card-copy">
+              <h3 class="panel-title" id="courier-app-title">Application livreur</h3>
+              <p>Le livreur confirme l’enlèvement et choisit un moyen de validation adapté à la remise.</p>
+              <p class="app-access-note">Les accès livreurs sont gérés par l’administration KIYA.</p>
+              <div class="app-preview-controls" role="group" aria-label="Aperçus de l’application livreur" hidden>
+                <button type="button" data-preview-target="preview-courier-mission" aria-controls="preview-courier-mission" aria-pressed="true">Mission</button>
+                <button type="button" data-preview-target="preview-courier-proof" aria-controls="preview-courier-proof" aria-pressed="false">Remise</button>
+              </div>
+              <a class="btn btn-secondary app-open" href="../courier-home/AccueilLivreur.html">Voir la démo livreur</a>
+            </div>
+
+            <div class="app-phone" role="group" aria-label="Aperçu côté livreur dans un cadre Pixel 8">
+              <div class="app-phone-status" aria-hidden="true">
+                <span>09:41</span>
+                <span class="app-phone-indicators"><span class="phone-signal"></span>4G<span class="phone-battery"></span></span>
+              </div>
+              <div class="app-phone-content" aria-live="polite">
+                <p class="app-screen-brand">Kiya<span>.</span></p>
+                <div class="app-screen" id="preview-courier-mission">
+                  <h4>Mission en cours</h4>
+                  <span class="app-screen-status">Retrait confirmé</span>
+                  <dl class="app-screen-route">
+                    <div><dt>Collecte</dt><dd>Point A</dd></div>
+                    <div><dt>Remise</dt><dd>Point B</dd></div>
+                  </dl>
+                  <p class="app-screen-next">Prochaine étape<br><strong>Rejoindre le destinataire</strong></p>
+                </div>
+                <div class="app-screen" id="preview-courier-proof" hidden>
+                  <h4>Confirmer la remise</h4>
+                  <div class="app-scan" aria-hidden="true"><span></span></div>
+                  <p>Scannez le QR code du destinataire.</p>
+                  <p class="app-screen-next">Code de réception ou preuve alternative selon la situation.</p>
+                </div>
+              </div>
+              <div class="app-phone-home" aria-hidden="true"></div>
+            </div>
+          </article>
+        </div>
+        <p class="apps-caption">Écrans de démonstration. <a href="../web-partners-couriers/DevenirPartenaireLivreur.html">Découvrir les solutions pour les commerces</a></p>
+        <div class="app-download">
+          <div>
+            <h3 class="panel-title">Votre destinataire peut suivre sans compte</h3>
+            <p class="muted">KIYA Guest permet de voir le statut, d’afficher un code ou de confirmer la réception. En cas de difficulté, KIYA Pro peut déclarer une preuve alternative selon le risque de la course.</p>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="../web-tracking/SuiviColis.html?access=kiya-demo-00258">Voir la maquette destinataire</a>
+            <a class="btn btn-secondary" href="../courier-proof-resolution/PreuveEtIncident.html?ref=KY-00258">Voir les preuves alternatives</a>
+          </div>
+        </div>
+        <div class="app-download">
+          <div>
+            <h3 class="panel-title">Télécharger l’application client</h3>
+            <p class="muted">Pour cette démonstration, le bouton ouvre l’accueil de Google Play.</p>
+          </div>
+          <a class="btn btn-primary store-cta" href="https://play.google.com/store/apps" target="_blank" rel="noopener" aria-label="Ouvrir Google Play dans un nouvel onglet"><span class="store-cta-icon" aria-hidden="true"></span>Google Play</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell section equipment" aria-labelledby="equipment-title">
+      <div class="section-head">
+        <p class="eyebrow">Sur le terrain</p>
+        <h2 id="equipment-title" class="section-title">L’équipe et son équipement.</h2>
+      </div>
+      <div class="equipment-grid">
+        <figure class="media-card equipment-rider">
+          <img src="../assets/livreur-sac.webp" alt="Un livreur KIYA en tenue portant un grand sac noir" width="773" height="1020" loading="lazy" decoding="async">
+          <figcaption>Le sac de livraison</figcaption>
+        </figure>
+        <figure class="media-card equipment-bike">
+          <img src="../assets/moto-spiro-kiya.png" alt="Rendu d’une moto électrique SPIRO orange avec marquage blanc Kiya." width="1417" height="1110" loading="lazy" decoding="async">
+          <figcaption>SPIRO électrique, livrée orange KIYA</figcaption>
+        </figure>
+        <figure class="media-card equipment-team">
+          <img src="../assets/equipe-kiya.webp" alt="Les membres de l’équipe KIYA réunis autour d’une table" width="1360" height="629" loading="lazy" decoding="async">
+          <figcaption>L’équipe KIYA au Bénin</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="shell section" aria-labelledby="commerce-title">
+      <div class="commerce-band">
+        <div>
+          <p class="eyebrow">Pour les commerces</p>
+          <h2 id="commerce-title" class="section-title">Expédiez vos commandes avec KIYA.</h2>
+          <p class="muted">Découvrez les solutions pour vos collectes et vos envois réguliers.</p>
+        </div>
+        <a class="btn btn-primary" href="../web-partners-couriers/DevenirPartenaireLivreur.html">Devenir partenaire</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <a class="brand" href="../web-home/SiteWebKiyaAccueil.html" aria-label="KIYA, accueil">Kiya<span>.</span></a>
+        <p>Livraison urbaine au Bénin</p>
+      </div>
+      <nav aria-label="Pied de page">
+        <a href="../web-solutions-pricing/SolutionsEtTarifs.html">Solutions &amp; tarifs</a>
+        <a href="../web-partners-couriers/DevenirPartenaireLivreur.html">Partenaires</a>
+        <a href="../web-tracking/SuiviColis.html">Suivre un colis</a>
+        <a href="#applications">Applications</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

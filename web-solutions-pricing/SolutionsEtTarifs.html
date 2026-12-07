@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Estimez le prix de votre livraison KIYA et comparez les offres pour particuliers et entreprises.">
+  <title>Tarifs et estimation | KIYA Livraison</title>
+  <script src="../assets/kiya-vitrine.js"></script>
+  <link rel="stylesheet" href="../assets/kiya-vitrine-m3.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="shell site-bar">
+      <a class="brand" href="../web-home/SiteWebKiyaAccueil.html" aria-label="KIYA, accueil">Kiya<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+        <a href="../web-home/SiteWebKiyaAccueil.html">Accueil</a>
+        <a href="../web-home/SiteWebKiyaAccueil.html#applications">Applications</a>
+        <a href="SolutionsEtTarifs.html" aria-current="page">Tarifs</a>
+        <a href="../web-partners-couriers/DevenirPartenaireLivreur.html">Partenariats</a>
+        <a href="../web-tracking/SuiviColis.html">Suivre un colis</a>
+      </nav>
+      <a class="btn btn-primary header-cta store-cta" href="https://play.google.com/store/apps" target="_blank" rel="noopener" aria-label="Ouvrir Google Play dans un nouvel onglet"><span class="store-cta-icon" aria-hidden="true"></span>Google Play</a>
+      <button class="theme-toggle" type="button" aria-label="Thème sombre" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true"></span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="shell page-grid">
+        <div class="stack">
+          <p class="eyebrow">Solutions et tarifs</p>
+          <h1 id="page-title" class="display">Estimez votre course.</h1>
+          <p class="lead">Renseignez les zones, le format du colis et le service souhaité pour estimer votre livraison en FCFA.</p>
+          <p class="muted">Dans la maquette, le choix du paiement est indépendant de la validation de la remise.</p>
+          <figure class="media-card">
+            <img src="../assets/livreur-sac.webp" alt="Livreur KIYA portant son sac de livraison" width="773" height="1020" fetchpriority="high" decoding="async">
+            <figcaption>Un livreur KIYA et son sac de livraison.</figcaption>
+          </figure>
+        </div>
+        <section id="simulateur" class="panel form-panel stack" aria-labelledby="sim-heading">
+          <h2 id="sim-heading" class="panel-title">Simulateur de course</h2>
+          <div class="field-grid">
+            <div class="field">
+              <label for="sim-origin">Zone de départ</label>
+              <select id="sim-origin">
+                <option value="1000">Cotonou Centre (Ganhi, Haie Vive)</option>
+                <option value="1500">Cotonou Élargi (Akpakpa, Fidjrossè)</option>
+                <option value="2000">Abomey-Calavi / Godomey</option>
+                <option value="3000">Porto-Novo / Sèmè-Podji</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sim-destination">Zone d’arrivée</label>
+              <select id="sim-destination">
+                <option value="1000">Cotonou Centre (Ganhi, Haie Vive)</option>
+                <option value="1500">Cotonou Élargi (Akpakpa, Fidjrossè)</option>
+                <option value="2000">Abomey-Calavi / Godomey</option>
+                <option value="3000">Porto-Novo / Sèmè-Podji</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sim-parcel">Format du colis</label>
+              <select id="sim-parcel">
+                <option value="0">Standard · moins de 5 kg</option>
+                <option value="500">Volumineux · 5 à 15 kg (+500 FCFA)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="sim-service">Niveau de service</label>
+              <select id="sim-service">
+                <option value="0">Standard</option>
+                <option value="500">Express (+500 FCFA)</option>
+              </select>
+            </div>
+          </div>
+          <div class="price-strip tonal">
+            <div>
+              <span class="muted">Estimation indicative</span>
+              <output id="sim-total" class="price" aria-live="polite" aria-atomic="true">1 000 FCFA</output>
+            </div>
+            <a id="sim-launch" class="btn btn-primary" href="../client-create-delivery/CreerLivraison.html">Continuer la commande</a>
+          </div>
+          <p class="muted">La zone la plus éloignée détermine le prix de base. Les adresses exactes permettent de confirmer le tarif. Au-delà de 15 kg, un devis est nécessaire.</p>
+        </section>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="offers-heading">
+      <div class="shell stack">
+        <div class="section-head">
+          <h2 id="offers-heading" class="section-title">Une formule selon vos besoins.</h2>
+        </div>
+        <div class="grid-3">
+          <article class="panel offer stack">
+            <p class="eyebrow">Particuliers</p>
+            <h3 class="panel-title">À la course</h3>
+            <p class="price">Dès 1 000 FCFA</p>
+            <p class="muted">Pour vos envois ponctuels de documents, repas ou colis en ville.</p>
+            <div class="actions"><a class="btn btn-secondary" href="../client-create-delivery/CreerLivraison.html">Créer une livraison</a></div>
+          </article>
+          <article class="panel offer tonal stack">
+            <p class="eyebrow">Commerces</p>
+            <h3 class="panel-title">Pack Boutique 50</h3>
+            <p class="price">45 000 FCFA</p>
+            <p class="muted">50 courses, soit 900 FCFA par course. Zones, durée de validité, courses non utilisées et frais éventuels sont à confirmer au devis.</p>
+            <div class="actions"><a class="btn btn-primary" href="../web-partners-couriers/DevenirPartenaireLivreur.html#partner-form">Demander une offre</a></div>
+          </article>
+          <article class="panel offer stack">
+            <p class="eyebrow">Entreprises</p>
+            <h3 class="panel-title">Sur mesure</h3>
+            <p class="price">Sur devis</p>
+            <p class="muted">Flotte dédiée, plusieurs points de collecte et options d’intégration à étudier ensemble.</p>
+            <div class="actions"><a class="btn btn-secondary" href="../web-partners-couriers/DevenirPartenaireLivreur.html#partner-form">Contacter l’équipe</a></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="../web-home/SiteWebKiyaAccueil.html" aria-label="KIYA, accueil">Kiya<span>.</span></a>
+      <p>Livraison urbaine au Bénin</p>
+      <nav aria-label="Navigation de pied de page">
+        <a href="../web-home/SiteWebKiyaAccueil.html">Accueil</a>
+        <a href="../web-partners-couriers/DevenirPartenaireLivreur.html">Partenariats</a>
+        <a href="../web-tracking/SuiviColis.html">Suivre un colis</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const origin = document.getElementById('sim-origin');
+      const destination = document.getElementById('sim-destination');
+      const parcel = document.getElementById('sim-parcel');
+      const service = document.getElementById('sim-service');
+      const total = document.getElementById('sim-total');
+      const launch = document.getElementById('sim-launch');
+      const orderPath = launch.getAttribute('href');
+      const format = new Intl.NumberFormat('fr-FR');
+
+      function updateTotal() {
+        const base = Math.max(Number(origin.value), Number(destination.value));
+        const amount = base + Number(parcel.value) + Number(service.value);
+        total.value = format.format(amount) + ' FCFA';
+        const params = new URLSearchParams({
+          pickup: origin.selectedOptions[0].textContent,
+          delivery: destination.selectedOptions[0].textContent,
+          base: String(base),
+          parcel: parcel.value,
+          service: service.value
+        });
+        launch.href = orderPath + '?' + params.toString();
+      }
+
+      [origin, destination, parcel, service].forEach((field) => {
+        field.addEventListener('change', updateTotal);
+      });
+      updateTotal();
+    })();
+  </script>
+</body>
+</html>

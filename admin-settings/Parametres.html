@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Paramètres — KIYA Control</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root" data-screen="admin-settings">
+  <div class="k-admin">
+    <aside class="k-admin__side" aria-label="Menu KIYA Control">
+      <div class="k-admin__brand"><span class="k-wordmark">KIYA</span><span class="k-role">Control</span></div>
+      <nav class="k-admin__nav" aria-label="Navigation administration">
+        <span class="k-admin__navlabel">Pilotage</span>
+        <a href="../admin-overview/VueEnsemble.html"><i data-k-icon="layout-grid"></i>Vue d’ensemble</a>
+        <a href="../admin-dispatch/DashboardAdminDispatch.html"><i data-k-icon="map"></i>Supervision<span class="k-count" data-control-notifications hidden></span></a>
+        <a href="../admin-orders/GestionCommandes.html"><i data-k-icon="package"></i>Commandes</a>
+        <span class="k-admin__navlabel">Personnes</span>
+        <a href="../admin-couriers/GestionLivreurs.html"><i data-k-icon="bike"></i>Livreurs</a>
+        <a href="../admin-clients/GestionClients.html"><i data-k-icon="users"></i>Clients</a>
+        <a href="../admin-partners-finance/PartenairesEtFinances.html"><i data-k-icon="store"></i>Partenaires et finances</a>
+        <span class="k-admin__navlabel">Finance</span>
+        <a href="../admin-payments/PaiementsRemboursements.html"><i data-k-icon="wallet"></i>Paiements</a>
+        <a href="../admin-reports/RapportsExport.html"><i data-k-icon="chart-column"></i>Rapports et export</a>
+        <span class="k-admin__navlabel">Système</span>
+        <a href="../admin-roles-audit/RolesEtAudit.html"><i data-k-icon="shield-check"></i>Rôles et audit</a>
+        <a href="../admin-settings/Parametres.html" aria-current="page"><i data-k-icon="settings"></i>Paramètres</a>
+      </nav>
+      <div class="k-admin__user">
+        <span class="k-avatar" aria-hidden="true">AB</span>
+        <div style="min-width:0"><div class="k-label k-truncate">Adjovi Béatrice</div><div class="k-caption k-truncate">Dispatcher · chargée clientèle</div></div>
+        <a class="k-btn k-btn--icon k-btn--ghost k-btn--sm" href="../admin-login/ConnexionAdmin.html" aria-label="Se déconnecter" style="margin-left:auto"><i data-k-icon="log-out"></i></a>
+      </div>
+    </aside>
+
+    <div style="min-width:0;display:flex;flex-direction:column">
+      <header class="k-admin__top">
+        <div><h1 class="k-h2">Paramètres</h1><p class="k-caption">Tarifs, opérations et règles de preuve</p></div>
+
+        <div class="k-admin__actions">
+          <a class="k-btn k-btn--icon k-btn--ghost" href="../admin-orders/GestionCommandes.html" aria-label="Dossiers à traiter"><i data-k-icon="bell"></i></a>
+        </div>
+      </header>
+
+      <main id="main" class="k-admin__main" tabindex="-1">
+        <form class="k-admin__grid" data-settings-form>
+          <section class="k-card k-span-6 k-stack" style="--k-gap:14px" aria-labelledby="st-price">
+            <div class="k-panel-head"><h2 id="st-price" class="k-h3">Tarifs (FCFA)</h2><span class="k-badge k-badge--outline"><i data-k-icon="shield-check"></i>Administrateur</span></div>
+            <div class="k-field-grid">
+              <div class="k-field"><label for="s-base">Course de base</label><input id="s-base" class="k-input k-num" type="number" value="1000" min="0" step="50"></div>
+              <div class="k-field"><label for="s-km">Par km au-delà de 3 km</label><input id="s-km" class="k-input k-num" type="number" value="150" min="0" step="10"></div>
+              <div class="k-field"><label for="s-exp">Supplément Express</label><input id="s-exp" class="k-input k-num" type="number" value="500" min="0" step="50"></div>
+              <div class="k-field"><label for="s-biz">Remise entreprise (%)</label><input id="s-biz" class="k-input k-num" type="number" value="10" min="0" max="50"></div>
+            </div>
+          </section>
+          <section class="k-card k-span-6 k-stack" style="--k-gap:14px" aria-labelledby="st-ops">
+            <h2 id="st-ops" class="k-h3">Opérations</h2>
+            <div class="k-field-grid">
+              <div class="k-field"><label for="s-hours">Heures de service</label><input id="s-hours" class="k-input" value="07:00 – 22:00"></div>
+              <div class="k-field"><label for="s-zone">Zone couverte</label><select id="s-zone" class="k-input"><option>Cotonou</option><option>Cotonou + Abomey-Calavi</option><option>Grand Nokoué</option></select></div>
+              <div class="k-field"><label for="s-wait">Attente max. au retrait (min)</label><input id="s-wait" class="k-input k-num" type="number" value="10"></div>
+              <div class="k-field"><label for="s-cash">Plafond espèces / livreur</label><input id="s-cash" class="k-input k-num" type="number" value="50000" step="1000"></div>
+            </div>
+          </section>
+          <section class="k-card k-span-6" aria-labelledby="st-proof"><h2 id="st-proof" class="k-h3" style="margin-bottom:8px">Preuves de remise</h2><div class="k-settings">
+            <div class="k-setting"><span class="k-item__icon"><i data-k-icon="qr-code"></i></span><span class="k-setting__body"><span class="k-title" style="display:block">QR obligatoire au retrait</span><span class="k-caption">Le livreur ne peut pas démarrer sans scan</span></span><label class="k-switch"><input type="checkbox" checked aria-label="QR obligatoire au retrait"><span class="k-switch__track"></span></label></div>
+            <div class="k-setting"><span class="k-item__icon"><i data-k-icon="key-round"></i></span><span class="k-setting__body"><span class="k-title" style="display:block">Code de secours à 6 chiffres</span><span class="k-caption">Si le QR de remise est illisible</span></span><label class="k-switch"><input type="checkbox" checked aria-label="Code de secours"><span class="k-switch__track"></span></label></div>
+            <div class="k-setting"><span class="k-item__icon"><i data-k-icon="camera"></i></span><span class="k-setting__body"><span class="k-title" style="display:block">Photo obligatoire en cas d’absence</span><span class="k-caption">Avant de déclarer une non-remise</span></span><label class="k-switch"><input type="checkbox" checked aria-label="Photo obligatoire en cas d’absence"><span class="k-switch__track"></span></label></div>
+          </div></section>
+          <section class="k-card k-span-6" aria-labelledby="st-notif"><h2 id="st-notif" class="k-h3" style="margin-bottom:8px">Notifications</h2><div class="k-settings">
+            <div class="k-setting"><span class="k-item__icon"><i data-k-icon="message-circle"></i></span><span class="k-setting__body"><span class="k-title" style="display:block">SMS au destinataire</span><span class="k-caption">Lien de suivi et code de réception</span></span><label class="k-switch"><input type="checkbox" checked aria-label="SMS au destinataire"><span class="k-switch__track"></span></label></div>
+            <div class="k-setting"><span class="k-item__icon"><i data-k-icon="bell"></i></span><span class="k-setting__body"><span class="k-title" style="display:block">Alerte retard supervision</span><span class="k-caption">Au-delà de 15 min de retard</span></span><label class="k-switch"><input type="checkbox" checked aria-label="Alerte retard supervision"><span class="k-switch__track"></span></label></div>
+            <div class="k-setting"><span class="k-item__icon"><i data-k-icon="tag"></i></span><span class="k-setting__body"><span class="k-title" style="display:block">Messages promotionnels</span><span class="k-caption">Avec consentement du client</span></span><label class="k-switch"><input type="checkbox" aria-label="Messages promotionnels"><span class="k-switch__track"></span></label></div>
+          </div></section>
+          <div class="k-span-12 k-card k-row k-row--between k-sticky" style="bottom:16px;top:auto;box-shadow:var(--k-shadow-3)" data-save-bar hidden>
+            <span class="k-body-sm"><i data-k-icon="info" class="k-icon--sm"></i> Modifications non enregistrées. Elles seront tracées dans le journal d’audit.</span>
+            <div class="k-btn-group"><button class="k-btn" type="button" data-save-cancel>Annuler</button><button class="k-btn k-btn--primary" type="submit">Enregistrer</button></div>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

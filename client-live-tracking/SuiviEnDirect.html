@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Suivi en direct — KIYA Client</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-flow.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-client.js" defer></script>
+</head>
+<body class="k-root k-device-page">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+
+        <header class="k-appbar">
+          <a class="k-btn k-btn--icon k-btn--ghost" href="../client-home/AccueilClient.html" aria-label="Retour à l’accueil"><i data-k-icon="arrow-left"></i></a>
+          <div class="k-appbar__title">Suivi du colis<span id="client-track-reference" class="k-appbar__sub k-num">Chargement…</span></div>
+          <div class="k-appbar__end">
+            <button id="client-refresh" class="k-btn k-btn--icon k-btn--ghost" type="button" aria-label="Actualiser le suivi"><i data-k-icon="refresh-cw"></i></button>
+          </div>
+        </header>
+
+        <main class="k-scroll" data-client-view="tracking" data-guest-url="../web-tracking/SuiviColis.html" tabindex="-1">
+          <!-- Carte -->
+          <div id="client-track-map" class="k-map k-map--flush" data-k-map data-k-route="14,74 26,60 26,46 46,42 62,38 74,32" data-k-progress="0" style="height:260px" role="img" aria-label="Carte de l’itinéraire entre la collecte et la destination">
+            <span class="k-map__label" style="--x:46%;--y:56%">Cadjèhoun</span>
+            <span class="k-map__label k-map__label--water" style="--x:50%;--y:95%">Lagune de Cotonou</span>
+            <div class="k-pin k-pin--pick" style="--x:14%;--y:74%"><span class="k-pin__head"><i data-k-icon="package"></i></span><span class="k-pin__label">Collecte</span></div>
+            <div class="k-pin k-pin--drop" style="--x:74%;--y:32%"><span class="k-pin__head"><i data-k-icon="home"></i></span><span class="k-pin__label">Destination</span></div>
+            <div class="k-courier-dot" hidden><span><i data-k-icon="bike"></i></span></div>
+            <div class="k-map__overlay k-map__overlay--tl"><span id="client-track-gps" class="k-map-pill" hidden><span class="k-badge__dot" style="background:var(--k-success)"></span>Suivi GPS actif</span></div>
+            <div class="k-map__overlay k-map__overlay--bl"><div id="client-track-eta" class="k-map-eta" hidden><i data-k-icon="clock" style="color:var(--k-orange)"></i><div><div id="client-track-eta-value" class="k-map-eta__value">12 min</div><div class="k-map-eta__label">Arrivée estimée</div></div></div></div>
+          </div>
+
+          <div class="k-content" style="margin-top:-20px;position:relative;z-index:4;border-radius:24px 24px 0 0;background:var(--k-canvas)">
+            <div id="client-track-loading" class="k-card k-stack" style="--k-gap:10px">
+              <span class="k-skeleton k-skeleton--title"></span><span class="k-skeleton k-skeleton--text" style="width:80%"></span><span class="k-skeleton k-skeleton--text" style="width:60%"></span>
+            </div>
+            <p id="client-track-status" class="k-status-line" role="status"></p>
+
+            <div id="client-track-content" class="k-stack" style="--k-gap:16px" hidden>
+
+              <!-- Statut -->
+              <section class="k-card k-stack" style="--k-gap:12px" aria-labelledby="client-track-guidance">
+                <div class="k-row k-row--between">
+                  <div id="client-track-step"></div>
+                  <span id="client-track-updated" class="k-caption"></span>
+                </div>
+                <p id="client-track-guidance" class="k-title"></p>
+                <div class="k-order__route">
+                  <i class="is-pick"></i><span id="client-track-route-pick"></span>
+                  <i class="is-drop"></i><span id="client-track-route-drop"></span>
+                </div>
+              </section>
+
+              <!-- Livreur -->
+              <section class="k-card" aria-label="Livreur">
+                <div class="k-courier">
+                  <span id="client-track-avatar" class="k-avatar k-avatar--lg">…</span>
+                  <div class="k-courier__meta">
+                    <div id="client-track-courier" class="k-courier__name">Livreur à affecter</div>
+                    <div id="client-track-courier-sub" class="k-courier__sub k-truncate"></div>
+                  </div>
+                  <button class="k-btn k-btn--icon" type="button" aria-label="Envoyer un message au livreur" data-client-contact hidden><i data-k-icon="message-circle"></i></button>
+                  <button class="k-btn k-btn--icon k-btn--tonal" type="button" aria-label="Appeler le livreur" data-client-contact hidden><i data-k-icon="phone"></i></button>
+                </div>
+              </section>
+
+              <button class="k-detail-row k-detail-row--accent" type="button" data-k-open="pickup-sheet" data-mirror="client-pickup-card" hidden><span class="k-item__icon k-item__icon--accent"><i data-k-icon="qr-code"></i></span><span>QR de retrait<small>À montrer au livreur au point de collecte</small></span></button>
+
+              <!-- Étapes -->
+              <section class="k-card k-stack" style="--k-gap:14px" aria-labelledby="progress-title">
+                <h2 id="progress-title" class="k-h3">Étapes</h2>
+                <ol id="client-progress" class="k-timeline" aria-label="Étapes de la livraison"></ol>
+              </section>
+
+              <button class="k-detail-row" type="button" data-k-open="guest-sheet" data-mirror="client-guest-card" hidden><span class="k-item__icon"><i data-k-icon="message-circle"></i></span><span>Lien du destinataire<small>Suivi et confirmation sans compte</small></span></button>
+              <button class="k-detail-row" type="button" data-k-open="details-sheet"><span class="k-item__icon"><i data-k-icon="receipt"></i></span><span>Détails et paiement<small id="client-track-summary"></small></span></button>
+              <button class="k-detail-row" type="button" data-k-open="history-sheet"><span class="k-item__icon"><i data-k-icon="history"></i></span><span>Historique<small>Chaque changement est horodaté</small></span></button>
+
+
+            </div>
+          </div>
+        </main>
+
+        <nav class="k-tabbar" aria-label="Navigation principale">
+          <a class="k-tab" href="../client-home/AccueilClient.html"><span class="k-tab__pill"><i data-k-icon="home"></i></span>Accueil</a>
+          <a class="k-tab" href="../client-create-delivery/CreerLivraison.html"><span class="k-tab__pill"><i data-k-icon="package-plus"></i></span>Envoyer</a>
+          <a class="k-tab" href="../client-history/Historique.html" aria-current="page"><span class="k-tab__pill"><i data-k-icon="history"></i></span>Commandes</a>
+          <a class="k-tab" href="../client-profile/ProfilEtAide.html"><span class="k-tab__pill"><i data-k-icon="user"></i></span>Profil</a>
+        </nav>
+
+        <div class="k-sheet k-sheet--local" id="pickup-sheet" hidden aria-labelledby="pickup-sheet-title">
+          <div class="k-sheet__handle"></div>
+          <div class="k-sheet__head"><h2 class="k-sheet__title" id="pickup-sheet-title">QR de retrait<span data-ref-from="client-track-reference"></span></h2><button class="k-btn k-btn--icon" type="button" data-k-close aria-label="Fermer"><i data-k-icon="x"></i></button></div>
+          <div class="k-sheet__body">
+            <!-- QR d'enlèvement, ouvert dans un panneau -->
+              <section id="client-pickup-card" class="k-qr" aria-label="QR de retrait" hidden>
+                                <div class="k-qr__frame"><div id="client-pickup-qr" aria-label="QR d’enlèvement illustratif"></div></div>
+                <p class="k-body-sm" style="text-align:center">Le livreur scanne ce code au point de collecte. Le suivi GPS démarre ensuite.</p>
+                <div class="k-copy" style="width:100%">
+                  <label for="client-pickup-token" class="k-sr">Jeton d’enlèvement de démonstration</label>
+                  <input id="client-pickup-token" class="k-input" type="text" readonly>
+                  <button id="client-pickup-copy" class="k-btn" type="button" aria-label="Copier le jeton d’enlèvement"><i data-k-icon="copy"></i></button>
+                </div>
+                <span class="k-caption" style="text-align:center">Démo : collez ce jeton dans KIYA Pro pour simuler le scan.</span>
+              </section>
+          </div>
+        </div>
+        <div class="k-sheet k-sheet--local" id="guest-sheet" hidden aria-labelledby="guest-sheet-title">
+          <div class="k-sheet__handle"></div>
+          <div class="k-sheet__head"><h2 class="k-sheet__title" id="guest-sheet-title">Lien du destinataire<span class="k-sheet__sub">Le destinataire suit le colis et confirme la réception sans créer de compte.</span></h2><button class="k-btn k-btn--icon" type="button" data-k-close aria-label="Fermer"><i data-k-icon="x"></i></button></div>
+          <div class="k-sheet__body">
+            <div id="client-guest-card" class="k-stack" style="--k-gap:14px" hidden>
+                  <div class="k-copy">
+                    <label for="client-guest-link" class="k-sr">Lien temporaire</label>
+                    <input id="client-guest-link" class="k-input" type="url" readonly>
+                    <button id="client-copy" class="k-btn" type="button" aria-label="Copier le lien"><i data-k-icon="copy"></i></button>
+                  </div>
+                  <a id="client-guest-preview" class="k-btn k-btn--tonal k-btn--sm" href="#" target="_blank" rel="noopener"><i data-k-icon="arrow-up-right" class="k-icon--sm"></i>Ouvrir la page destinataire</a>
+                  <div class="k-card k-card--muted">
+                    <span class="k-overline">SMS simulé</span>
+                    <p id="client-sms" class="k-body-sm" style="margin-top:6px"></p>
+                  </div>
+                  <span class="k-caption">Aucun message n’est envoyé.</span>
+                            </div>
+          </div>
+        </div>
+        <div class="k-sheet k-sheet--local" id="details-sheet" hidden aria-labelledby="details-sheet-title">
+          <div class="k-sheet__handle"></div>
+          <div class="k-sheet__head"><h2 class="k-sheet__title" id="details-sheet-title">Détails et paiement<span data-ref-from="client-track-reference"></span></h2><button class="k-btn k-btn--icon" type="button" data-k-close aria-label="Fermer"><i data-k-icon="x"></i></button></div>
+          <div class="k-sheet__body">
+            <div class="k-stack" style="--k-gap:14px">
+                  <dl id="client-cycles" class="k-dl"></dl>
+                  <div class="k-row k-row--between" style="padding-top:4px">
+                    <span class="k-body-sm">Montant</span><span id="client-pay-amount" class="k-amount"></span>
+                  </div>
+                  <button id="client-pay" class="k-btn k-btn--primary k-btn--block" type="button" hidden><i data-k-icon="smartphone"></i>Payer par Mobile Money · démo</button>
+                            </div>
+          </div>
+        </div>
+        <div class="k-sheet k-sheet--local" id="history-sheet" hidden aria-labelledby="history-sheet-title">
+          <div class="k-sheet__handle"></div>
+          <div class="k-sheet__head"><h2 class="k-sheet__title" id="history-sheet-title">Historique<span class="k-sheet__sub">Chaque changement d’état est horodaté.</span></h2><button class="k-btn k-btn--icon" type="button" data-k-close aria-label="Fermer"><i data-k-icon="x"></i></button></div>
+          <div class="k-sheet__body">
+
+                  <ol id="client-history" class="k-timeline"></ol>
+                
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Client · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

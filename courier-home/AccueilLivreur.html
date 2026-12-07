@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Missions — KIYA Pro</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-flow.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-pro.js" defer></script>
+</head>
+<body class="k-root k-device-page" data-pro-page="home" data-home="../courier-home/AccueilLivreur.html" data-mission="../courier-mission-navigation/NavigationMission.html" data-scan="../courier-qr-scan/ScanQRCode.html" data-code="../courier-otp-fallback/CodeOTPSecours.html" data-resolution="../courier-proof-resolution/PreuveEtIncident.html">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+
+        <header class="k-appbar">
+          <span class="k-wordmark">KIYA</span>
+          <span class="k-role k-role--courier">Livreur</span>
+          <div class="k-appbar__end" data-pro-queue>
+            <span class="k-badge k-badge--done" data-pro-online><span class="k-badge__dot"></span>En ligne</span>
+            <button class="k-btn k-btn--icon k-btn--ghost k-has-count" type="button" aria-label="Connexion et synchronisation" data-k-open="network-sheet"><i data-k-icon="refresh-cw"></i><span class="k-count" data-pro-queue-count hidden>0</span></button>
+          </div>
+        </header>
+        <div class="k-netbar" data-pro-netbar hidden><span data-pro-netbar-icon style="display:contents"></span><span data-pro-netbar-text></span><button class="k-netbar__action" type="button" data-pro-sync hidden>Synchroniser</button></div>
+
+        <main class="k-scroll" data-pro-content tabindex="-1">
+          <div class="k-content">
+            <div class="k-alert" data-pro-feedback role="status" tabindex="-1" hidden></div>
+
+            <div class="k-row k-enter" style="--k-gap:14px">
+              <span class="k-avatar k-avatar--lg k-avatar--dark" aria-hidden="true">MK</span>
+              <div class="k-grow">
+                <h1 class="k-h2">Bonjour Moussa</h1>
+                <p class="k-body-sm"><span class="k-stars"><i data-k-star></i>4,9</span> · Moto KIYA <span class="k-plate">2ET 9133</span></p>
+              </div>
+            </div>
+
+            <!-- Disponibilité -->
+            <section id="status-card" class="k-card k-row" style="--k-gap:14px" aria-labelledby="status-title">
+              <span class="k-item__icon k-item__icon--accent"><i data-k-icon="radio"></i></span>
+              <div class="k-grow">
+                <h2 id="status-title" class="k-title">Disponible</h2>
+                <p id="status-desc" class="k-caption">Affectations par la supervision KIYA. GPS en veille.</p>
+              </div>
+              <button id="availability-toggle" class="k-switch-btn" type="button" role="switch" aria-checked="true" aria-labelledby="status-title" data-action="availability" data-next="unavailable"></button>
+            </section>
+
+            <section class="k-stack" style="--k-gap:12px" data-jobs-assigned hidden>
+              <div class="k-section-head"><h2 class="k-h3">Nouvelle mission</h2><span class="k-timer"><i data-k-icon="clock" class="k-icon--sm"></i>À démarrer</span></div>
+              <div class="k-stack" style="--k-gap:12px" data-job-list></div>
+            </section>
+            <section class="k-stack" style="--k-gap:12px" data-jobs-active hidden>
+              <div class="k-section-head"><h2 class="k-h3">Mission en cours</h2><span class="k-badge k-badge--live"><span class="k-badge__dot"></span>GPS actif</span></div>
+              <div class="k-stack" style="--k-gap:12px" data-job-list></div>
+            </section>
+            <section class="k-stack" style="--k-gap:12px" data-jobs-return hidden>
+              <div class="k-section-head"><h2 class="k-h3">Retour à confirmer</h2></div>
+              <div class="k-stack" style="--k-gap:12px" data-job-list></div>
+            </section>
+
+            <div class="k-card k-card--flat" data-jobs-empty hidden>
+              <div class="k-empty" style="padding:24px 8px">
+                <span class="k-empty__art"><i data-k-icon="inbox"></i></span>
+                <span class="k-empty__title">Aucune mission pour l’instant</span>
+                <span class="k-empty__text">Restez disponible : la supervision KIYA vous affectera la prochaine course.</span>
+              </div>
+            </div>
+
+            <!-- Revenus -->
+            <section id="revenus" class="k-stack" style="--k-gap:12px;scroll-margin-top:16px" aria-labelledby="revenus-title">
+              <div class="k-section-head"><h2 id="revenus-title" class="k-h3">Ma journée</h2><span class="k-caption">Exemple</span></div>
+              <div class="k-grid-2">
+                <div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="wallet" class="k-icon--sm"></i>Revenus</span><span class="k-kpi__value">11 200<small>FCFA</small></span><span class="k-kpi__meta">8 courses</span></div>
+                <div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="bike" class="k-icon--sm"></i>Objectif</span><span class="k-kpi__value">8<small>/ 12</small></span><div class="k-progress"><span style="width:66%"></span></div></div>
+              </div>
+            </section>
+
+            <details class="k-collapsible" data-jobs-other hidden>
+              <summary><span class="k-item__icon"><i data-k-icon="history"></i></span><span>Historique des missions<small><span id="jobs-other-count">0</span> mission(s) sur cet appareil</small></span></summary>
+              <div class="k-collapsible__body k-stack" style="--k-gap:12px" data-job-list></div>
+            </details>
+
+            <div class="k-alert"><i data-k-icon="shield-check"></i><div>Votre position n’est partagée que pendant une mission active, entre le scan de retrait et la remise.</div></div>
+          </div>
+        </main>
+
+        <nav class="k-tabbar" aria-label="Navigation livreur">
+          <a class="k-tab" href="AccueilLivreur.html" aria-current="page"><span class="k-tab__pill"><i data-k-icon="clipboard-list"></i></span>Missions</a>
+          <a class="k-tab" data-pro-route="mission" href="../courier-mission-navigation/NavigationMission.html"><span class="k-tab__pill"><i data-k-icon="navigation"></i></span>Mission</a>
+          <a class="k-tab" data-pro-route="scan" href="../courier-qr-scan/ScanQRCode.html"><span class="k-tab__pill"><i data-k-icon="scan-line"></i></span>Scanner</a>
+          <a class="k-tab" href="../courier-earnings/Revenus.html"><span class="k-tab__pill"><i data-k-icon="wallet"></i></span>Revenus</a>
+        </nav>
+
+        <!-- Connexion simulée -->
+        <div class="k-sheet k-sheet--local" id="network-sheet" hidden aria-labelledby="network-title">
+          <div class="k-sheet__handle"></div>
+          <div class="k-sheet__head">
+            <h2 class="k-sheet__title" id="network-title">Connexion de la maquette</h2>
+            <button class="k-btn k-btn--icon k-btn--sm k-btn--ghost" type="button" data-k-close aria-label="Fermer"><i data-k-icon="x"></i></button>
+          </div>
+          <div class="k-sheet__body">
+            <p class="k-body-sm" data-pro-network-text role="status">En ligne</p>
+            <label class="k-switch"><input type="checkbox" data-pro-offline><span class="k-switch__track"></span><span><span class="k-label" style="display:block">Simuler le mode hors connexion</span><span class="k-caption">Les scans sont gardés puis synchronisés</span></span></label>
+            <button class="k-btn k-btn--primary k-btn--block" type="button" data-pro-sync hidden><i data-k-icon="refresh-cw"></i>Synchroniser maintenant</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Pro · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

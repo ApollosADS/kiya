@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Connexion — KIYA Control</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root" data-screen="admin-login" data-next="../admin-overview/VueEnsemble.html">
+  <div class="k-auth">
+    <aside class="k-auth__aside" aria-hidden="true">
+      <img src="../assets/equipe-kiya.webp" alt="">
+      <div class="k-admin__brand" style="padding:0"><span class="k-wordmark" style="color:#fff">KIYA</span><span class="k-role">Control</span></div>
+      <div class="k-stack" style="--k-gap:12px;max-width:420px">
+        <h2 class="k-display" style="color:#fff">Supervisez chaque livraison, de la commande à la remise.</h2>
+        <p class="k-body" style="color:rgba(255,255,255,.8)">Affectation, preuves, paiements et audit au même endroit.</p>
+      </div>
+    </aside>
+    <main class="k-auth__main" id="main">
+      <div class="k-auth__card">
+        <span class="k-wordmark">KIYA</span>
+        <form class="k-stack" style="--k-gap:18px" data-admin-login data-admin-step="1" novalidate>
+          <div class="k-stack" style="--k-gap:6px"><h1 class="k-h1">Connexion à KIYA Control</h1><p class="k-body-sm">Réservé aux équipes KIYA. Chaque connexion est enregistrée dans le journal d’audit.</p></div>
+          <div class="k-field"><label for="ad-email">E-mail professionnel</label><input id="ad-email" class="k-input" name="email" type="email" autocomplete="username" placeholder="prenom.nom@kiya.bj" value="adjovi.b@kiya.bj"></div>
+          <div class="k-field"><label for="ad-pw">Mot de passe</label><div class="k-input-wrap"><input id="ad-pw" class="k-input" style="padding-left:16px;padding-right:52px" name="password" type="password" autocomplete="current-password" placeholder="8 caractères minimum"><button class="k-btn k-btn--icon k-btn--ghost k-btn--sm" type="button" data-toggle-pw aria-label="Afficher le mot de passe" style="position:absolute;right:6px"><i data-k-icon="eye"></i></button></div></div>
+          <div class="k-row k-row--between"><label class="k-check"><input type="checkbox"><span>Rester connecté 8 h</span></label><a class="k-link" href="#" data-toast="Lien de réinitialisation envoyé (simulation)." data-toast-type="info">Mot de passe oublié ?</a></div>
+          <button class="k-btn k-btn--primary k-btn--lg k-btn--block" type="submit">Continuer</button>
+        </form>
+        <div class="k-stack" style="--k-gap:18px" data-admin-step="2" hidden>
+          <div class="k-stack" style="--k-gap:6px"><h1 class="k-h1">Vérification en deux étapes</h1><p class="k-body-sm">Saisissez le code à 6 chiffres de votre application d’authentification.</p></div>
+          <div class="k-otp" role="group" aria-label="Code à 6 chiffres"><input aria-label="Chiffre 1"><input aria-label="Chiffre 2"><input aria-label="Chiffre 3"><input aria-label="Chiffre 4"><input aria-label="Chiffre 5"><input aria-label="Chiffre 6"></div>
+          <button class="k-btn k-btn--primary k-btn--lg k-btn--block" type="button" data-admin-verify>Se connecter</button>
+        </div>
+        <p class="k-status-line k-status-line--error" data-auth-status role="status"></p>
+        <div class="k-alert"><i data-k-icon="info"></i><div>Démo : mot de passe de 8 caractères au choix, puis tout code à 6 chiffres. Une adresse contenant « invite » montre l’accès refusé.</div></div>
+        <p class="k-caption"><a class="k-link" href="../index.html">Retour au portail</a></p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

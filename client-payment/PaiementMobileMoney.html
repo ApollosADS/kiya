@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Paiement Mobile Money — KIYA Client</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root k-device-page" data-screen="payment">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+        <header class="k-appbar">
+          <a class="k-btn k-btn--icon k-btn--ghost" href="../client-order-summary/Recapitulatif.html" aria-label="Retour"><i data-k-icon="arrow-left"></i></a>
+          <div class="k-appbar__title">Paiement<span class="k-appbar__sub">Mobile Money · simulé</span></div>
+          
+        </header>
+        <main class="k-scroll" tabindex="-1">
+          <div class="k-content" style="gap:18px;flex:1;display:flex;flex-direction:column">
+            <!-- Choix -->
+            <section class="k-stack" style="--k-gap:16px" data-pay-state="choose">
+              <div class="k-card k-row k-row--between"><span class="k-body-sm">Montant à payer</span><span class="k-amount" style="font-size:22px">1 500 FCFA</span></div>
+              <h2 class="k-h3">Opérateur</h2>
+              <div class="k-stack" style="--k-gap:10px" data-k-single role="radiogroup" aria-label="Opérateur Mobile Money">
+                <button class="k-choice" type="button" role="radio" aria-checked="true" style="flex-direction:row;align-items:center;gap:12px;text-align:left"><span class="k-avatar" style="background:#FFCC00;color:#111">M</span><span class="k-stack" style="--k-gap:2px;flex:1"><span class="k-title">MTN MoMo</span><span class="k-caption">Validation sur votre téléphone</span></span></button>
+                <button class="k-choice" type="button" role="radio" aria-checked="false" style="flex-direction:row;align-items:center;gap:12px;text-align:left"><span class="k-avatar" style="background:#0057A8;color:#fff">M</span><span class="k-stack" style="--k-gap:2px;flex:1"><span class="k-title">Moov Money</span><span class="k-caption">Validation sur votre téléphone</span></span></button>
+                <button class="k-choice" type="button" role="radio" aria-checked="false" style="flex-direction:row;align-items:center;gap:12px;text-align:left"><span class="k-avatar k-avatar--dark">C</span><span class="k-stack" style="--k-gap:2px;flex:1"><span class="k-title">Celtiis Cash</span><span class="k-caption">Validation sur votre téléphone</span></span></button>
+              </div>
+              <div class="k-field"><label for="pay-phone">Numéro Mobile Money</label><div class="k-input-prefix"><span>+229</span><input id="pay-phone" class="k-input k-num" type="tel" inputmode="tel" value="01 97 00 00 00"></div></div>
+              <div class="k-alert"><i data-k-icon="info"></i><div>Paiement simulé : aucun débit réel. Vous validerez avec votre code secret sur votre téléphone, jamais dans KIYA.</div></div>
+            </section>
+            <!-- Attente -->
+            <section class="k-hero-state" data-pay-state="pending" hidden>
+              <span class="k-hero-state__art k-hero-state__art--wait k-pulse"><i data-k-icon="smartphone"></i></span>
+              <h2 class="k-h1">Validez sur votre téléphone</h2>
+              <p class="k-body">Une demande de 1 500 FCFA a été envoyée au <b class="k-num">01 97 00 00 00</b>. Composez votre code secret MTN MoMo pour confirmer.</p>
+              <span class="k-timer"><i data-k-icon="clock" class="k-icon--sm"></i>Expire dans <span data-pay-left>1:30</span></span>
+              <div class="k-progress" style="width:100%"><span data-pay-progress style="width:100%"></span></div>
+              <button class="k-btn k-btn--ghost k-btn--sm" type="button" data-pay-go="failed">Démo : simuler un échec</button>
+            </section>
+            <!-- Échec -->
+            <section class="k-hero-state" data-pay-state="failed" hidden>
+              <span class="k-hero-state__art k-hero-state__art--error"><i data-k-icon="circle-x"></i></span>
+              <h2 class="k-h1">Paiement non abouti</h2>
+              <p class="k-body">Le solde semble insuffisant ou la demande a expiré. Votre commande n’est pas encore confirmée et rien n’a été débité.</p>
+              <div class="k-card k-card--muted" style="width:100%;text-align:left"><dl class="k-dl"><div><dt>Montant</dt><dd>1 500 FCFA</dd></div><div><dt>Opérateur</dt><dd>MTN MoMo</dd></div><div><dt>Code erreur</dt><dd class="k-num">MM-402</dd></div></dl></div>
+            </section>
+            <!-- Réussite -->
+            <section class="k-hero-state" data-pay-state="success" hidden>
+              <span class="k-hero-state__art k-hero-state__art--ok"><i data-k-icon="circle-check"></i></span>
+              <h2 class="k-h1">Commande confirmée</h2>
+              <p class="k-body">Paiement reçu. Un livreur KIYA va être affecté à votre course.</p>
+              <div class="k-card" style="width:100%;text-align:left"><dl class="k-dl"><div><dt>Référence</dt><dd class="k-num">KY-00259</dd></div><div><dt>Montant payé</dt><dd>1 500 FCFA</dd></div><div><dt>Transaction</dt><dd class="k-num">MP260712.1432.A8F2</dd></div><div><dt>Date</dt><dd>07/12/2026 14:32</dd></div></dl></div>
+              <button class="k-btn k-btn--ghost k-btn--sm" type="button" data-toast="Reçu PDF simulé : aucun fichier n’est généré dans la maquette."><i data-k-icon="download" class="k-icon--sm"></i>Télécharger le reçu</button>
+            </section>
+          </div>
+        </main>
+        <footer class="k-actionbar" style="flex-direction:column;align-items:stretch;gap:8px">
+          <button class="k-btn k-btn--primary k-btn--lg k-btn--block" type="button" data-pay-go="pending" data-pay-show="choose">Payer 1 500 FCFA</button>
+          <button class="k-btn k-btn--block" type="button" data-pay-go="choose" data-pay-show="pending">Annuler la demande</button>
+          <button class="k-btn k-btn--primary k-btn--lg k-btn--block" type="button" data-pay-go="pending" data-pay-show="failed"><i data-k-icon="refresh-cw"></i>Réessayer</button>
+          <a class="k-btn k-btn--block" href="../client-create-delivery/CreerLivraison.html" data-pay-show="failed"><i data-k-icon="banknote"></i>Payer à la livraison</a>
+          <a class="k-btn k-btn--primary k-btn--lg k-btn--block" href="../client-live-tracking/SuiviEnDirect.html" data-pay-show="success"><i data-k-icon="navigation"></i>Suivre ma livraison</a>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Client · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

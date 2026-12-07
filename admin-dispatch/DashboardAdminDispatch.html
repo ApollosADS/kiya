@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Supervision — KIYA Control</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-flow.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-control.js" defer></script>
+</head>
+<body class="k-root" data-control="dispatch" data-orders-url="../admin-orders/GestionCommandes.html" data-dispatch-url="../admin-dispatch/DashboardAdminDispatch.html">
+  <div class="k-admin">
+    <aside class="k-admin__side" aria-label="Menu KIYA Control">
+      <div class="k-admin__brand"><span class="k-wordmark">KIYA</span><span class="k-role">Control</span></div>
+      <nav class="k-admin__nav" aria-label="Navigation administration">
+        <span class="k-admin__navlabel">Pilotage</span>
+        <a href="../admin-overview/VueEnsemble.html"><i data-k-icon="layout-grid"></i>Vue d’ensemble</a>
+        <a href="../admin-dispatch/DashboardAdminDispatch.html" aria-current="page"><i data-k-icon="map"></i>Supervision<span class="k-count" data-control-notifications hidden></span></a>
+        <a href="../admin-orders/GestionCommandes.html"><i data-k-icon="package"></i>Commandes</a>
+        <span class="k-admin__navlabel">Personnes</span>
+        <a href="../admin-couriers/GestionLivreurs.html"><i data-k-icon="bike"></i>Livreurs</a>
+        <a href="../admin-clients/GestionClients.html"><i data-k-icon="users"></i>Clients</a>
+        <a href="../admin-partners-finance/PartenairesEtFinances.html"><i data-k-icon="store"></i>Partenaires et finances</a>
+        <span class="k-admin__navlabel">Finance</span>
+        <a href="../admin-payments/PaiementsRemboursements.html"><i data-k-icon="wallet"></i>Paiements</a>
+        <a href="../admin-reports/RapportsExport.html"><i data-k-icon="chart-column"></i>Rapports et export</a>
+        <span class="k-admin__navlabel">Système</span>
+        <a href="../admin-roles-audit/RolesEtAudit.html"><i data-k-icon="shield-check"></i>Rôles et audit</a>
+        <a href="../admin-settings/Parametres.html"><i data-k-icon="settings"></i>Paramètres</a>
+      </nav>
+      <div class="k-admin__user">
+        <span class="k-avatar" aria-hidden="true">AB</span>
+        <div style="min-width:0"><div class="k-label k-truncate">Adjovi Béatrice</div><div class="k-caption k-truncate">Dispatcher · chargée clientèle</div></div>
+      </div>
+    </aside>
+
+    <div style="min-width:0;display:flex;flex-direction:column">
+      <header class="k-admin__top">
+        <div><h1 class="k-h2">Supervision</h1><p class="k-caption">Affectations et situations à traiter · Cotonou</p></div>
+        <div class="k-search"><i data-k-icon="search"></i><input class="k-input" type="search" id="dispatch-search" aria-label="Rechercher une référence ou un livreur" placeholder="Référence, livreur, adresse…"></div>
+        <div class="k-admin__actions">
+          <a class="k-badge k-badge--outline" href="../admin-roles-audit/RolesEtAudit.html#clock-heading" style="text-decoration:none"><i data-k-icon="clock"></i>Horloge de démonstration</a>
+          <button class="k-btn k-btn--sm" type="button" data-control-refresh><i data-k-icon="refresh-cw" class="k-icon--sm"></i>Actualiser</button>
+          <a class="k-btn k-btn--icon k-btn--ghost k-has-count" href="../admin-orders/GestionCommandes.html" aria-label="Dossiers à traiter"><i data-k-icon="bell"></i><span class="k-count" data-control-notifications hidden></span></a>
+        </div>
+      </header>
+
+      <main id="main" class="k-admin__main" tabindex="-1">
+        <div id="control-error" class="k-alert k-alert--error" role="alert" hidden><i data-k-icon="circle-alert"></i><div></div></div>
+        <section id="control-overview" class="k-kpi-row" aria-label="Vue d’ensemble des dossiers"></section>
+
+        <div class="k-admin__grid">
+          <section class="k-card k-stack k-span-4" style="--k-gap:16px" aria-labelledby="assignment-heading">
+            <div class="k-panel-head"><h2 id="assignment-heading" class="k-h3" tabindex="-1">Affecter une course</h2><i data-k-icon="route" style="color:var(--k-orange)"></i></div>
+            <form id="assignment-form" class="k-stack" style="--k-gap:14px">
+              <div class="k-field"><label for="assignment-course">Course à affecter</label>
+                <select id="assignment-course" class="k-input" name="reference" required><option value="">Chargement…</option></select></div>
+              <div class="k-field"><label for="assignment-courier">Livreur</label>
+                <select id="assignment-courier" class="k-input" name="courier" required><option>Moussa Kora</option><option>Sèna Dossou</option><option>Rachid Bello</option><option>Koffi Agossa</option></select></div>
+              <p id="assignment-hint" class="k-help" role="status"></p>
+              <button class="k-btn k-btn--primary k-btn--block" type="submit" aria-describedby="assignment-hint" disabled><i data-k-icon="check"></i>Affecter la course</button>
+            </form>
+            <p id="assignment-status" class="k-status-line" role="status"></p>
+          </section>
+
+          <section class="k-stack k-span-8" style="--k-gap:12px" aria-labelledby="exception-heading">
+            <div class="k-panel-head"><h2 id="exception-heading" class="k-h3">Situations à traiter</h2><span class="k-caption">Remises à vérifier, contestations, retours</span></div>
+            <div class="k-table-wrap" tabindex="0" role="region" aria-labelledby="exception-heading">
+              <table class="k-table">
+                <thead><tr><th scope="col">Référence</th><th scope="col">Colis</th><th scope="col">Validation</th><th scope="col">Signalement</th><th scope="col" class="is-num">Action</th></tr></thead>
+                <tbody id="dispatch-queue"><tr class="k-table__empty"><td colspan="5">Chargement…</td></tr></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="k-card k-stack k-span-5" style="--k-gap:12px;scroll-margin-top:96px" id="livreurs" aria-labelledby="team-heading">
+            <div class="k-panel-head"><h2 id="team-heading" class="k-h3">Équipe de livraison</h2><span class="k-caption">Charge sur 10 courses</span></div>
+            <div id="courier-list" class="k-list">
+              <article class="k-item" data-legacy-courier="Moussa Kora">
+                <span class="k-avatar">MK</span>
+                <span class="k-item__body"><span class="k-item__title">Moussa Kora</span><span class="k-item__sub">Moto KIYA · 2ET 9133</span></span>
+                <span class="k-stack" style="--k-gap:6px;align-items:flex-end"><span data-courier-state></span><span class="k-load"><span class="k-progress"><span style="width:0%"></span></span><span class="load-text k-caption k-num">—</span></span></span>
+              </article>
+              <article class="k-item" data-legacy-courier="Sèna Dossou">
+                <span class="k-avatar">SD</span>
+                <span class="k-item__body"><span class="k-item__title">Sèna Dossou</span><span class="k-item__sub">Moto KIYA · 2ET 4410</span></span>
+                <span class="k-stack" style="--k-gap:6px;align-items:flex-end"><span data-courier-state></span><span class="k-load"><span class="k-progress"><span style="width:0%"></span></span><span class="load-text k-caption k-num">—</span></span></span>
+              </article>
+              <article class="k-item" data-legacy-courier="Rachid Bello">
+                <span class="k-avatar">RB</span>
+                <span class="k-item__body"><span class="k-item__title">Rachid Bello</span><span class="k-item__sub">Moto KIYA · 2ET 7702</span></span>
+                <span class="k-stack" style="--k-gap:6px;align-items:flex-end"><span data-courier-state></span><span class="k-load"><span class="k-progress"><span style="width:0%"></span></span><span class="load-text k-caption k-num">—</span></span></span>
+              </article>
+              <article class="k-item" data-legacy-courier="Koffi Agossa">
+                <span class="k-avatar">KA</span>
+                <span class="k-item__body"><span class="k-item__title">Koffi Agossa</span><span class="k-item__sub">Moto KIYA · 2ET 1288</span></span>
+                <span class="k-stack" style="--k-gap:6px;align-items:flex-end"><span data-courier-state></span><span class="k-load"><span class="k-progress"><span style="width:0%"></span></span><span class="load-text k-caption k-num">—</span></span></span>
+              </article>
+            </div>
+          </section>
+
+          <section class="k-card k-stack k-span-7" style="--k-gap:12px" aria-labelledby="map-heading">
+            <div class="k-panel-head"><h2 id="map-heading" class="k-h3">Carte de Cotonou</h2><span class="k-badge k-badge--outline">Illustrative</span></div>
+            <div class="k-map" data-k-map data-k-route="12,70 24,52 40,48 52,36 70,30 86,22" data-k-progress="0.45" style="height:300px" role="img" aria-label="Carte illustrative des tournées à Cotonou">
+              <span class="k-map__label" style="--x:30%;--y:30%">Haie Vive</span>
+              <span class="k-map__label" style="--x:60%;--y:62%">Akpakpa</span>
+              <span class="k-map__label k-map__label--water" style="--x:52%;--y:94%">Lagune de Cotonou</span>
+              <div class="k-pin" style="--x:12%;--y:70%"><span class="k-pin__head"><i data-k-icon="package"></i></span></div>
+              <div class="k-pin k-pin--drop" style="--x:86%;--y:22%"><span class="k-pin__head"><i data-k-icon="home"></i></span></div>
+              <div class="k-courier-dot"><span><i data-k-icon="bike"></i></span></div>
+              <span class="k-area-dot" style="--x:28%;--y:62%;--c:var(--k-success)">3</span>
+              <span class="k-area-dot" style="--x:66%;--y:46%;--c:var(--k-warning);--t:#111">5</span>
+              <span class="k-area-dot" style="--x:80%;--y:68%;--c:var(--k-orange);--t:#111">8</span>
+            </div>
+            <p class="k-caption">Pastilles : nombre de courses par zone (vert moins de 5, ambre 5, orange 6 à 9, rouge 10).</p>
+          </section>
+
+          <details class="k-collapsible k-span-5">
+            <summary><span class="k-item__icon"><i data-k-icon="chart-column"></i></span><span id="couriers-heading">Exceptions par livreur<small>Dossiers avec exception / courses affectées</small></span></summary>
+            <div class="k-collapsible__body">
+              <div class="k-table-wrap" tabindex="0" role="region" aria-labelledby="couriers-heading">
+                <table class="k-table">
+                  <thead><tr><th scope="col">Livreur</th><th scope="col" class="is-num">Courses</th><th scope="col" class="is-num">Exceptions</th><th scope="col" class="is-num">Fréquence</th></tr></thead>
+                  <tbody id="courier-rates"><tr class="k-table__empty"><td colspan="4">Chargement…</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+
+          <details class="k-collapsible k-span-7">
+            <summary><span class="k-item__icon k-item__icon--accent"><i data-k-icon="trending-up"></i></span><span id="productivity-heading">Simuler le temps économisé<small>Estimation théorique fondée sur vos hypothèses</small></span></summary>
+            <div class="k-collapsible__body">
+              <form id="productivity-form" class="k-field-grid">
+                <div class="k-field"><label for="p1">Nombre de livreurs</label><input id="p1" class="k-input" type="number" name="couriers" min="0" max="10000" step="1" value="10" required></div>
+                <div class="k-field"><label for="p2">Livraisons par livreur et par jour</label><input id="p2" class="k-input" type="number" name="deliveries" min="0" max="1000" step="1" value="15" required></div>
+                <div class="k-field"><label for="p3">Livraisons difficiles (%)</label><input id="p3" class="k-input" type="number" name="difficulty" min="0" max="100" step=".1" value="20" required></div>
+                <div class="k-field"><label for="p4">Minutes par incident avant KIYA</label><input id="p4" class="k-input" type="number" name="previous" min="0" max="1440" step=".1" value="15" required></div>
+                <div class="k-field"><label for="p5">Minutes par incident avec KIYA</label><input id="p5" class="k-input" type="number" name="current" min="0" max="1440" step=".1" value="3" required></div>
+                <div class="k-field"><label for="p6">Jours d’activité</label><input id="p6" class="k-input" type="number" name="days" min="0" max="366" step="1" value="26" required></div>
+              </form>
+              <div class="k-kpi-row" aria-live="polite">
+                <div class="k-kpi"><span class="k-kpi__label">Avant KIYA</span><output id="prod-previous" class="k-kpi__value" style="font-size:20px" form="productivity-form">—</output></div>
+                <div class="k-kpi"><span class="k-kpi__label">Avec KIYA</span><output id="prod-current" class="k-kpi__value" style="font-size:20px" form="productivity-form">—</output></div>
+                <div class="k-kpi"><span class="k-kpi__label">Économie par jour</span><output id="prod-daily" class="k-kpi__value" style="font-size:20px;color:var(--k-success-fg)" form="productivity-form">—</output></div>
+                <div class="k-kpi"><span class="k-kpi__label">Sur la période</span><output id="prod-total" class="k-kpi__value" style="font-size:20px;color:var(--k-success-fg)" form="productivity-form">—</output></div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

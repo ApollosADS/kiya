@@ -1,0 +1,13 @@
+/* Surfaces communes aux parcours de démonstration KIYA. */
+.kiya-flow-panel {
+  padding: 16px;
+  border: 1px solid var(--kiya-gray-border, #E5E7EB);
+  border-radius: 16px;
+  background: var(--md-surface-container-low, #FFFFFF);
+  color: var(--md-on-surface, #111111);
+}
+.kiya-flow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 12px; }
+.kiya-flow-note { padding: 10px 12px; border-inline-start: 3px solid #F04E01; background: var(--md-surface-container, #F4F4F4); }
+.kiya-flow-badge { display: inline-flex; padding: .25em .65em; border-radius: 999px; background: #FFEDE8; color: #5D1900; font-weight: 700; }
+.kiya-flow-errors { color: var(--md-on-primary-container, #5D1900); }
+.kiya-demo-qr { display: block; max-width: 100%; width: 148px; height: auto; aspect-ratio: 1; background: #FFFFFF; }

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Scanner un QR — KIYA Pro</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-flow.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-pro.js" defer></script>
+</head>
+<body class="k-root k-device-page" data-pro-page="scan" data-home="../courier-home/AccueilLivreur.html" data-mission="../courier-mission-navigation/NavigationMission.html" data-scan="../courier-qr-scan/ScanQRCode.html" data-code="../courier-otp-fallback/CodeOTPSecours.html" data-resolution="../courier-proof-resolution/PreuveEtIncident.html">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+
+        <header class="k-appbar">
+          <a class="k-btn k-btn--icon k-btn--ghost" data-pro-route="mission" href="../courier-mission-navigation/NavigationMission.html" aria-label="Retour à la mission"><i data-k-icon="arrow-left"></i></a>
+          <div class="k-appbar__title">Scanner un QR<span id="scan-ref" class="k-appbar__sub k-num">Chargement…</span></div>
+        </header>
+        <div class="k-netbar" data-pro-netbar hidden><span data-pro-netbar-icon style="display:contents"></span><span data-pro-netbar-text></span><button class="k-netbar__action" type="button" data-pro-sync hidden>Synchroniser</button></div>
+
+        <main class="k-scroll" data-pro-content tabindex="-1">
+          <div class="k-content">
+            <div class="k-segmented k-segmented--block" role="group" aria-label="Type de QR">
+              <button type="button" data-qr-type="identify" aria-pressed="false">Colis</button>
+              <button type="button" data-qr-type="pickup" aria-pressed="true">Retrait</button>
+              <button type="button" data-qr-type="receipt-qr" aria-pressed="false">Remise</button>
+            </div>
+
+            <div class="k-scanner" role="img" aria-label="Caméra simulée, cadrez le QR">
+              <div class="k-scanner__top">
+                <a class="k-scanner__btn" data-pro-route="mission" href="../courier-mission-navigation/NavigationMission.html" aria-label="Fermer le scanner"><i data-k-icon="x"></i></a>
+                <button class="k-scanner__btn" type="button" aria-label="Allumer la lampe" data-k-soon="La lampe torche"><i data-k-icon="flashlight"></i></button>
+              </div>
+              <div class="k-scanner__window"><i></i><i></i><i></i><i></i><span class="k-scanner__line"></span></div>
+              <p id="scanner-hint" class="k-scanner__hint">Cadrez le QR de retrait présenté au point de collecte.</p>
+            </div>
+
+            <div class="k-alert" data-pro-feedback role="status" tabindex="-1" hidden></div>
+
+            <form id="legacy-scan" class="k-card k-stack" style="--k-gap:14px" data-pro-form="qr" novalidate>
+              <input type="hidden" name="type" value="pickup">
+              <div class="k-field">
+                <label for="scan-value">Contenu du QR de démonstration</label>
+                <div class="k-input-wrap"><i data-k-icon="qr-code"></i><input id="scan-value" class="k-input" name="value" placeholder="Collez le contenu du QR" aria-describedby="scan-gps-note" autocomplete="off" required disabled></div>
+                <span id="scan-gps-note" class="k-help">Le scan réussi démarre le suivi GPS de la mission.</span>
+              </div>
+              <label class="k-check" data-qr-received hidden><input type="checkbox" name="received" disabled><span>J’ai remis le colis au destinataire.</span></label>
+              <button id="simulate-scan-btn" class="k-btn k-btn--primary k-btn--lg k-btn--block" type="submit" disabled><i data-k-icon="scan-line"></i><span id="simulate-scan-label">Confirmer le retrait</span></button>
+            </form>
+
+            <a id="scan-next" class="k-btn k-btn--primary k-btn--lg k-btn--block" data-pro-route="mission" href="../courier-mission-navigation/NavigationMission.html" hidden>Continuer la mission<i data-k-icon="arrow-right"></i></a>
+
+            <div class="k-btn-group">
+              <a class="k-btn" data-pro-route="code" href="../courier-otp-fallback/CodeOTPSecours.html"><i data-k-icon="key-round"></i>Saisir un code</a>
+              <a class="k-btn" data-pro-route="resolution" href="../courier-proof-resolution/PreuveEtIncident.html"><i data-k-icon="triangle-alert"></i>Incident</a>
+            </div>
+            <p class="k-caption" style="text-align:center">Le QR est illisible ou absent ? Utilisez le code à 6 chiffres reçu par le destinataire.</p>
+          </div>
+        </main>
+
+        <nav class="k-tabbar" aria-label="Navigation livreur">
+          <a class="k-tab" data-pro-route="home" href="../courier-home/AccueilLivreur.html"><span class="k-tab__pill"><i data-k-icon="clipboard-list"></i></span>Missions</a>
+          <a class="k-tab" data-pro-route="mission" href="../courier-mission-navigation/NavigationMission.html"><span class="k-tab__pill"><i data-k-icon="navigation"></i></span>Mission</a>
+          <a class="k-tab" data-pro-route="scan" href="ScanQRCode.html" aria-current="page"><span class="k-tab__pill"><i data-k-icon="scan-line"></i></span>Scanner</a>
+          <a class="k-tab" href="../courier-earnings/Revenus.html"><span class="k-tab__pill"><i data-k-icon="wallet"></i></span>Revenus</a>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Pro · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

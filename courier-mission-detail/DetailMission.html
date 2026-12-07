@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Détail de mission — KIYA Pro</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root k-device-page" data-screen="mission-detail">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+        <header class="k-appbar">
+          <a class="k-btn k-btn--icon k-btn--ghost" href="../courier-home/AccueilLivreur.html" aria-label="Retour"><i data-k-icon="arrow-left"></i></a>
+          <div class="k-appbar__title">Nouvelle mission<span class="k-appbar__sub">Course express</span></div>
+          
+        </header>
+        <main class="k-scroll" tabindex="-1">
+          <div class="k-content">
+            <div class="k-map" data-k-map data-k-route="14,80 28,66 44,62 58,44 74,36 86,22" data-k-progress="0" style="height:170px;border-radius:var(--k-r-lg)" role="img" aria-label="Itinéraire de la mission"></div>
+            <section class="k-card k-stack" style="--k-gap:12px">
+              <div class="k-row k-row--between"><div><h1 class="k-h2 k-num">KY-00263</h1><p class="k-caption">Proposée à 14:34 · répondez avant 14:36</p></div><span class="k-badge k-badge--pending"><i data-k-icon="bell"></i>Nouvelle</span></div>
+              <div class="k-grid-2"><div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="wallet" class="k-icon--sm"></i>Gain</span><span class="k-kpi__value">1 200 FCFA</span></div><div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="route" class="k-icon--sm"></i>Distance</span><span class="k-kpi__value">5,1 km</span><span class="k-kpi__meta">≈ 22 min</span></div></div>
+              <div class="k-order__route"><i class="is-pick"></i><span><b>Retrait</b> · Pharmacie Camp Guézo, Cotonou<br><span class="k-caption">à 1,2 km de vous</span></span><i class="is-drop"></i><span><b>Remise</b> · Cadjèhoun, derrière l’hôtel du Lac<br><span class="k-caption">Destinataire : Bénédicte A.</span></span></div>
+            </section>
+            <section class="k-card k-stack" style="--k-gap:4px"><h2 class="k-h3">Colis</h2>
+              <dl class="k-dl"><div><dt>Contenu</dt><dd>Médicaments · sachet scellé</dd></div><div><dt>Taille</dt><dd>Petit · moins de 2 kg</dd></div><div><dt>Paiement</dt><dd>Prépayé · rien à encaisser</dd></div></dl>
+            </section>
+            <div class="k-alert k-alert--warning"><i data-k-icon="triangle-alert"></i><div><b>Colis sensible.</b> Gardez-le à l’abri de la chaleur et remettez-le uniquement au destinataire, après scan du QR ou code.</div></div>
+          </div>
+        </main>
+        <footer class="k-actionbar">
+          <button class="k-btn k-btn--lg" type="button" data-k-open="refuse-sheet">Refuser</button>
+          <a class="k-btn k-btn--primary k-btn--lg" style="flex:1" href="../courier-pickup-navigation/NavigationCollecte.html"><i data-k-icon="check"></i>Accepter · 0:58</a>
+        </footer>
+        <div class="k-sheet k-sheet--local" id="refuse-sheet" hidden aria-labelledby="refuse-title">
+          <div class="k-sheet__handle"></div>
+          <div class="k-sheet__head"><h2 class="k-sheet__title" id="refuse-title">Pourquoi refuser ?</h2><button class="k-btn k-btn--icon k-btn--sm k-btn--ghost" type="button" data-k-close aria-label="Fermer"><i data-k-icon="x"></i></button></div>
+          <div class="k-sheet__body"><div class="k-stack" style="--k-gap:8px" data-k-single role="radiogroup" aria-label="Motif">
+            <button class="k-choice" type="button" role="radio" aria-checked="true">Trop loin de ma position</button>
+            <button class="k-choice" type="button" role="radio" aria-checked="false">Batterie de la moto faible</button>
+            <button class="k-choice" type="button" role="radio" aria-checked="false">Je termine une autre course</button>
+            <button class="k-choice" type="button" role="radio" aria-checked="false">Autre motif</button>
+          </div><p class="k-caption">Les refus n’affectent pas votre note. KIYA propose la course à un autre livreur.</p></div>
+          <div class="k-sheet__foot"><a class="k-btn k-btn--block" href="../courier-home/AccueilLivreur.html">Confirmer le refus</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Pro · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Consultez les étapes de votre livraison KIYA, de la collecte à la remise.">
+  <meta name="referrer" content="no-referrer">
+  <title>Suivre un colis — KIYA</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-flow.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-guest.js" defer></script>
+  <style>
+    body { margin: 0; min-height: 100vh; background: var(--k-canvas); display: flex; flex-direction: column; }
+    .g-header { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--k-line); }
+    .g-header__inner, .g-main, .g-footer__inner { width: 100%; max-width: 1080px; margin: 0 auto; padding-inline: 20px; }
+    .g-header__inner { display: flex; align-items: center; gap: 12px; min-height: 64px; }
+    .g-header nav { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+    .g-header nav a:not(.k-btn) { padding: 8px 12px; border-radius: var(--k-r-full); color: var(--k-text-2); font: 500 14px/20px var(--k-font-body); text-decoration: none; }
+    .g-header nav a:not(.k-btn):hover { background: var(--k-surface-2); color: var(--k-ink); }
+    .g-main { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; padding-block: 32px 56px; }
+    .g-col { display: flex; flex-direction: column; gap: 16px; max-width: 560px; width: 100%; }
+    .g-aside { display: none; }
+    .g-aside img { width: 100%; height: 100%; max-height: 640px; object-fit: cover; object-position: center 38%; border-radius: var(--k-r-xl); }
+    .g-code { font: 800 34px/1 var(--k-font-head); letter-spacing: .14em; font-variant-numeric: tabular-nums; }
+    .g-footer { border-top: 1px solid var(--k-line); background: var(--k-surface); }
+    .g-footer__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; font: 400 13px/18px var(--k-font-body); color: var(--k-text-3); }
+    .g-footer a { color: var(--k-text-2); }
+    @media (max-width: 640px) { .g-header nav .g-hide-sm { display: none; } }
+    @media (min-width: 960px) {
+      .g-main { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); align-items: start; }
+      .g-aside { display: block; position: sticky; top: 96px; }
+    }
+  </style>
+</head>
+<body class="k-root">
+  <header class="g-header">
+    <div class="g-header__inner">
+      <a class="k-wordmark" href="../web-home/SiteWebKiyaAccueil.html" aria-label="KIYA, accueil" style="text-decoration:none;color:inherit">KIYA</a>
+      <nav aria-label="Navigation principale">
+        <a class="g-hide-sm" href="../web-home/SiteWebKiyaAccueil.html">Accueil</a>
+        <a class="g-hide-sm" href="../web-solutions-pricing/SolutionsEtTarifs.html">Tarifs</a>
+        <a class="g-hide-sm" href="../web-partners-couriers/DevenirPartenaireLivreur.html">Partenaires</a>
+        <a href="SuiviColis.html" aria-current="page" style="color:var(--k-ink);font-weight:600">Suivre un colis</a>
+        <button id="guest-refresh" class="k-btn k-btn--icon k-btn--ghost" type="button" aria-label="Actualiser le statut" hidden><i data-k-icon="refresh-cw"></i></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="g-main" tabindex="-1">
+    <div class="g-col">
+
+      <div class="k-stack k-enter" style="--k-gap:8px">
+        <span id="guest-eyebrow" class="k-overline">Sans compte · sans application</span>
+        <h1 id="guest-page-title" class="k-display" style="font-size:clamp(30px,6vw,40px)">Suivre un colis</h1>
+        <p id="guest-intro" class="k-body">Saisissez la référence reçue par SMS et les 4 derniers chiffres du téléphone du destinataire.</p>
+      </div>
+
+      <!-- Suivi public -->
+      <section id="guest-lookup" class="k-stack" style="--k-gap:16px" aria-labelledby="tracking-heading">
+        <form id="tracking-form" class="k-card k-card--lg k-stack" style="--k-gap:16px" method="post" novalidate>
+          <h2 id="tracking-heading" class="k-h3">Retrouver une livraison</h2>
+          <div class="k-field">
+            <label for="tracking-reference">Référence de la livraison</label>
+            <div class="k-input-wrap"><i data-k-icon="package"></i><input id="tracking-reference" class="k-input k-num" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required placeholder="Ex. KY-00258" maxlength="32"></div>
+          </div>
+          <div class="k-field">
+            <label for="phone-check">4 derniers chiffres du téléphone</label>
+            <div class="k-input-wrap"><i data-k-icon="lock"></i><input id="phone-check" class="k-input k-num" type="text" inputmode="numeric" autocomplete="off" pattern="[0-9]{4}" minlength="4" maxlength="4" required placeholder="Ex. 2581"></div>
+            <span class="k-help">Ils protègent les informations du destinataire.</span>
+          </div>
+          <div class="k-stack" style="--k-gap:10px">
+            <button id="guest-lookup-submit" class="k-btn k-btn--primary k-btn--lg k-btn--block" type="submit" disabled><i data-k-icon="search"></i>Consulter le suivi</button>
+            <button id="tracking-example" class="k-btn k-btn--ghost k-btn--block" type="button" hidden><i data-k-icon="sparkles"></i>Voir un exemple</button>
+          </div>
+          <p id="tracking-status" class="k-status-line k-status-line--error" role="status"></p>
+          <noscript><p class="k-alert k-alert--warning">Activez JavaScript pour utiliser le suivi.</p></noscript>
+        </form>
+
+        <section id="tracking-result" class="k-card k-stack" style="--k-gap:14px" aria-labelledby="result-heading" hidden>
+          <div class="k-row k-row--between">
+            <h2 id="result-heading" class="k-h3 k-num" tabindex="-1"></h2>
+            <span id="result-badge"></span>
+          </div>
+          <ol id="result-steps" class="k-stepper" aria-label="Étapes de la livraison"></ol>
+          <p id="result-guidance" class="k-body-sm"></p>
+          <div class="k-alert"><i data-k-icon="message-circle"></i><div>Le lien reçu par SMS affiche votre code de réception et permet de signaler un problème.</div></div>
+        </section>
+
+        <p class="k-caption">Vous présentez la maquette ? <a class="k-link" href="?access=kiya-demo-00258">Ouvrir l’accès destinataire de démonstration</a></p>
+      </section>
+
+      <!-- Espace destinataire (lien temporaire) -->
+      <div id="guest-secure" class="k-stack" style="--k-gap:16px" hidden>
+        <div id="guest-loading" class="k-card k-stack" style="--k-gap:10px">
+          <span class="k-skeleton k-skeleton--title"></span><span class="k-skeleton k-skeleton--text" style="width:80%"></span><span class="k-skeleton k-skeleton--text" style="width:60%"></span>
+        </div>
+        <p id="guest-status" class="k-status-line" role="status"></p>
+        <a id="guest-lookup-return" class="k-btn k-btn--block" href="?" hidden><i data-k-icon="arrow-left"></i>Revenir au suivi public</a>
+
+        <div id="guest-content" class="k-stack" style="--k-gap:16px" hidden>
+          <!-- Statut -->
+          <section class="k-card k-card--lg k-stack" style="--k-gap:16px" aria-labelledby="guest-delivery-title">
+            <div class="k-row k-row--between" style="align-items:flex-start">
+              <div style="min-width:0">
+                <h2 id="guest-delivery-title" class="k-h3" tabindex="-1">Votre livraison</h2>
+                <p id="guest-reference" class="k-caption k-num"></p>
+              </div>
+              <span id="guest-badge"></span>
+            </div>
+            <div id="guest-map" class="k-map" data-k-map data-k-route="14,74 26,60 26,46 46,42 62,38 74,32" data-k-progress="0" style="height:180px" role="img" aria-label="Carte schématique du trajet du colis">
+              <span class="k-map__label k-map__label--water" style="--x:50%;--y:94%">Lagune de Cotonou</span>
+              <div class="k-pin" style="--x:14%;--y:74%"><span class="k-pin__head"><i data-k-icon="package"></i></span></div>
+              <div class="k-pin k-pin--drop" style="--x:74%;--y:32%"><span class="k-pin__head"><i data-k-icon="home"></i></span><span class="k-pin__label">Vous</span></div>
+              <div class="k-courier-dot" hidden><span><i data-k-icon="bike"></i></span></div>
+            </div>
+            <ol id="guest-steps" class="k-stepper" aria-label="Étapes de la livraison"></ol>
+            <p id="guest-guidance" class="k-title"></p>
+            <div class="k-row" style="--k-gap:10px;align-items:flex-start">
+              <i data-k-icon="map-pin" class="k-icon--sm" style="color:var(--k-orange);margin-top:2px;flex:none"></i>
+              <p id="guest-destination" class="k-body-sm"></p>
+            </div>
+          </section>
+
+          <!-- Code et QR de réception -->
+          <section id="guest-receipt" class="k-qr" aria-labelledby="guest-receipt-title" hidden>
+            <span class="k-overline">À la remise du colis</span>
+            <h2 id="guest-receipt-title" class="k-h3" style="text-align:center">Votre code de réception</h2>
+            <p id="guest-code" class="g-code" aria-describedby="guest-code-help"></p>
+            <p id="guest-code-help" class="k-body-sm" style="text-align:center">Donnez ce code au livreur uniquement quand vous avez le colis en main. Ou montrez-lui votre QR.</p>
+            <button id="guest-show-qr" class="k-btn k-btn--tonal" type="button" aria-controls="guest-qr-panel" aria-expanded="false"><i data-k-icon="qr-code"></i><span>Afficher mon QR</span></button>
+            <div id="guest-qr-panel" class="k-stack" style="--k-gap:12px;align-items:center;width:100%" hidden>
+              <div class="k-qr__frame"><div id="guest-receipt-qr" aria-label="QR de réception de démonstration"></div></div>
+              <div class="k-copy" style="width:100%">
+                <label for="guest-receipt-token" class="k-sr">Jeton de réception de démonstration</label>
+                <input id="guest-receipt-token" class="k-input" type="text" readonly>
+                <button id="guest-copy-qr" class="k-btn" type="button" aria-label="Copier le jeton pour KIYA Pro"><i data-k-icon="copy"></i></button>
+              </div>
+              <span class="k-caption" style="text-align:center">Démo : collez ce jeton dans KIYA Pro pour simuler le scan.</span>
+            </div>
+            <button id="guest-resend" class="k-btn k-btn--ghost k-btn--sm" type="button"><i data-k-icon="refresh-cw" class="k-icon--sm"></i>Renvoyer le code par SMS · simulé</button>
+          </section>
+
+          <!-- Confirmation -->
+          <section id="guest-confirm" class="k-card k-stack" style="--k-gap:14px" aria-labelledby="guest-confirm-title" hidden>
+            <h2 id="guest-confirm-title" class="k-h3">Confirmer la réception</h2>
+            <form id="guest-confirm-form" class="k-stack" style="--k-gap:12px" method="post">
+              <label class="k-check"><input type="checkbox" id="guest-received" required><span>J’ai bien reçu le colis.</span></label>
+              <button class="k-btn k-btn--primary k-btn--lg k-btn--block" type="submit"><i data-k-icon="package-check"></i>Confirmer la réception</button>
+            </form>
+          </section>
+
+          <!-- Aide -->
+          <section class="k-card k-stack" style="--k-gap:14px" aria-labelledby="guest-help-title">
+            <div class="k-row" style="--k-gap:12px">
+              <span class="k-item__icon"><i data-k-icon="help-circle"></i></span>
+              <div class="k-grow"><h2 id="guest-help-title" class="k-title">Besoin d’aide ?</h2><p id="guest-contact-note" class="k-caption">La demande de contact est simulée pendant une mission active.</p></div>
+            </div>
+            <button id="guest-contact" class="k-btn k-btn--block" type="button" hidden><i data-k-icon="phone"></i>Demander à être rappelé</button>
+            <details class="k-collapsible">
+              <summary><span class="k-item__icon"><i data-k-icon="triangle-alert"></i></span><span>Signaler un problème<small>Colis non reçu, endommagé…</small></span></summary>
+              <div class="k-collapsible__body">
+                <form id="guest-issue-form" class="k-stack" style="--k-gap:12px" method="post">
+                  <div class="k-field">
+                    <label for="guest-issue">Que s’est-il passé ?</label>
+                    <textarea id="guest-issue" class="k-input" rows="3" minlength="3" maxlength="500" required placeholder="Ex. : colis de démonstration non reçu."></textarea>
+                  </div>
+                  <button class="k-btn k-btn--danger k-btn--block" type="submit">Enregistrer le signalement</button>
+                </form>
+              </div>
+            </details>
+          </section>
+
+          <div class="k-alert"><i data-k-icon="lock"></i><div>Ce lien est personnel et temporaire. Aucun SMS ni appel réel n’est envoyé dans cette maquette.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <figure class="g-aside" style="margin:0">
+      <img src="../assets/livreur-casque.webp" width="716" height="1020" alt="Livreur KIYA en tenue, tenant son casque">
+    </figure>
+  </main>
+
+  <footer class="g-footer">
+    <div class="g-footer__inner">
+      <span><b style="color:var(--k-ink)">KIYA</b> · Livraison urbaine au Bénin · maquette, données fictives</span>
+      <span><a href="../client-home/AccueilClient.html">Espace client</a> · <a href="../index.html">Portail</a></span>
+    </div>
+  </footer>
+</body>
+</html>

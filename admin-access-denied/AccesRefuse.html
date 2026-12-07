@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Accès refusé — KIYA Control</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root" data-screen="admin-denied">
+  <div class="k-admin">
+    <aside class="k-admin__side" aria-label="Menu KIYA Control">
+      <div class="k-admin__brand"><span class="k-wordmark">KIYA</span><span class="k-role">Control</span></div>
+      <nav class="k-admin__nav" aria-label="Navigation administration">
+        <span class="k-admin__navlabel">Pilotage</span>
+        <a href="../admin-overview/VueEnsemble.html"><i data-k-icon="layout-grid"></i>Vue d’ensemble</a>
+        <a href="../admin-dispatch/DashboardAdminDispatch.html"><i data-k-icon="map"></i>Supervision<span class="k-count" data-control-notifications hidden></span></a>
+        <a href="../admin-orders/GestionCommandes.html"><i data-k-icon="package"></i>Commandes</a>
+        <span class="k-admin__navlabel">Personnes</span>
+        <a href="../admin-couriers/GestionLivreurs.html"><i data-k-icon="bike"></i>Livreurs</a>
+        <a href="../admin-clients/GestionClients.html"><i data-k-icon="users"></i>Clients</a>
+        <a href="../admin-partners-finance/PartenairesEtFinances.html"><i data-k-icon="store"></i>Partenaires et finances</a>
+        <span class="k-admin__navlabel">Finance</span>
+        <a href="../admin-payments/PaiementsRemboursements.html"><i data-k-icon="wallet"></i>Paiements</a>
+        <a href="../admin-reports/RapportsExport.html"><i data-k-icon="chart-column"></i>Rapports et export</a>
+        <span class="k-admin__navlabel">Système</span>
+        <a href="../admin-roles-audit/RolesEtAudit.html"><i data-k-icon="shield-check"></i>Rôles et audit</a>
+        <a href="../admin-settings/Parametres.html"><i data-k-icon="settings"></i>Paramètres</a>
+      </nav>
+      <div class="k-admin__user">
+        <span class="k-avatar" aria-hidden="true">AB</span>
+        <div style="min-width:0"><div class="k-label k-truncate">Adjovi Béatrice</div><div class="k-caption k-truncate">Dispatcher · chargée clientèle</div></div>
+        <a class="k-btn k-btn--icon k-btn--ghost k-btn--sm" href="../admin-login/ConnexionAdmin.html" aria-label="Se déconnecter" style="margin-left:auto"><i data-k-icon="log-out"></i></a>
+      </div>
+    </aside>
+
+    <div style="min-width:0;display:flex;flex-direction:column">
+      <header class="k-admin__top">
+        <div><h1 class="k-h2">Accès refusé</h1><p class="k-caption">Droits insuffisants</p></div>
+
+        <div class="k-admin__actions">
+          <a class="k-btn k-btn--icon k-btn--ghost" href="../admin-orders/GestionCommandes.html" aria-label="Dossiers à traiter"><i data-k-icon="bell"></i></a>
+        </div>
+      </header>
+
+      <main id="main" class="k-admin__main" tabindex="-1">
+        <div class="k-denied-page">
+          <div class="k-card k-denied" style="max-width:520px">
+            <span class="k-denied__icon"><i data-k-icon="lock"></i></span>
+            <h2 class="k-h1">Accès refusé</h2>
+            <p class="k-body">Votre rôle <b>Dispatcher</b> ne permet pas d’ouvrir <b>Paramètres de tarification</b>. Cette tentative a été enregistrée dans le journal d’audit.</p>
+            <div class="k-card k-card--muted" style="width:100%;text-align:left"><dl class="k-dl"><div><dt>Rôle requis</dt><dd>Administrateur</dd></div><div><dt>Votre rôle</dt><dd>Dispatcher · chargée clientèle</dd></div><div><dt>Code</dt><dd class="k-num">ERR-403 · 14:32</dd></div></dl></div>
+            <div class="k-btn-group"><a class="k-btn k-btn--primary" href="../admin-overview/VueEnsemble.html"><i data-k-icon="layout-grid"></i>Retour à la vue d’ensemble</a><button class="k-btn" type="button" data-toast="Demande d’accès envoyée à l’administrateur (simulation).">Demander l’accès</button></div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

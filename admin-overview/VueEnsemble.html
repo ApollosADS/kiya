@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Vue d’ensemble — KIYA Control</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root" data-screen="admin-overview">
+  <div class="k-admin">
+    <aside class="k-admin__side" aria-label="Menu KIYA Control">
+      <div class="k-admin__brand"><span class="k-wordmark">KIYA</span><span class="k-role">Control</span></div>
+      <nav class="k-admin__nav" aria-label="Navigation administration">
+        <span class="k-admin__navlabel">Pilotage</span>
+        <a href="../admin-overview/VueEnsemble.html" aria-current="page"><i data-k-icon="layout-grid"></i>Vue d’ensemble</a>
+        <a href="../admin-dispatch/DashboardAdminDispatch.html"><i data-k-icon="map"></i>Supervision<span class="k-count" data-control-notifications hidden></span></a>
+        <a href="../admin-orders/GestionCommandes.html"><i data-k-icon="package"></i>Commandes</a>
+        <span class="k-admin__navlabel">Personnes</span>
+        <a href="../admin-couriers/GestionLivreurs.html"><i data-k-icon="bike"></i>Livreurs</a>
+        <a href="../admin-clients/GestionClients.html"><i data-k-icon="users"></i>Clients</a>
+        <a href="../admin-partners-finance/PartenairesEtFinances.html"><i data-k-icon="store"></i>Partenaires et finances</a>
+        <span class="k-admin__navlabel">Finance</span>
+        <a href="../admin-payments/PaiementsRemboursements.html"><i data-k-icon="wallet"></i>Paiements</a>
+        <a href="../admin-reports/RapportsExport.html"><i data-k-icon="chart-column"></i>Rapports et export</a>
+        <span class="k-admin__navlabel">Système</span>
+        <a href="../admin-roles-audit/RolesEtAudit.html"><i data-k-icon="shield-check"></i>Rôles et audit</a>
+        <a href="../admin-settings/Parametres.html"><i data-k-icon="settings"></i>Paramètres</a>
+      </nav>
+      <div class="k-admin__user">
+        <span class="k-avatar" aria-hidden="true">AB</span>
+        <div style="min-width:0"><div class="k-label k-truncate">Adjovi Béatrice</div><div class="k-caption k-truncate">Dispatcher · chargée clientèle</div></div>
+        <a class="k-btn k-btn--icon k-btn--ghost k-btn--sm" href="../admin-login/ConnexionAdmin.html" aria-label="Se déconnecter" style="margin-left:auto"><i data-k-icon="log-out"></i></a>
+      </div>
+    </aside>
+
+    <div style="min-width:0;display:flex;flex-direction:column">
+      <header class="k-admin__top">
+        <div><h1 class="k-h2">Vue d’ensemble</h1><p class="k-caption">Lundi 7 décembre 2026 · mis à jour à 14:32</p></div>
+        <div class="k-segmented" role="group" aria-label="Période"><button type="button" aria-pressed="true">Aujourd’hui</button><button type="button" aria-pressed="false">7 jours</button><button type="button" aria-pressed="false">30 jours</button></div>
+        <div class="k-admin__actions">
+          <a class="k-btn k-btn--icon k-btn--ghost" href="../admin-orders/GestionCommandes.html" aria-label="Dossiers à traiter"><i data-k-icon="bell"></i></a>
+        </div>
+      </header>
+
+      <main id="main" class="k-admin__main" tabindex="-1">
+        <div class="k-admin__grid">
+          <div class="k-span-12 k-kpi-row">
+            <div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="package" class="k-icon--sm"></i>Livraisons du jour</span><span class="k-kpi__value">184</span><span class="k-kpi__meta"><span style="color:var(--k-success)">+12 %</span> vs lundi dernier</span></div>
+            <div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="bike" class="k-icon--sm"></i>En cours</span><span class="k-kpi__value">23</span><span class="k-kpi__meta">4 en attente d’affectation</span></div>
+            <div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="circle-check" class="k-icon--sm"></i>Taux de réussite</span><span class="k-kpi__value">96,8 %</span><span class="k-kpi__meta">6 non remises</span></div>
+            <div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="wallet" class="k-icon--sm"></i>Chiffre d’affaires</span><span class="k-kpi__value">268 400 FCFA</span><span class="k-kpi__meta">dont 41 % en espèces</span></div>
+          </div>
+          <section class="k-card k-span-8 k-stack" style="--k-gap:14px" aria-labelledby="ov-chart">
+            <div class="k-panel-head"><h2 id="ov-chart" class="k-h3">Livraisons par heure</h2><span class="k-caption">Aujourd’hui · Cotonou</span></div>
+            <div class="k-bars" role="img" aria-label="8h : 4, 9h : 9, 10h : 15, 11h : 28, 12h : 31, 13h : 12, 14h : 10, 15h : 18, 16h : 26, 17h : 22, 18h : 9"><div class="k-bars__col"><span class="k-bars__val">4</span><span class="k-bars__bar" style="height:13%"></span><span class="k-bars__lbl">8h</span></div><div class="k-bars__col"><span class="k-bars__val">9</span><span class="k-bars__bar" style="height:29%"></span><span class="k-bars__lbl">9h</span></div><div class="k-bars__col"><span class="k-bars__val">15</span><span class="k-bars__bar" style="height:48%"></span><span class="k-bars__lbl">10h</span></div><div class="k-bars__col"><span class="k-bars__val">28</span><span class="k-bars__bar" style="height:90%"></span><span class="k-bars__lbl">11h</span></div><div class="k-bars__col is-hi"><span class="k-bars__val">31</span><span class="k-bars__bar" style="height:100%"></span><span class="k-bars__lbl">12h</span></div><div class="k-bars__col"><span class="k-bars__val">12</span><span class="k-bars__bar" style="height:39%"></span><span class="k-bars__lbl">13h</span></div><div class="k-bars__col"><span class="k-bars__val">10</span><span class="k-bars__bar" style="height:32%"></span><span class="k-bars__lbl">14h</span></div><div class="k-bars__col"><span class="k-bars__val">18</span><span class="k-bars__bar" style="height:58%"></span><span class="k-bars__lbl">15h</span></div><div class="k-bars__col"><span class="k-bars__val">26</span><span class="k-bars__bar" style="height:84%"></span><span class="k-bars__lbl">16h</span></div><div class="k-bars__col"><span class="k-bars__val">22</span><span class="k-bars__bar" style="height:71%"></span><span class="k-bars__lbl">17h</span></div><div class="k-bars__col"><span class="k-bars__val">9</span><span class="k-bars__bar" style="height:29%"></span><span class="k-bars__lbl">18h</span></div></div>
+          </section>
+          <section class="k-card k-span-4 k-stack" style="--k-gap:12px" aria-labelledby="ov-alerts">
+            <div class="k-panel-head"><h2 id="ov-alerts" class="k-h3">À traiter</h2><span class="k-count">4</span></div>
+            <div class="k-list"><a class="k-item" href="../admin-orders/GestionCommandes.html"><span class="k-item__icon"><i data-k-icon="circle-alert"></i></span><span class="k-item__body"><span class="k-item__title">KY-00252 · non remise</span><span class="k-item__sub">Destinataire injoignable · décision attendue</span></span><span class="k-badge k-badge--error"><i data-k-icon="circle-alert"></i>Urgent</span></a>
+<a class="k-item" href="../admin-partners-finance/PartenairesEtFinances.html"><span class="k-item__icon"><i data-k-icon="banknote"></i></span><span class="k-item__body"><span class="k-item__title">3 encaissements à vérifier</span><span class="k-item__sub">36 000 FCFA en espèces · 2 livreurs</span></span><span class="k-badge k-badge--pending"><i data-k-icon="clock"></i>À vérifier</span></a>
+<a class="k-item" href="../admin-payments/PaiementsRemboursements.html"><span class="k-item__icon"><i data-k-icon="refresh-cw"></i></span><span class="k-item__body"><span class="k-item__title">2 remboursements demandés</span><span class="k-item__sub">Colis endommagé · non reçu</span></span><span class="k-badge k-badge--pending"><i data-k-icon="clock"></i>À traiter</span></a>
+<a class="k-item" href="../admin-couriers/GestionLivreurs.html"><span class="k-item__icon"><i data-k-icon="ban"></i></span><span class="k-item__body"><span class="k-item__title">Compte banni</span><span class="k-item__sub">Rachidi Sanni · encaissements non reversés</span></span><span class="k-badge k-badge--error"><i data-k-icon="ban"></i>Banni</span></a></div>
+          </section>
+          <section class="k-card k-span-4 k-stack" style="--k-gap:12px" aria-labelledby="ov-fleet">
+            <h2 id="ov-fleet" class="k-h3">Flotte</h2>
+            <div class="k-stack" style="--k-gap:4px"><div class="k-row k-row--between"><span class="k-body-sm">En mission</span><span class="k-caption k-num">23 livreurs</span></div><div class="k-progress"><span style="width:55%;"></span></div></div><div class="k-stack" style="--k-gap:4px"><div class="k-row k-row--between"><span class="k-body-sm">Disponibles</span><span class="k-caption k-num">12 livreurs</span></div><div class="k-progress"><span style="width:29%;background:var(--k-success)"></span></div></div><div class="k-stack" style="--k-gap:4px"><div class="k-row k-row--between"><span class="k-body-sm">Hors ligne</span><span class="k-caption k-num">7 livreurs</span></div><div class="k-progress"><span style="width:16%;background:var(--k-text-3)"></span></div></div>
+            <a class="k-btn k-btn--sm" href="../admin-dispatch/DashboardAdminDispatch.html" style="align-self:flex-start"><i data-k-icon="map"></i>Ouvrir la supervision</a>
+          </section>
+          <section class="k-card k-span-4 k-stack" style="--k-gap:12px" aria-labelledby="ov-zones">
+            <h2 id="ov-zones" class="k-h3">Quartiers</h2>
+            <div class="k-row k-row--between"><span class="k-body-sm">Fidjrossè</span><span class="k-row" style="--k-gap:8px"><span class="k-caption k-num">38</span><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Fluide</span></span></div><div class="k-row k-row--between"><span class="k-body-sm">Ganhi</span><span class="k-row" style="--k-gap:8px"><span class="k-caption k-num">31</span><span class="k-badge k-badge--pending"><i data-k-icon="clock"></i>Chargé</span></span></div><div class="k-row k-row--between"><span class="k-body-sm">Akpakpa</span><span class="k-row" style="--k-gap:8px"><span class="k-caption k-num">27</span><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Fluide</span></span></div><div class="k-row k-row--between"><span class="k-body-sm">Cadjèhoun</span><span class="k-row" style="--k-gap:8px"><span class="k-caption k-num">22</span><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Fluide</span></span></div>
+          </section>
+          <section class="k-card k-span-4 k-stack" style="--k-gap:12px" aria-labelledby="ov-pay">
+            <h2 id="ov-pay" class="k-h3">Paiements</h2>
+            <dl class="k-dl"><div><dt>Mobile Money</dt><dd>158 400 FCFA</dd></div><div><dt>Espèces encaissées</dt><dd>110 000 FCFA</dd></div><div><dt>À reverser par les livreurs</dt><dd>36 000 FCFA</dd></div><div><dt>Remboursements</dt><dd>2 500 FCFA</dd></div></dl>
+            <a class="k-btn k-btn--sm" href="../admin-payments/PaiementsRemboursements.html" style="align-self:flex-start"><i data-k-icon="wallet"></i>Voir les paiements</a>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>

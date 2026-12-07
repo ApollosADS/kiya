@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Espace entreprise — KIYA</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-flow.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-client.js" defer></script>
+</head>
+<body class="k-root k-device-page">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+
+        <header class="k-appbar">
+          <span class="k-wordmark">KIYA</span>
+          <span class="k-role k-role--business">Entreprise</span>
+          <div class="k-appbar__end">
+            <a class="k-btn k-btn--icon k-btn--ghost k-has-count" href="../client-notifications/Notifications.html" aria-label="Notifications, 3 non lues"><i data-k-icon="bell"></i><span class="k-count">3</span></a>
+          </div>
+        </header>
+
+        <main class="k-scroll" data-client-view="list" data-client-layout="partner" data-tracking-url="../client-live-tracking/SuiviEnDirect.html" tabindex="-1">
+          <div class="k-content">
+
+            <div class="k-row k-enter" style="--k-gap:14px;align-items:flex-start">
+              <span class="k-avatar k-avatar--lg k-avatar--dark" aria-hidden="true">LC</span>
+              <div class="k-grow">
+                <h1 class="k-h1 k-clamp-2">Maquis Le Cotonois</h1>
+                <p class="k-body-sm">Restaurant partenaire · Cotonou</p>
+                <span class="k-badge k-badge--outline" style="margin-top:8px"><i data-k-icon="shield-check"></i>Compte #ENT-084</span>
+              </div>
+            </div>
+
+            <div class="k-grid-2">
+              <div class="k-kpi">
+                <span class="k-kpi__label"><i data-k-icon="package" class="k-icon--sm"></i>Courses du jour</span>
+                <span class="k-kpi__value">14</span>
+                <span class="k-kpi__meta">11 livrées · 3 en cours</span>
+              </div>
+              <div class="k-kpi">
+                <span class="k-kpi__label"><i data-k-icon="receipt" class="k-icon--sm"></i>Facturation</span>
+                <span class="k-kpi__value">19 500<small>FCFA</small></span>
+                <span class="k-kpi__meta">Aujourd’hui · exemple</span>
+              </div>
+            </div>
+
+            <a class="k-btn k-btn--primary k-btn--lg k-btn--block" href="../client-create-delivery/CreerLivraison.html?sender=partenaire"><i data-k-icon="package-plus"></i>Expédier une commande</a>
+
+            <!-- Points de collecte -->
+            <section class="k-stack" style="--k-gap:12px" aria-labelledby="pickups-title">
+              <div class="k-section-head"><h2 id="pickups-title" class="k-h3">Points de collecte</h2><a class="k-link" href="../partner-pickup-points/PointsDeCollecte.html">Gérer</a></div>
+              <div class="k-hscroll">
+                <a class="k-card k-card--interactive k-stack" style="--k-gap:8px;width:200px" href="../client-create-delivery/CreerLivraison.html?sender=partenaire&amp;pickup=Cuisine%20Ganhi%2C%20Av.%20Steinmetz">
+                  <span class="k-row k-row--between"><span class="k-item__icon k-item__icon--accent"><i data-k-icon="store"></i></span><span class="k-badge k-badge--outline">Principal</span></span>
+                  <span><span class="k-title" style="display:block">Cuisine Ganhi</span><span class="k-caption">Av. Steinmetz</span></span>
+                  <span class="k-row" style="--k-gap:4px;color:var(--k-orange-40);font:600 13px/18px var(--k-font-body)">Expédier d’ici<i data-k-icon="arrow-right" class="k-icon--sm"></i></span>
+                </a>
+                <a class="k-card k-card--interactive k-stack" style="--k-gap:8px;width:200px" href="../client-create-delivery/CreerLivraison.html?sender=partenaire&amp;pickup=Kiosque%20Fidjross%C3%A8%2C%20Route%20des%20P%C3%AAches">
+                  <span class="k-row k-row--between"><span class="k-item__icon"><i data-k-icon="map-pin"></i></span></span>
+                  <span><span class="k-title" style="display:block">Kiosque Fidjrossè</span><span class="k-caption">Route des Pêches</span></span>
+                  <span class="k-row" style="--k-gap:4px;color:var(--k-orange-40);font:600 13px/18px var(--k-font-body)">Expédier d’ici<i data-k-icon="arrow-right" class="k-icon--sm"></i></span>
+                </a>
+                <a class="k-card k-card--interactive k-stack" href="../partner-pickup-points/PointsDeCollecte.html" style="--k-gap:8px;width:150px;border-style:dashed;align-items:flex-start;text-align:left;font:inherit;color:inherit;text-decoration:none">
+                  <span class="k-item__icon"><i data-k-icon="plus"></i></span>
+                  <span class="k-title">Ajouter</span>
+                </a>
+              </div>
+            </section>
+
+            <!-- Expéditions -->
+            <section class="k-stack" style="--k-gap:12px" aria-labelledby="shipments-title">
+              <div class="k-section-head">
+                <h2 id="shipments-title" class="k-h3">Expéditions</h2>
+                <button id="client-list-toggle" class="k-link" type="button" aria-expanded="false" aria-controls="client-list" hidden>Tout voir</button>
+              </div>
+              <div id="client-filters" class="k-chips" data-k-single role="group" aria-label="Filtrer les expéditions">
+                <button class="k-chip" type="button" aria-pressed="true" data-filter="all">Toutes <span class="k-chip__count">0</span></button>
+                <button class="k-chip" type="button" aria-pressed="false" data-filter="active">En cours <span class="k-chip__count">0</span></button>
+                <button class="k-chip" type="button" aria-pressed="false" data-filter="done">Terminées <span class="k-chip__count">0</span></button>
+              </div>
+              <div id="client-list" class="k-list" aria-live="polite">
+                <div class="k-item"><span class="k-skeleton" style="width:40px;height:40px;border-radius:12px"></span><span class="k-item__body"><span class="k-skeleton k-skeleton--title"></span><span class="k-skeleton k-skeleton--text" style="width:70%;margin-top:6px"></span></span></div>
+              </div>
+              <div id="client-list-empty" class="k-card k-card--flat" hidden>
+                <div class="k-empty" style="padding:24px 8px">
+                  <span class="k-empty__art"><i data-k-icon="inbox"></i></span>
+                  <span class="k-empty__title">Aucune expédition</span>
+                  <span class="k-empty__text">Les commandes de votre établissement apparaîtront ici.</span>
+                </div>
+              </div>
+              <p id="client-list-status" class="k-status-line" role="status"></p>
+            </section>
+
+            <div class="k-alert"><i data-k-icon="lock"></i><div>Vous ne voyez que les commandes, points de collecte et factures de votre entreprise.</div></div>
+          </div>
+        </main>
+
+        <nav class="k-tabbar" aria-label="Navigation entreprise">
+          <a class="k-tab" href="AccueilPartenaire.html" aria-current="page"><span class="k-tab__pill"><i data-k-icon="home"></i></span>Accueil</a>
+          <a class="k-tab" href="../client-create-delivery/CreerLivraison.html?sender=partenaire"><span class="k-tab__pill"><i data-k-icon="package-plus"></i></span>Expédier</a>
+          <a class="k-tab" href="../partner-orders/CommandesEntreprise.html"><span class="k-tab__pill"><i data-k-icon="clipboard-list"></i></span>Commandes</a>
+          <a class="k-tab" href="../partner-invoices/Factures.html"><span class="k-tab__pill"><i data-k-icon="receipt"></i></span>Factures</a>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Entreprise · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

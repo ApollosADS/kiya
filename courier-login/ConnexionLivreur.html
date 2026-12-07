@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Connexion livreur — KIYA Pro</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root k-device-page" data-screen="courier-login" data-next="../courier-home/AccueilLivreur.html">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+        <header class="k-appbar">
+          <span class="k-wordmark">KIYA</span>
+          <span class="k-role k-role--courier">Pro</span>
+          <div class="k-appbar__end"></div>
+        </header>
+        <main class="k-scroll" tabindex="-1">
+          <div class="k-content" style="gap:20px">
+            <div class="k-stack" style="--k-gap:14px;padding-top:6px" data-step="1">
+              <div class="k-onboard__media" style="aspect-ratio:16/9"><img src="../assets/livreur-sac.webp" alt="Livreur KIYA avec son sac de livraison"></div>
+              <h1 class="k-display">Espace livreur</h1>
+              <p class="k-body">Connectez-vous avec le numéro enregistré par KIYA lors de votre inscription.</p>
+              <div class="k-field"><label for="cl-phone">Numéro de téléphone</label><div class="k-input-prefix"><span>BJ +229</span><input id="cl-phone" class="k-input k-num" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="01 96 00 00 00" value="01 96 45 22 10"></div></div>
+            </div>
+            <div class="k-stack" style="--k-gap:16px;padding-top:6px" data-step="2" hidden>
+              <h1 class="k-display">Code reçu par SMS</h1>
+              <p class="k-body">Saisissez les 6 chiffres envoyés au <b class="k-num">+229 01 96 45 22 10</b>.</p>
+              <div class="k-otp" role="group" aria-label="Code à 6 chiffres" style="width:100%;max-width:none"><input aria-label="Chiffre 1"><input aria-label="Chiffre 2"><input aria-label="Chiffre 3"><input aria-label="Chiffre 4"><input aria-label="Chiffre 5"><input aria-label="Chiffre 6"></div>
+              <button class="k-link" type="button" data-step-back style="align-self:flex-start">Changer de numéro</button>
+            </div>
+            <p class="k-status-line k-status-line--error" data-auth-status role="status"></p>
+            <div class="k-alert"><i data-k-icon="info"></i><div>Démo : tout code à 6 chiffres est accepté, sauf 000000.</div></div>
+          </div>
+        </main>
+        <footer class="k-actionbar" style="flex-direction:column;align-items:stretch;gap:8px">
+          <button class="k-btn k-btn--primary k-btn--lg k-btn--block" type="button" data-step-next data-step-btn="1">Recevoir le code<i data-k-icon="arrow-right"></i></button>
+          <button class="k-btn k-btn--primary k-btn--lg k-btn--block" type="button" data-step-submit data-step-btn="2" hidden>Se connecter</button>
+          <a class="k-btn k-btn--ghost k-btn--block" href="#" data-toast="Appel simulé vers le support livreurs KIYA." data-toast-type="info"><i data-k-icon="phone"></i>Problème de connexion ?</a>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Pro · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

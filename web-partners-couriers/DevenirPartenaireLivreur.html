@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Préparez une demande de partenariat commercial et découvrez l’équipe qui assure les livraisons KIYA.">
+  <title>Partenariats commerciaux | KIYA Livraison</title>
+  <script src="../assets/kiya-vitrine.js"></script>
+  <link rel="stylesheet" href="../assets/kiya-vitrine-m3.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <header class="site-header">
+    <div class="shell site-bar">
+      <a class="brand" href="../web-home/SiteWebKiyaAccueil.html" aria-label="KIYA, accueil">Kiya<span>.</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Navigation principale">
+        <a href="../web-home/SiteWebKiyaAccueil.html">Accueil</a>
+        <a href="../web-home/SiteWebKiyaAccueil.html#applications">Applications</a>
+        <a href="../web-solutions-pricing/SolutionsEtTarifs.html">Tarifs</a>
+        <a href="DevenirPartenaireLivreur.html" aria-current="page">Partenariats</a>
+        <a href="../web-tracking/SuiviColis.html">Suivre un colis</a>
+      </nav>
+      <a class="btn btn-primary header-cta store-cta" href="https://play.google.com/store/apps" target="_blank" rel="noopener" aria-label="Ouvrir Google Play dans un nouvel onglet"><span class="store-cta-icon" aria-hidden="true"></span>Google Play</a>
+      <button class="theme-toggle" type="button" aria-label="Thème sombre" aria-pressed="false" hidden><span class="theme-icon" aria-hidden="true"></span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="shell page-grid">
+        <div class="stack">
+          <p class="eyebrow">Partenariats commerciaux</p>
+          <h1 id="page-title" class="display">Vos commandes, notre équipe.</h1>
+          <p class="lead">KIYA accompagne les commerces qui souhaitent faire livrer leurs commandes au Bénin.</p>
+          <figure class="media-card">
+            <img src="../assets/equipe-kiya.webp" alt="L’équipe KIYA réunie autour d’une table" width="1360" height="629" fetchpriority="high" decoding="async">
+            <figcaption>L’équipe KIYA coordonne les courses avec les commerces et les livreurs.</figcaption>
+          </figure>
+          <ul class="mini-list">
+            <li>Enlèvements à la demande ou programmés</li>
+            <li>Suivi des expéditions de votre commerce</li>
+            <li>Suivi sans compte pour vos destinataires</li>
+            <li>Facturation en FCFA</li>
+          </ul>
+        </div>
+        <section class="panel form-panel stack" aria-labelledby="partner-heading">
+          <h2 id="partner-heading" class="panel-title">Demande de partenariat</h2>
+          <p class="muted">Indiquez votre zone et le volume d’envois prévu pour préparer votre demande.</p>
+          <form id="partner-form" class="stack" aria-describedby="partner-demo">
+            <div class="field">
+              <label for="app-name">Nom de l’enseigne</label>
+              <input id="app-name" type="text" autocomplete="organization" placeholder="Ex. : Pharmacie Camp Guézo" required>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="app-phone">Téléphone (+229)</label>
+                <input id="app-phone" type="tel" autocomplete="tel" placeholder="+229 01 97 00 00 00" required>
+              </div>
+              <div class="field">
+                <label for="app-city">Zone principale</label>
+                <select id="app-city">
+                  <option value="cotonou">Cotonou</option>
+                  <option value="calavi">Abomey-Calavi / Godomey</option>
+                  <option value="porto-novo">Porto-Novo / Sèmè-Podji</option>
+                </select>
+              </div>
+            </div>
+            <div class="field">
+              <label for="merchant-activity">Activité du commerce</label>
+              <input id="merchant-activity" type="text" placeholder="Ex. : pharmacie, restaurant, boutique" required>
+            </div>
+            <div class="field">
+              <label for="merchant-volume">Volume d’envois estimé par semaine</label>
+              <select id="merchant-volume" required>
+                <option value="">Choisir une estimation</option>
+                <option value="1-10">1 à 10 envois</option>
+                <option value="11-50">11 à 50 envois</option>
+                <option value="50+">Plus de 50 envois</option>
+              </select>
+            </div>
+            <p id="partner-demo" class="notice">Formulaire de démonstration. Les informations saisies restent sur cet écran.</p>
+            <div class="actions">
+              <button class="btn btn-primary" type="submit">Préparer ma demande</button>
+            </div>
+            <div id="app-confirm" class="status" role="status" aria-atomic="true"></div>
+          </form>
+        </section>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="team-heading">
+      <div class="shell grid-2">
+        <figure class="media-card">
+          <img src="../assets/flotte-spiro.webp" alt="Motos SPIRO orange de la flotte KIYA" width="803" height="1020" loading="lazy" decoding="async">
+        </figure>
+        <div class="stack">
+          <p class="eyebrow">Les livreurs KIYA</p>
+          <h2 id="team-heading" class="section-title">Des courses confiées à notre équipe.</h2>
+          <p class="lead">L’administration KIYA crée et gère les comptes des livreurs. Les courses sont affectées aux livreurs intégrés à l’équipe.</p>
+          <div class="actions"><a class="btn btn-secondary" href="../web-solutions-pricing/SolutionsEtTarifs.html">Voir les offres entreprises</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <a class="brand" href="../web-home/SiteWebKiyaAccueil.html" aria-label="KIYA, accueil">Kiya<span>.</span></a>
+      <p>Livraison urbaine au Bénin</p>
+      <nav aria-label="Navigation de pied de page">
+        <a href="../web-home/SiteWebKiyaAccueil.html">Accueil</a>
+        <a href="../web-solutions-pricing/SolutionsEtTarifs.html">Tarifs</a>
+        <a href="../web-tracking/SuiviColis.html">Suivre un colis</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    (() => {
+      const form = document.getElementById('partner-form');
+      const confirmation = document.getElementById('app-confirm');
+
+      form.addEventListener('input', () => {
+        confirmation.textContent = '';
+      });
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        confirmation.textContent = 'Votre demande de démonstration est prête. Aucune donnée n’a été envoyée.';
+      });
+    })();
+  </script>
+</body>
+</html>

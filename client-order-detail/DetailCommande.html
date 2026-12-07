@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Détail de commande — KIYA Client</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-flow.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root k-device-page" data-screen="order-detail">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+        <header class="k-appbar">
+          <a class="k-btn k-btn--icon k-btn--ghost" href="../client-history/Historique.html" aria-label="Retour"><i data-k-icon="arrow-left"></i></a>
+          <div class="k-appbar__title">Détail de la commande</div>
+          
+        </header>
+        <main class="k-scroll" tabindex="-1">
+          <div class="k-content">
+            <section class="k-card k-stack" style="--k-gap:14px">
+              <div class="k-row k-row--between"><div><h1 class="k-h2 k-num" data-od-ref>KY-00231</h1><p class="k-caption" data-od-date>Hier · 19:42</p></div><span data-od-badge></span></div>
+              <p class="k-title" data-od-item>Repas · Maquis Le Cotonois</p>
+              <div class="k-order__route"><i class="is-pick"></i><span data-od-pick>Ganhi, Av. Steinmetz</span><i class="is-drop"></i><span data-od-drop>Haie Vive, Rue 312</span></div>
+            </section>
+            <section class="k-card" aria-label="Livreur">
+              <div class="k-courier"><span class="k-avatar k-avatar--lg" data-od-avatar>MK</span><div class="k-courier__meta"><div class="k-courier__name" data-od-courier>Moussa Kora</div><div class="k-courier__sub"><span class="k-stars"><i data-k-star></i>4,9</span> · Moto KIYA <span class="k-plate">2ET 9133</span></div></div></div>
+            </section>
+            <section class="k-card k-stack" style="--k-gap:12px"><h2 class="k-h3">Étapes</h2><ol class="k-timeline" data-od-timeline></ol></section>
+            <section class="k-card k-stack" style="--k-gap:4px"><h2 class="k-h3">Paiement</h2>
+              <dl class="k-dl" data-od-pay><div><dt>Course</dt><dd>1 500 FCFA</dd></div><div><dt>Mode</dt><dd>Mobile Money</dd></div><div><dt>État</dt><dd>Payé</dd></div></dl>
+            </section>
+            <div class="k-stack" style="--k-gap:10px">
+              <a class="k-btn k-btn--primary k-btn--lg k-btn--block" href="../client-live-tracking/SuiviEnDirect.html" data-od-track hidden><i data-k-icon="navigation"></i>Suivre en direct</a>
+              <a class="k-btn k-btn--primary k-btn--lg k-btn--block" href="../client-rating/NoterLivreur.html" data-od-rate><i data-k-icon="star"></i>Noter le livreur</a>
+              <div class="k-btn-group">
+                <button class="k-btn" type="button" data-toast="Reçu simulé : aucun fichier n’est généré dans la maquette."><i data-k-icon="receipt"></i>Reçu</button>
+                <a class="k-btn" href="../client-create-delivery/CreerLivraison.html"><i data-k-icon="refresh-cw"></i>Recommander</a>
+              </div>
+              <button class="k-btn k-btn--ghost k-btn--block" type="button" data-k-open="issue-sheet"><i data-k-icon="triangle-alert"></i>Signaler un problème</button>
+            </div>
+          </div>
+        </main>
+        <nav class="k-tabbar" aria-label="Navigation principale">
+          <a class="k-tab" href="../client-home/AccueilClient.html"><span class="k-tab__pill"><i data-k-icon="home"></i></span>Accueil</a>
+          <a class="k-tab" href="../client-create-delivery/CreerLivraison.html"><span class="k-tab__pill"><i data-k-icon="package-plus"></i></span>Envoyer</a>
+          <a class="k-tab" href="../client-history/Historique.html" aria-current="page"><span class="k-tab__pill"><i data-k-icon="history"></i></span>Commandes</a>
+          <a class="k-tab" href="../client-profile/ProfilEtAide.html"><span class="k-tab__pill"><i data-k-icon="user"></i></span>Profil</a>
+        </nav>
+        <div class="k-sheet k-sheet--local" id="issue-sheet" hidden aria-labelledby="issue-title">
+          <div class="k-sheet__handle"></div>
+          <div class="k-sheet__head"><h2 class="k-sheet__title" id="issue-title">Signaler un problème</h2><button class="k-btn k-btn--icon k-btn--sm k-btn--ghost" type="button" data-k-close aria-label="Fermer"><i data-k-icon="x"></i></button></div>
+          <div class="k-sheet__body">
+            <div class="k-stack" style="--k-gap:8px" data-k-single role="radiogroup" aria-label="Nature du problème">
+              <button class="k-choice" type="button" role="radio" aria-checked="true">Colis endommagé</button>
+              <button class="k-choice" type="button" role="radio" aria-checked="false">Colis non reçu</button>
+              <button class="k-choice" type="button" role="radio" aria-checked="false">Problème de paiement</button>
+              <button class="k-choice" type="button" role="radio" aria-checked="false">Comportement du livreur</button>
+            </div>
+            <div class="k-field"><label for="issue-text">Détails</label><textarea id="issue-text" class="k-input" rows="3" placeholder="Décrivez ce qui s’est passé"></textarea></div>
+          </div>
+          <div class="k-sheet__foot"><button class="k-btn k-btn--primary k-btn--block" type="button" data-k-close data-toast="Signalement envoyé au support KIYA. Réponse sous 24 h.">Envoyer</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Client · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

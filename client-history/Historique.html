@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Mes commandes — KIYA Client</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-flow.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root k-device-page" data-screen="history">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+        <header class="k-appbar">
+          <span class="k-wordmark">KIYA</span>
+          <span class="k-role ">Commandes</span>
+          <div class="k-appbar__end"><a class="k-btn k-btn--icon k-btn--ghost" href="../client-notifications/Notifications.html" aria-label="Notifications"><i data-k-icon="bell"></i></a></div>
+        </header>
+        <main class="k-scroll" tabindex="-1">
+          <div class="k-content">
+            <div class="k-search"><i data-k-icon="search"></i><input class="k-input" type="search" placeholder="Référence, adresse, colis…" aria-label="Rechercher une commande" data-list-search="history-list"></div>
+            <div class="k-chips" data-k-single role="group" aria-label="Filtrer les commandes" data-list-filter="history-list">
+              <button class="k-chip" type="button" aria-pressed="true" data-cat="all">Toutes</button>
+              <button class="k-chip" type="button" aria-pressed="false" data-cat="active">En cours</button>
+              <button class="k-chip" type="button" aria-pressed="false" data-cat="done">Livrées</button>
+              <button class="k-chip" type="button" aria-pressed="false" data-cat="cancel">Annulées</button>
+            </div>
+            <div class="k-stack" style="--k-gap:10px" id="history-list">
+              <span class="k-group-label" data-live-label>En cours</span>
+              <div class="k-list" data-live-list></div>
+              <span class="k-group-label">Précédentes</span>
+              <div class="k-list">
+                <a class="k-item" href="../client-order-detail/DetailCommande.html?ref=KY-00231" data-cat="done" data-search="KY-00231 Repas · Maquis Le Cotonois Ganhi → Haie Vive">
+                  <span class="k-item__icon"><i data-k-icon="package"></i></span>
+                  <span class="k-item__body"><span class="k-item__title">Repas · Maquis Le Cotonois</span><span class="k-item__sub">Ganhi → Haie Vive · Hier · 19:42</span></span>
+                  <span class="k-stack" style="--k-gap:4px;align-items:flex-end;flex:none"><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Livrée</span><span class="k-caption k-num">1 500 FCFA</span></span>
+                </a>
+                <a class="k-item" href="../client-order-detail/DetailCommande.html?ref=KY-00224" data-cat="done" data-search="KY-00224 Documents administratifs Cadjèhoun → Akpakpa">
+                  <span class="k-item__icon"><i data-k-icon="package"></i></span>
+                  <span class="k-item__body"><span class="k-item__title">Documents administratifs</span><span class="k-item__sub">Cadjèhoun → Akpakpa · 04/12 · 11:05</span></span>
+                  <span class="k-stack" style="--k-gap:4px;align-items:flex-end;flex:none"><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Livrée</span><span class="k-caption k-num">1 200 FCFA</span></span>
+                </a>
+                <a class="k-item" href="../client-order-detail/DetailCommande.html?ref=KY-00219" data-cat="cancel" data-search="KY-00219 Vêtements Fidjrossè → Étoile Rouge">
+                  <span class="k-item__icon"><i data-k-icon="package"></i></span>
+                  <span class="k-item__body"><span class="k-item__title">Vêtements</span><span class="k-item__sub">Fidjrossè → Étoile Rouge · 02/12 · 16:20</span></span>
+                  <span class="k-stack" style="--k-gap:4px;align-items:flex-end;flex:none"><span class="k-badge k-badge--error"><i data-k-icon="circle-x"></i>Annulée</span><span class="k-caption k-num">0 FCFA</span></span>
+                </a>
+                <a class="k-item" href="../client-order-detail/DetailCommande.html?ref=KY-00207" data-cat="done" data-search="KY-00207 Médicaments · Pharmacie Camp Guézo Ganhi → Cadjèhoun">
+                  <span class="k-item__icon"><i data-k-icon="package"></i></span>
+                  <span class="k-item__body"><span class="k-item__title">Médicaments · Pharmacie Camp Guézo</span><span class="k-item__sub">Ganhi → Cadjèhoun · 28/11 · 09:30</span></span>
+                  <span class="k-stack" style="--k-gap:4px;align-items:flex-end;flex:none"><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Livrée</span><span class="k-caption k-num">1 000 FCFA</span></span>
+                </a>
+              </div>
+            </div>
+            <div class="k-card k-card--flat" data-list-empty="history-list" hidden><div class="k-empty" style="padding:24px 8px"><span class="k-empty__art"><i data-k-icon="inbox"></i></span><span class="k-empty__title">Aucune commande</span><span class="k-empty__text">Modifiez la recherche ou le filtre.</span></div></div>
+            <div class="k-card k-row k-row--between"><span class="k-body-sm">Dépensé ce mois-ci</span><span class="k-amount">5 200 FCFA</span></div>
+          </div>
+        </main>
+        <nav class="k-tabbar" aria-label="Navigation principale">
+          <a class="k-tab" href="../client-home/AccueilClient.html"><span class="k-tab__pill"><i data-k-icon="home"></i></span>Accueil</a>
+          <a class="k-tab" href="../client-create-delivery/CreerLivraison.html"><span class="k-tab__pill"><i data-k-icon="package-plus"></i></span>Envoyer</a>
+          <a class="k-tab" href="../client-history/Historique.html" aria-current="page"><span class="k-tab__pill"><i data-k-icon="history"></i></span>Commandes</a>
+          <a class="k-tab" href="../client-profile/ProfilEtAide.html"><span class="k-tab__pill"><i data-k-icon="user"></i></span>Profil</a>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Client · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

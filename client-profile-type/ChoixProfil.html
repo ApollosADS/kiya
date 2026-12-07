@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Choix du profil — KIYA Client</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root k-device-page" data-screen="profile-type">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+        <header class="k-appbar">
+          <a class="k-btn k-btn--icon k-btn--ghost" href="../client-otp/CodeVerification.html" aria-label="Retour"><i data-k-icon="arrow-left"></i></a>
+          <div class="k-appbar__title">Votre profil<span class="k-appbar__sub">Étape finale de l’inscription</span></div>
+          
+        </header>
+        <main class="k-scroll" tabindex="-1">
+          <div class="k-content" style="gap:18px">
+            <div class="k-stack" style="--k-gap:8px;padding-top:8px">
+              <h1 class="k-display">Comment utilisez-vous KIYA ?</h1>
+              <p class="k-body">Vous pourrez créer un autre compte plus tard. Chaque profil a son propre espace.</p>
+            </div>
+            <div class="k-stack" style="--k-gap:12px" data-k-single role="radiogroup" aria-label="Type de compte" data-profile-choice>
+              <button class="k-choice" type="button" role="radio" aria-checked="true" data-profile="client" style="flex-direction:row;align-items:center;gap:14px;text-align:left">
+                <span class="k-item__icon k-item__icon--accent"><i data-k-icon="user"></i></span>
+                <span class="k-stack" style="--k-gap:2px;flex:1"><span class="k-title">Particulier</span><span class="k-caption">J’envoie des colis à mes proches ou je reçois des achats.</span></span>
+              </button>
+              <button class="k-choice" type="button" role="radio" aria-checked="false" data-profile="partner" style="flex-direction:row;align-items:center;gap:14px;text-align:left">
+                <span class="k-item__icon"><i data-k-icon="store"></i></span>
+                <span class="k-stack" style="--k-gap:2px;flex:1"><span class="k-title">Entreprise</span><span class="k-caption">Restaurant, boutique, pharmacie : j’expédie des commandes clients.</span></span>
+              </button>
+            </div>
+            <div class="k-card k-stack" style="--k-gap:14px" data-profile-fields="client">
+              <div class="k-field"><label for="pt-name">Prénom et nom</label><input id="pt-name" class="k-input" autocomplete="name" placeholder="Ex. : Rodrigue Mensah"></div>
+              <div class="k-field"><label for="pt-area">Quartier principal <span class="k-field__opt">(facultatif)</span></label><input id="pt-area" class="k-input" placeholder="Ex. : Haie Vive"></div>
+            </div>
+            <div class="k-card k-stack" style="--k-gap:14px" data-profile-fields="partner" hidden>
+              <div class="k-field"><label for="pt-company">Nom de l’établissement</label><input id="pt-company" class="k-input" autocomplete="organization" placeholder="Ex. : Maquis Le Cotonois"></div>
+              <div class="k-field"><label for="pt-sector">Activité</label><select id="pt-sector" class="k-input"><option>Restauration</option><option>Commerce en ligne</option><option>Santé et pharmacie</option><option>Autre activité</option></select></div>
+              <div class="k-field"><label for="pt-ifu">Numéro IFU <span class="k-field__opt">(facultatif)</span></label><input id="pt-ifu" class="k-input k-num" inputmode="numeric" placeholder="13 chiffres"></div>
+              <span class="k-help">Un conseiller KIYA valide le compte entreprise sous 24 h. Vous pouvez expédier dès maintenant.</span>
+            </div>
+          </div>
+        </main>
+        <footer class="k-actionbar">
+          <a class="k-btn k-btn--primary k-btn--lg k-btn--block" href="../client-home/AccueilClient.html" data-profile-continue data-client="../client-home/AccueilClient.html" data-partner="../partner-home/AccueilPartenaire.html">Continuer<i data-k-icon="arrow-right"></i></a>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Client · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

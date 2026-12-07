@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Comptes livreurs — KIYA Control</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+  <script src="../assets/kiya-app-couriers.js" defer></script>
+</head>
+<body class="k-root" data-screen="admin-couriers">
+  <div class="k-admin">
+    <aside class="k-admin__side" aria-label="Menu KIYA Control">
+      <div class="k-admin__brand"><span class="k-wordmark">KIYA</span><span class="k-role">Control</span></div>
+      <nav class="k-admin__nav" aria-label="Navigation administration">
+        <span class="k-admin__navlabel">Pilotage</span>
+        <a href="../admin-overview/VueEnsemble.html"><i data-k-icon="layout-grid"></i>Vue d’ensemble</a>
+        <a href="../admin-dispatch/DashboardAdminDispatch.html"><i data-k-icon="map"></i>Supervision<span class="k-count" data-control-notifications hidden></span></a>
+        <a href="../admin-orders/GestionCommandes.html"><i data-k-icon="package"></i>Commandes</a>
+        <span class="k-admin__navlabel">Personnes</span>
+        <a href="../admin-couriers/GestionLivreurs.html" aria-current="page"><i data-k-icon="bike"></i>Livreurs</a>
+        <a href="../admin-clients/GestionClients.html"><i data-k-icon="users"></i>Clients</a>
+        <a href="../admin-partners-finance/PartenairesEtFinances.html"><i data-k-icon="store"></i>Partenaires et finances</a>
+        <span class="k-admin__navlabel">Finance</span>
+        <a href="../admin-payments/PaiementsRemboursements.html"><i data-k-icon="wallet"></i>Paiements</a>
+        <a href="../admin-reports/RapportsExport.html"><i data-k-icon="chart-column"></i>Rapports et export</a>
+        <span class="k-admin__navlabel">Système</span>
+        <a href="../admin-roles-audit/RolesEtAudit.html"><i data-k-icon="shield-check"></i>Rôles et audit</a>
+        <a href="../admin-settings/Parametres.html"><i data-k-icon="settings"></i>Paramètres</a>
+      </nav>
+      <div class="k-admin__user">
+        <span class="k-avatar" aria-hidden="true">AB</span>
+        <div style="min-width:0"><div class="k-label k-truncate">Adjovi Béatrice</div><div class="k-caption k-truncate">Dispatcher · chargée clientèle</div></div>
+        <a class="k-btn k-btn--icon k-btn--ghost k-btn--sm" href="../admin-login/ConnexionAdmin.html" aria-label="Se déconnecter" style="margin-left:auto"><i data-k-icon="log-out"></i></a>
+      </div>
+    </aside>
+
+    <div style="min-width:0;display:flex;flex-direction:column">
+      <header class="k-admin__top">
+        <div><h1 class="k-h2">Comptes livreurs</h1><p class="k-caption">Inscrire, modifier, bannir ou supprimer un livreur</p></div>
+        <button class="k-btn k-btn--primary" type="button" id="courier-new"><i data-k-icon="user-plus"></i>Inscrire un livreur</button>
+        <div class="k-admin__actions">
+          <a class="k-btn k-btn--icon k-btn--ghost" href="../admin-orders/GestionCommandes.html" aria-label="Dossiers à traiter"><i data-k-icon="bell"></i></a>
+        </div>
+      </header>
+
+      <main id="main" class="k-admin__main" tabindex="-1">
+        <div class="k-admin__grid">
+          <div class="k-span-12 k-kpi-row">
+            <div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="users" class="k-icon--sm"></i>Comptes actifs</span><span class="k-kpi__value"><span id="kpi-total">0</span></span></div>
+            <div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="bike" class="k-icon--sm"></i>En mission</span><span class="k-kpi__value"><span id="kpi-mission">0</span></span></div>
+            <div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="circle-check" class="k-icon--sm"></i>Disponibles</span><span class="k-kpi__value"><span id="kpi-free">0</span></span></div>
+            <div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="ban" class="k-icon--sm"></i>Bannis</span><span class="k-kpi__value"><span id="kpi-banned">0</span></span></div>
+          </div>
+          <div class="k-span-12 k-row k-row--between" style="flex-wrap:wrap;gap:12px">
+            <div class="k-chips" id="courier-filter" data-k-single role="group" aria-label="Filtrer par état">
+              <button class="k-chip" type="button" aria-pressed="true" data-cat="all">Tous <span class="k-chip__count"></span></button>
+              <button class="k-chip" type="button" aria-pressed="false" data-cat="mission">En mission <span class="k-chip__count"></span></button>
+              <button class="k-chip" type="button" aria-pressed="false" data-cat="free">Disponibles <span class="k-chip__count"></span></button>
+              <button class="k-chip" type="button" aria-pressed="false" data-cat="off">Hors ligne <span class="k-chip__count"></span></button>
+              <button class="k-chip" type="button" aria-pressed="false" data-cat="banned">Bannis <span class="k-chip__count"></span></button>
+            </div>
+            <div class="k-row" style="--k-gap:10px"><span class="k-caption" id="courier-count" aria-live="polite"></span><div class="k-search" style="min-width:280px"><i data-k-icon="search"></i><input class="k-input" id="courier-search" type="search" placeholder="Nom, téléphone, moto, matricule…" aria-label="Rechercher un livreur"></div></div>
+          </div>
+          <div class="k-table-wrap k-span-12" tabindex="0" role="region" aria-label="Comptes livreurs">
+            <table class="k-table">
+              <thead><tr><th scope="col">Livreur</th><th scope="col">Téléphone</th><th scope="col" style="white-space:normal">Moto attribuée</th><th scope="col" style="white-space:normal">Groupe sanguin</th><th scope="col">Zone</th><th scope="col">État</th><th scope="col"><span class="k-sr-only">Actions</span></th></tr></thead>
+              <tbody id="courier-rows"><tr class="k-table__empty"><td colspan="7">Chargement…</td></tr></tbody>
+            </table>
+          </div>
+          <div class="k-span-12"><button class="k-link" type="button" id="courier-reset">Rétablir la liste de démonstration</button></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <aside class="k-drawer" id="courier-sheet" hidden role="dialog" aria-labelledby="cp-name">
+    <div class="k-drawer__head">
+      <div><p class="k-caption">Fiche livreur</p></div>
+      <button class="k-btn k-btn--icon k-btn--ghost" type="button" data-k-close aria-label="Fermer la fiche"><i data-k-icon="x"></i></button>
+    </div>
+    <div class="k-drawer__body" aria-live="polite">
+      <div class="k-stack" style="--k-gap:10px;align-items:center;text-align:center">
+        <span class="k-avatar k-avatar--xl" id="cp-avatar"></span>
+        <div><h2 class="k-h2" id="cp-name"></h2><p class="k-caption k-num" id="cp-id"></p></div>
+        <span id="cp-state"></span>
+      </div>
+      <div class="k-alert k-alert--error" id="cp-ban" hidden><i data-k-icon="ban"></i><div><b>Compte banni.</b> <span id="cp-ban-text"></span></div></div>
+      <dl class="k-dl" id="cp-info"></dl>
+    </div>
+    <div class="k-drawer__foot" style="justify-content:space-between">
+      <button class="k-btn k-btn--ghost" type="button" id="cp-delete-btn" style="color:var(--k-error)"><i data-k-icon="trash"></i>Supprimer</button>
+      <div class="k-row" style="--k-gap:10px">
+        <button class="k-btn" type="button" id="cp-ban-btn"><i data-k-icon="ban"></i>Bannir</button>
+        <button class="k-btn" type="button" id="cp-unban-btn" hidden><i data-k-icon="rotate-ccw"></i>Réactiver</button>
+        <button class="k-btn k-btn--primary" type="button" id="cp-edit-btn"><i data-k-icon="pencil"></i>Modifier</button>
+      </div>
+    </div>
+  </aside>
+
+  <aside class="k-drawer" id="courier-drawer" hidden role="dialog" aria-labelledby="courier-form-title">
+    <form id="courier-form" novalidate style="display:contents">
+      <div class="k-drawer__head">
+        <div><h2 class="k-h2" id="courier-form-title">Inscrire un livreur</h2><p class="k-caption" id="courier-form-sub"></p></div>
+        <button class="k-btn k-btn--icon k-btn--ghost" type="button" data-k-close aria-label="Fermer"><i data-k-icon="x"></i></button>
+      </div>
+      <div class="k-drawer__body">
+        <fieldset class="k-fieldset">
+          <legend>Profil</legend>
+          <div class="k-photo-field" id="photo-field">
+            <span class="k-photo-field__preview" id="photo-preview"><i data-k-icon="camera"></i></span>
+            <div class="k-stack" style="--k-gap:6px">
+              <span class="k-field__label">Photo d’identité<span class="k-req" aria-hidden="true">*</span></span>
+              <div class="k-row" style="--k-gap:8px"><button class="k-btn k-btn--sm" type="button" id="photo-pick"><i data-k-icon="image"></i><span id="photo-pick-label">Ajouter une photo</span></button><button class="k-btn k-btn--sm k-btn--ghost" type="button" id="photo-remove" hidden>Retirer</button></div>
+              <span class="k-help" data-error data-help="JPG, PNG ou WebP, 5 Mo maximum. Visage net, fond clair.">JPG, PNG ou WebP, 5 Mo maximum. Visage net, fond clair.</span>
+              <input type="file" name="photo" accept="image/jpeg,image/png,image/webp" aria-label="Choisir la photo du livreur" tabindex="-1">
+            </div>
+          </div>
+          <div class="k-field-grid">
+            <div class="k-field"><label for="cf-first">Prénom<span class="k-req" aria-hidden="true">*</span></label><input id="cf-first" name="first" class="k-input" autocomplete="off" maxlength="60" required><span class="k-help" data-error hidden></span></div>
+            <div class="k-field"><label for="cf-last">Nom<span class="k-req" aria-hidden="true">*</span></label><input id="cf-last" name="last" class="k-input" autocomplete="off" maxlength="60" required><span class="k-help" data-error hidden></span></div>
+            <div class="k-field"><label for="cf-birth">Date de naissance <span class="k-field__opt">(facultatif)</span></label><input id="cf-birth" name="birth" class="k-input k-num" type="date" min="1960-01-01" max="2008-12-31"></div>
+            <div class="k-field"><label for="cf-zone">Zone de travail</label><select id="cf-zone" name="zone" class="k-input"></select></div>
+          </div>
+        </fieldset>
+        <fieldset class="k-fieldset">
+          <legend>Contact</legend>
+          <div class="k-field"><label for="cf-phone">Numéro de téléphone<span class="k-req" aria-hidden="true">*</span></label><div class="k-input-prefix"><span>BJ +229</span><input id="cf-phone" name="phone" class="k-input k-num" type="tel" inputmode="tel" placeholder="01 96 00 00 00" required></div><span class="k-help" data-error data-help="Sert à la connexion par SMS du livreur.">Sert à la connexion par SMS du livreur.</span></div>
+          <div class="k-field-grid">
+            <div class="k-field"><label for="cf-ename">Contact d’urgence <span class="k-field__opt">(facultatif)</span></label><input id="cf-ename" name="emergencyName" class="k-input" placeholder="Nom et lien de parenté"></div>
+            <div class="k-field"><label for="cf-ephone">Téléphone d’urgence</label><input id="cf-ephone" name="emergencyPhone" class="k-input k-num" type="tel" inputmode="tel" placeholder="01 •• •• •• ••"><span class="k-help" data-error hidden></span></div>
+          </div>
+        </fieldset>
+        <fieldset class="k-fieldset">
+          <legend>Santé et véhicule</legend>
+          <div class="k-field-grid">
+            <div class="k-field"><label for="cf-blood">Groupe sanguin<span class="k-req" aria-hidden="true">*</span></label><select id="cf-blood" name="blood" class="k-input" required><option value="">Choisir…</option></select><span class="k-help" data-error data-help="Utilisé uniquement en cas d’accident.">Utilisé uniquement en cas d’accident.</span></div>
+            <div class="k-field"><label for="cf-plate">Matricule de la moto attribuée<span class="k-req" aria-hidden="true">*</span></label><input id="cf-plate" name="plate" class="k-input k-num" list="fleet-list" placeholder="2ET 9133" autocomplete="off" required style="text-transform:uppercase"><datalist id="fleet-list"></datalist><span class="k-help" data-error data-help="Choisissez une moto de la flotte KIYA.">Choisissez une moto de la flotte KIYA.</span></div>
+          </div>
+        </fieldset>
+        <div class="k-alert"><i data-k-icon="shield-check"></i><div>Données personnelles visibles uniquement par les administrateurs. Chaque création ou modification est tracée dans le journal d’audit.</div></div>
+        <p class="k-status-line k-status-line--error" id="courier-form-status" role="status"></p>
+      </div>
+      <div class="k-drawer__foot">
+        <button class="k-btn" type="button" data-k-close>Annuler</button>
+        <button class="k-btn k-btn--primary" type="submit" id="courier-form-submit"><i data-k-icon="check"></i>Créer le compte</button>
+      </div>
+    </form>
+  </aside>
+
+  <div class="k-modal k-modal--wide" id="ban-modal" hidden role="alertdialog" aria-labelledby="ban-title" aria-describedby="ban-text">
+    <span class="k-modal__icon"><i data-k-icon="ban"></i></span>
+    <h2 class="k-modal__title" id="ban-title">Bannir <span id="ban-name"></span> ?</h2>
+    <p class="k-modal__text" id="ban-text">Le livreur ne pourra plus se connecter ni recevoir de missions. Sa moto pourra être attribuée à un autre livreur. Vous pourrez le réactiver plus tard.</p>
+    <div class="k-alert k-alert--warning" id="ban-mission" hidden><i data-k-icon="triangle-alert"></i><div>Une course est en cours : elle sera réaffectée par la supervision.</div></div>
+    <form id="ban-form" class="k-stack" style="--k-gap:12px" onsubmit="return false">
+      <div class="k-field"><label for="ban-reason">Motif<span class="k-req" aria-hidden="true">*</span></label><select id="ban-reason" class="k-input"><option value="">Choisir…</option><option>Encaissements non reversés</option><option>Comportement envers un client</option><option>Fraude sur les preuves de remise</option><option>Conduite dangereuse</option><option>Documents falsifiés</option><option>Autre motif</option></select></div>
+      <div class="k-field"><label for="ban-note">Faits constatés<span class="k-req" aria-hidden="true">*</span></label><textarea id="ban-note" class="k-input" rows="3" placeholder="Date, course concernée, éléments vérifiés"></textarea><span class="k-help">Conservé au dossier et dans le journal d’audit.</span></div>
+    </form>
+    <p class="k-status-line k-status-line--error" id="ban-status" role="status"></p>
+    <div class="k-modal__actions"><button class="k-btn" type="button" data-k-close>Annuler</button><button class="k-btn k-btn--danger" type="button" id="ban-confirm"><i data-k-icon="ban"></i>Bannir</button></div>
+  </div>
+
+  <div class="k-modal" id="delete-modal" hidden role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-text">
+    <span class="k-modal__icon"><i data-k-icon="trash"></i></span>
+    <h2 class="k-modal__title" id="delete-title">Supprimer le compte de <span id="delete-name"></span> ?</h2>
+    <p class="k-modal__text" id="delete-text">Le compte et la photo sont effacés définitivement. L’historique des courses est conservé sans le nom. Pour écarter un livreur sans perdre son dossier, préférez « Bannir ».</p>
+    <div class="k-alert k-alert--warning" id="delete-busy" hidden><i data-k-icon="triangle-alert"></i><div>Impossible pendant une mission. Attendez la fin de la course ou bannissez le livreur.</div></div>
+    <div class="k-field"><label for="delete-input">Pour confirmer, saisissez <b class="k-num" id="delete-expected"></b></label><input id="delete-input" class="k-input k-num" autocomplete="off"></div>
+    <p class="k-status-line k-status-line--error" id="delete-status" role="status"></p>
+    <div class="k-modal__actions"><button class="k-btn" type="button" data-k-close>Annuler</button><button class="k-btn k-btn--danger" type="button" id="delete-confirm">Supprimer</button></div>
+  </div>
+</body>
+</html>

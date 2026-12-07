@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Stockage de la maquette KIYA</title></head>
+<body>
+  <script src="kiya-demo-state.js"></script>
+  <script>
+    window.addEventListener('message', function (event) {
+      const namespace = 'kiya-demo-livraison';
+      const data = event.data;
+      if (event.source !== window.parent || data?.namespace !== namespace) return;
+      const local = location.protocol === 'file:';
+      if (local ? !['null', 'file://'].includes(event.origin) : event.origin !== location.origin) return;
+      const destination = local ? '*' : event.origin;
+      try {
+        const result = window.KiyaDemoDispatch(data.method, data.args);
+        event.source.postMessage({namespace, id: data.id, result}, destination);
+      } catch (error) {
+        event.source.postMessage({namespace, id: data.id, error: error.message}, destination);
+      }
+    });
+  </script>
+</body>
+</html>

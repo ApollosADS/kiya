@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FAFAF9">
+  <title>KIYA — Design system v2 · Composants</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <style>
+    /* Mise en page de la documentation (propre à cette page) */
+    body { margin: 0; }
+    .doc { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: 100vh; }
+    .doc-nav { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 24px 16px; border-right: 1px solid var(--k-line); background: var(--k-surface); }
+    .doc-nav .k-wordmark { margin: 0 8px 4px; }
+    .doc-nav__ver { margin: 0 8px 24px; display: block; }
+    .doc-nav__group { margin: 18px 8px 6px; }
+    .doc-nav a { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 10px; color: var(--k-text-2); font: 500 14px/20px var(--k-font-body); text-decoration: none; }
+    .doc-nav a:hover { background: var(--k-surface-2); color: var(--k-ink); }
+    .doc-nav a.is-active { background: var(--k-orange-95); color: var(--k-orange-40); }
+    .doc-nav a .k-icon { width: 18px; height: 18px; }
+    .doc-nav__back { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--k-line); }
+    .doc-main { min-width: 0; padding: 40px clamp(24px, 4vw, 56px) 96px; max-width: 1180px; }
+    .doc-hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: end; padding-bottom: 32px; border-bottom: 1px solid var(--k-line); margin-bottom: 8px; }
+    .doc-hero p { max-width: 560px; margin-top: 12px; }
+    .doc-hero__rules { display: grid; gap: 8px; }
+    .doc-rule { display: flex; gap: 10px; align-items: flex-start; font: 400 13px/18px var(--k-font-body); color: var(--k-text-2); }
+    .doc-rule .k-icon { width: 16px; height: 16px; color: var(--k-orange); margin-top: 1px; }
+    .doc-section { padding: 48px 0 8px; scroll-margin-top: 16px; }
+    .doc-section > header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 20px; }
+    .doc-section > header p { max-width: 520px; }
+    .doc-block { margin-bottom: 20px; border: 1px solid var(--k-line); border-radius: 20px; background: var(--k-surface); overflow: hidden; }
+    .doc-block__head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 20px; border-bottom: 1px solid var(--k-line); }
+    .doc-block__head code { font: 500 12px/1 ui-monospace, "Cascadia Code", Consolas, monospace; color: var(--k-text-3); background: var(--k-surface-2); padding: 5px 8px; border-radius: 6px; }
+    .doc-block__body { padding: 24px 20px; background: var(--k-canvas); }
+    .doc-block__body--white { background: var(--k-surface); }
+    .doc-block__note { padding: 12px 20px; border-top: 1px solid var(--k-line); font: 400 13px/18px var(--k-font-body); color: var(--k-text-3); }
+    .doc-cols { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 20px; align-items: start; }
+    .doc-cap { display: block; margin-bottom: 8px; }
+    .doc-wrap { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+
+    .sw-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .sw { border: 1px solid var(--k-line); border-radius: 14px; overflow: hidden; background: var(--k-surface); }
+    .sw i { display: block; height: 64px; }
+    .sw div { padding: 10px 12px; }
+    .sw b { display: block; font: 600 13px/18px var(--k-font-body); }
+    .sw span { font: 500 12px/16px ui-monospace, Consolas, monospace; color: var(--k-text-3); }
+    .type-row { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--k-line); }
+    .type-row:last-child { border-bottom: 0; }
+    .tok-row { display: flex; align-items: center; gap: 16px; padding: 8px 0; }
+    .tok-bar { height: 14px; border-radius: 4px; background: var(--k-orange-90); }
+    .tok-box { width: 64px; height: 64px; background: var(--k-surface); border: 1px solid var(--k-line); display: grid; place-items: center; font: 600 12px var(--k-font-body); color: var(--k-text-3); }
+
+    .phone { position: relative; width: 360px; height: 720px; border-radius: 44px; padding: 10px; background: #1B1B1B; box-shadow: 0 30px 60px -30px rgba(17,17,17,.45), inset 0 0 0 1px #333; flex: none; }
+    .phone__screen { position: relative; height: 100%; border-radius: 34px; overflow: hidden; background: var(--k-canvas); display: flex; flex-direction: column; }
+    .phone__status { display: flex; justify-content: space-between; align-items: center; padding: 12px 26px 6px; font: 600 13px/1 var(--k-font-body); background: var(--k-surface); flex: none; }
+    .phone__status--dark { background: #23201E; color: #fff; }
+    .phone__scroll { flex: 1; overflow-y: auto; display: flex; flex-direction: column; scrollbar-width: none; }
+    .phone__scroll::-webkit-scrollbar { display: none; }
+    .phone-row { display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start; }
+    .phone-cap { width: 360px; margin-top: 12px; text-align: center; }
+
+    @media (max-width: 960px) {
+      .doc { grid-template-columns: minmax(0, 1fr); }
+      .doc-nav { position: static; height: auto; display: flex; flex-wrap: wrap; gap: 4px; }
+      .doc-nav__group, .doc-nav__ver { display: none; }
+      .doc-hero { grid-template-columns: 1fr; }
+      .doc-cols { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="k-root">
+<div class="doc">
+
+  <!-- ============ Navigation de la documentation ============ -->
+  <nav class="doc-nav" aria-label="Sections du design system">
+    <a class="k-wordmark" href="../index.html" style="padding:0;background:none">KIYA</a>
+    <span class="k-caption doc-nav__ver">Design system v2 · soft pro</span>
+
+    <span class="k-overline doc-nav__group">Fondations</span>
+    <a href="#couleurs"><i data-k-icon="palette"></i>Couleurs</a>
+    <a href="#typographie"><i data-k-icon="type"></i>Typographie</a>
+    <a href="#espaces"><i data-k-icon="layout-grid"></i>Espaces, rayons, ombres</a>
+
+    <span class="k-overline doc-nav__group">Composants</span>
+    <a href="#actions"><i data-k-icon="mouse-pointer-click"></i>Boutons</a>
+    <a href="#saisie"><i data-k-icon="text-cursor-input"></i>Saisie</a>
+    <a href="#statuts"><i data-k-icon="tag"></i>Statuts</a>
+    <a href="#contenus"><i data-k-icon="layers"></i>Cartes et listes</a>
+    <a href="#parcours"><i data-k-icon="route"></i>Étapes et chronologie</a>
+    <a href="#retours"><i data-k-icon="info"></i>Retours d'état</a>
+    <a href="#superpositions"><i data-k-icon="panels-top-left"></i>Panneaux et fenêtres</a>
+    <a href="#navigation"><i data-k-icon="smartphone"></i>Coque mobile</a>
+    <a href="#carte"><i data-k-icon="map"></i>Carte et QR</a>
+    <a href="#web"><i data-k-icon="table"></i>Web et administration</a>
+
+    <span class="k-overline doc-nav__group">Synthèse</span>
+    <a href="#exemple"><i data-k-icon="sparkles"></i>Exemple assemblé</a>
+
+    <div class="doc-nav__back">
+      <a href="../index.html"><i data-k-icon="arrow-left"></i>Retour au portail</a>
+    </div>
+  </nav>
+
+  <main class="doc-main">
+
+    <!-- ============ En-tête ============ -->
+    <header class="doc-hero">
+      <div>
+        <span class="k-overline">Phase 1 · Base commune</span>
+        <h1 class="k-display k-display--web" style="margin-top:8px">Composants KIYA</h1>
+        <p class="k-body k-muted">Une seule feuille de styles (<code>assets/kiya-ds.css</code>) et un seul script (<code>assets/kiya-ds.js</code>) pour toutes les applications : client, entreprise, livreur, administration et site web.</p>
+      </div>
+      <div class="doc-hero__rules">
+        <span class="doc-rule"><i data-k-icon="check"></i>Orange réservé à l'action principale et à l'onglet actif.</span>
+        <span class="doc-rule"><i data-k-icon="check"></i>Texte #111 sur bouton orange (contraste AA).</span>
+        <span class="doc-rule"><i data-k-icon="check"></i>Statut = couleur + libellé + icône, jamais la couleur seule.</span>
+        <span class="doc-rule"><i data-k-icon="check"></i>Cibles tactiles de 44 à 48 px minimum.</span>
+        <span class="doc-rule"><i data-k-icon="check"></i>Bordures fines et ombres très légères plutôt que des ombres lourdes.</span>
+      </div>
+    </header>
+
+    <!-- ============ Couleurs ============ -->
+    <section class="doc-section" id="couleurs">
+      <header>
+        <div><h2 class="k-h1">Couleurs</h2><p class="k-body-sm" style="margin-top:6px">Palette de la charte, avec des fonds teintés adoucis pour les statuts.</p></div>
+      </header>
+      <div class="doc-block">
+        <div class="doc-block__head"><span class="k-label">Marque et neutres</span><code>--k-orange · --k-ink · --k-canvas</code></div>
+        <div class="doc-block__body doc-block__body--white">
+          <div class="sw-grid">
+            <div class="sw"><i style="background:#F04E01"></i><div><b>Orange KIYA</b><span>#F04E01</span></div></div>
+            <div class="sw"><i style="background:#FFF3EE"></i><div><b>Orange 95</b><span>#FFF3EE</span></div></div>
+            <div class="sw"><i style="background:#FFE4D8"></i><div><b>Orange 90</b><span>#FFE4D8</span></div></div>
+            <div class="sw"><i style="background:#AB3500"></i><div><b>Orange 40 (texte)</b><span>#AB3500</span></div></div>
+            <div class="sw"><i style="background:#111111"></i><div><b>Noir KIYA</b><span>#111111</span></div></div>
+            <div class="sw"><i style="background:#FAFAF9"></i><div><b>Fond général</b><span>#FAFAF9</span></div></div>
+            <div class="sw"><i style="background:#F4F4F4"></i><div><b>Gris très clair</b><span>#F4F4F4</span></div></div>
+            <div class="sw"><i style="background:#EEECEA"></i><div><b>Bordure douce</b><span>#EEECEA</span></div></div>
+            <div class="sw"><i style="background:#6B7280"></i><div><b>Gris texte</b><span>#6B7280</span></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-block">
+        <div class="doc-block__head"><span class="k-label">Sémantiques</span><code>base · fond teinté · texte</code></div>
+        <div class="doc-block__body doc-block__body--white">
+          <div class="sw-grid">
+            <div class="sw"><i style="background:linear-gradient(90deg,#16A34A 0 33%,#EFFAF3 33% 66%,#15703A 66%)"></i><div><b>Succès</b><span>#16A34A</span></div></div>
+            <div class="sw"><i style="background:linear-gradient(90deg,#D97706 0 33%,#FFF8EB 33% 66%,#92400E 66%)"></i><div><b>Avertissement</b><span>#D97706</span></div></div>
+            <div class="sw"><i style="background:linear-gradient(90deg,#DC2626 0 33%,#FEF2F2 33% 66%,#B91C1C 66%)"></i><div><b>Erreur</b><span>#DC2626</span></div></div>
+            <div class="sw"><i style="background:linear-gradient(90deg,#2563EB 0 33%,#EFF5FF 33% 66%,#1D4ED8 66%)"></i><div><b>Information</b><span>#2563EB</span></div></div>
+            <div class="sw"><i style="background:linear-gradient(90deg,#6B7280 0 33%,#F3F4F6 33% 66%,#374151 66%)"></i><div><b>Hors ligne</b><span>#6B7280</span></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Typographie ============ -->
+    <section class="doc-section" id="typographie">
+      <header>
+        <div><h2 class="k-h1">Typographie</h2><p class="k-body-sm" style="margin-top:6px">Montserrat pour les titres et les montants, Inter pour le texte et les données. Les chiffres utilisent des largeurs fixes.</p></div>
+      </header>
+      <div class="doc-block">
+        <div class="doc-block__body doc-block__body--white">
+          <div class="type-row"><span class="k-caption">.k-display · 30/36</span><span class="k-display">Bonjour, Rodrigue</span></div>
+          <div class="type-row"><span class="k-caption">.k-h1 · 24/30</span><span class="k-h1">Nouvelle livraison</span></div>
+          <div class="type-row"><span class="k-caption">.k-h2 · 20/26</span><span class="k-h2">Commandes récentes</span></div>
+          <div class="type-row"><span class="k-caption">.k-h3 · 18/24</span><span class="k-h3">Course #KIYA-4821</span></div>
+          <div class="type-row"><span class="k-caption">.k-title · 16/22</span><span class="k-title">Moussa Kora</span></div>
+          <div class="type-row"><span class="k-caption">.k-amount</span><span class="k-amount">1 500 FCFA</span></div>
+          <div class="type-row"><span class="k-caption">.k-body · 16/24</span><span class="k-body">Envoyez un colis en ville ou suivez votre course en temps réel.</span></div>
+          <div class="type-row"><span class="k-caption">.k-body-sm · 14/20</span><span class="k-body-sm">Arrivée estimée à 14:48, à Haie Vive.</span></div>
+          <div class="type-row"><span class="k-caption">.k-label · 14/18</span><span class="k-label">Adresse de collecte</span></div>
+          <div class="type-row"><span class="k-caption">.k-caption · 12/16</span><span class="k-caption">Hier · #KIYA-4789</span></div>
+          <div class="type-row"><span class="k-caption">.k-overline · 11/14</span><span class="k-overline">Revenus du jour</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Espaces ============ -->
+    <section class="doc-section" id="espaces">
+      <header><div><h2 class="k-h1">Espaces, rayons, ombres</h2><p class="k-body-sm" style="margin-top:6px">Grille de 8 px. Rayons : 12 px pour les boutons, 16 px pour les cartes, 24 px pour les panneaux.</p></div></header>
+      <div class="doc-cols" style="--cols:3">
+        <div class="doc-block"><div class="doc-block__head"><span class="k-label">Espacements</span></div><div class="doc-block__body doc-block__body--white">
+          <div class="tok-row"><span class="k-caption" style="width:70px">s1 · 4</span><span class="tok-bar" style="width:4px"></span></div>
+          <div class="tok-row"><span class="k-caption" style="width:70px">s2 · 8</span><span class="tok-bar" style="width:8px"></span></div>
+          <div class="tok-row"><span class="k-caption" style="width:70px">s3 · 12</span><span class="tok-bar" style="width:12px"></span></div>
+          <div class="tok-row"><span class="k-caption" style="width:70px">s4 · 16</span><span class="tok-bar" style="width:16px"></span></div>
+          <div class="tok-row"><span class="k-caption" style="width:70px">s5 · 24</span><span class="tok-bar" style="width:24px"></span></div>
+          <div class="tok-row"><span class="k-caption" style="width:70px">s6 · 32</span><span class="tok-bar" style="width:32px"></span></div>
+          <div class="tok-row"><span class="k-caption" style="width:70px">s7 · 48</span><span class="tok-bar" style="width:48px"></span></div>
+        </div></div>
+        <div class="doc-block"><div class="doc-block__head"><span class="k-label">Rayons</span></div><div class="doc-block__body doc-block__body--white"><div class="doc-wrap">
+          <div class="tok-box" style="border-radius:8px">8</div>
+          <div class="tok-box" style="border-radius:12px">12</div>
+          <div class="tok-box" style="border-radius:16px">16</div>
+          <div class="tok-box" style="border-radius:24px">24</div>
+          <div class="tok-box" style="border-radius:999px">full</div>
+        </div></div></div>
+        <div class="doc-block"><div class="doc-block__head"><span class="k-label">Ombres</span></div><div class="doc-block__body"><div class="doc-wrap">
+          <div class="tok-box" style="border-radius:16px;box-shadow:var(--k-shadow-1)">1</div>
+          <div class="tok-box" style="border-radius:16px;box-shadow:var(--k-shadow-2)">2</div>
+          <div class="tok-box" style="border-radius:16px;box-shadow:var(--k-shadow-3)">3</div>
+        </div></div><div class="doc-block__note">1 : cartes · 2 : survol et éléments flottants · 3 : panneau du bas</div></div>
+      </div>
+    </section>
+
+    <!-- ============ Boutons ============ -->
+    <section class="doc-section" id="actions">
+      <header><div><h2 class="k-h1">Boutons</h2><p class="k-body-sm" style="margin-top:6px">Un seul bouton orange par écran. Les actions secondaires restent blanches ou teintées.</p></div></header>
+      <div class="doc-block">
+        <div class="doc-block__head"><span class="k-label">Variantes</span><code>.k-btn --primary · --dark · --tonal · (défaut) · --ghost · --danger</code></div>
+        <div class="doc-block__body"><div class="doc-wrap">
+          <button class="k-btn k-btn--primary"><i data-k-icon="package-plus"></i>Commander une livraison</button>
+          <button class="k-btn k-btn--dark"><i data-k-icon="scan-line"></i>Scanner le QR</button>
+          <button class="k-btn k-btn--tonal"><i data-k-icon="map"></i>Suivre sur la carte</button>
+          <button class="k-btn">Refuser</button>
+          <button class="k-btn k-btn--ghost">Annuler</button>
+          <button class="k-btn k-btn--danger"><i data-k-icon="circle-x"></i>Annuler la course</button>
+        </div></div>
+      </div>
+      <div class="doc-cols">
+        <div class="doc-block">
+          <div class="doc-block__head"><span class="k-label">États</span><code>:disabled · aria-busy</code></div>
+          <div class="doc-block__body"><div class="doc-wrap">
+            <button class="k-btn k-btn--primary" disabled>Confirmer</button>
+            <button class="k-btn k-btn--primary" aria-busy="true">Paiement en cours…</button>
+            <button class="k-btn" aria-busy="true">Envoi…</button>
+          </div></div>
+        </div>
+        <div class="doc-block">
+          <div class="doc-block__head"><span class="k-label">Tailles et icônes</span><code>--sm · --lg · --icon</code></div>
+          <div class="doc-block__body"><div class="doc-wrap">
+            <button class="k-btn k-btn--sm">Tout voir</button>
+            <button class="k-btn k-btn--primary k-btn--lg">Valider la remise</button>
+            <button class="k-btn k-btn--icon" aria-label="Appeler"><i data-k-icon="phone"></i></button>
+            <button class="k-btn k-btn--icon k-btn--sm" aria-label="Fermer"><i data-k-icon="x"></i></button>
+            <button class="k-btn k-btn--icon k-btn--ghost k-has-count" aria-label="Notifications, 2 non lues"><i data-k-icon="bell"></i><span class="k-count">2</span></button>
+          </div></div>
+        </div>
+      </div>
+      <div class="doc-block">
+        <div class="doc-block__head"><span class="k-label">Paire d'actions</span><code>.k-btn-group</code></div>
+        <div class="doc-block__body"><div class="k-btn-group" style="max-width:360px">
+          <button class="k-btn">Refuser</button>
+          <button class="k-btn k-btn--primary">Accepter</button>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ============ Saisie ============ -->
+    <section class="doc-section" id="saisie">
+      <header><div><h2 class="k-h1">Saisie</h2><p class="k-body-sm" style="margin-top:6px">Champs de 50 px, libellés toujours visibles, aide et erreur sous le champ.</p></div></header>
+      <div class="doc-cols">
+        <div class="doc-block">
+          <div class="doc-block__head"><span class="k-label">Champs</span><code>.k-field · .k-input · .k-input-wrap</code></div>
+          <div class="doc-block__body doc-block__body--white"><div class="k-stack">
+            <div class="k-field">
+              <label for="f1">Adresse de collecte</label>
+              <div class="k-input-wrap"><i data-k-icon="map-pin"></i><input id="f1" class="k-input" value="Haie Vive, Rue 312, Cotonou"></div>
+            </div>
+            <div class="k-field">
+              <label for="f2">Téléphone du destinataire</label>
+              <div class="k-input-prefix"><span>+229</span><input id="f2" class="k-input" inputmode="tel" placeholder="01 96 42 18 05"></div>
+              <span class="k-help">Le livreur l'appelle uniquement pendant la course.</span>
+            </div>
+            <div class="k-field k-field--error">
+              <label for="f3">Nom du destinataire</label>
+              <input id="f3" class="k-input" aria-invalid="true" aria-describedby="f3e" value="">
+              <span class="k-help" id="f3e"><i data-k-icon="circle-alert" class="k-icon--sm"></i>Indiquez le nom de la personne qui reçoit le colis.</span>
+            </div>
+            <div class="k-field">
+              <label for="f4">Consignes <span class="k-field__opt">(facultatif)</span></label>
+              <textarea id="f4" class="k-input" placeholder="Ex. : portail gris à côté de la pharmacie"></textarea>
+            </div>
+            <div class="k-grid-2">
+              <div class="k-field">
+                <label for="f5">Taille du colis</label>
+                <select id="f5" class="k-input"><option>Petit · enveloppe</option><option>Moyen · sac</option><option>Grand · carton</option></select>
+              </div>
+              <div class="k-field">
+                <label for="f6">Ville</label>
+                <input id="f6" class="k-input" value="Cotonou" disabled>
+              </div>
+            </div>
+          </div></div>
+        </div>
+        <div class="k-stack" style="--k-gap:20px">
+          <div class="doc-block">
+            <div class="doc-block__head"><span class="k-label">Code OTP</span><code>.k-otp · --error · --success</code></div>
+            <div class="doc-block__body doc-block__body--white"><div class="k-stack">
+              <div class="k-otp" aria-label="Code à 6 chiffres"><input aria-label="Chiffre 1"><input aria-label="Chiffre 2"><input aria-label="Chiffre 3"><input aria-label="Chiffre 4"><input aria-label="Chiffre 5"><input aria-label="Chiffre 6"></div>
+              <div class="k-otp k-otp--error" aria-label="Code erroné"><input value="4" aria-label="Chiffre 1"><input value="8" aria-label="Chiffre 2"><input value="2" aria-label="Chiffre 3"><input value="9" aria-label="Chiffre 4"><input value="1" aria-label="Chiffre 5"><input value="0" aria-label="Chiffre 6"></div>
+              <div class="k-otp k-otp--success" aria-label="Code validé"><input value="4" aria-label="Chiffre 1"><input value="8" aria-label="Chiffre 2"><input value="2" aria-label="Chiffre 3"><input value="9" aria-label="Chiffre 4"><input value="1" aria-label="Chiffre 5"><input value="0" aria-label="Chiffre 6"></div>
+              <span class="k-help">Saisie automatique, retour arrière et collage pris en charge.</span>
+            </div></div>
+          </div>
+          <div class="doc-block">
+            <div class="doc-block__head"><span class="k-label">Choix segmenté et interrupteur</span><code>.k-segmented · .k-switch</code></div>
+            <div class="doc-block__body doc-block__body--white"><div class="k-stack">
+              <div class="k-segmented k-segmented--block" role="group" aria-label="Type de compte">
+                <button aria-pressed="true"><i data-k-icon="user" class="k-icon--sm"></i>Particulier</button>
+                <button aria-pressed="false"><i data-k-icon="store" class="k-icon--sm"></i>Entreprise</button>
+              </div>
+              <label class="k-switch"><input type="checkbox" checked><span class="k-switch__track"></span><span><span class="k-label" style="display:block">En ligne · Disponible</span><span class="k-caption">GPS partagé uniquement en mission</span></span></label>
+              <label class="k-switch"><input type="checkbox" disabled><span class="k-switch__track"></span><span class="k-label k-muted">Désactivé</span></label>
+            </div></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-cols">
+        <div class="doc-block">
+          <div class="doc-block__head"><span class="k-label">Cartes de choix</span><code>.k-choice[data-k-single]</code></div>
+          <div class="doc-block__body doc-block__body--white">
+            <div class="k-choice-grid" data-k-single role="radiogroup" aria-label="Mode de livraison">
+              <button class="k-choice" role="radio" aria-checked="true">
+                <span class="k-row" style="--k-gap:6px"><i data-k-icon="zap" class="k-icon--sm" style="color:var(--k-orange)"></i><span class="k-title">Express</span></span>
+                <span class="k-caption">20–30 min</span>
+                <span class="k-amount" style="margin-top:6px">1 500 <small class="k-caption">FCFA</small></span>
+              </button>
+              <button class="k-choice" role="radio" aria-checked="false">
+                <span class="k-row" style="--k-gap:6px"><i data-k-icon="bike" class="k-icon--sm"></i><span class="k-title">Standard</span></span>
+                <span class="k-caption">45–60 min</span>
+                <span class="k-amount" style="margin-top:6px">1 000 <small class="k-caption">FCFA</small></span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="doc-block">
+          <div class="doc-block__head"><span class="k-label">Filtres et notation</span><code>.k-chips · .k-rating</code></div>
+          <div class="doc-block__body doc-block__body--white"><div class="k-stack">
+            <div class="k-chips" data-k-single>
+              <button class="k-chip" aria-pressed="true">Toutes <span class="k-chip__count">24</span></button>
+              <button class="k-chip" aria-pressed="false">En cours <span class="k-chip__count">3</span></button>
+              <button class="k-chip" aria-pressed="false">Terminées</button>
+              <button class="k-chip" aria-pressed="false">Annulées</button>
+              <button class="k-chip" aria-pressed="false">Cette semaine</button>
+            </div>
+            <fieldset style="border:0;padding:0;margin:0">
+              <legend class="k-label" style="margin-bottom:6px">Notez Moussa Kora</legend>
+              <div class="k-rating">
+                <input type="radio" name="r" id="r5" value="5"><label for="r5" aria-label="5 étoiles"><i data-k-star></i></label>
+                <input type="radio" name="r" id="r4" value="4" checked><label for="r4" aria-label="4 étoiles"><i data-k-star></i></label>
+                <input type="radio" name="r" id="r3" value="3"><label for="r3" aria-label="3 étoiles"><i data-k-star></i></label>
+                <input type="radio" name="r" id="r2" value="2"><label for="r2" aria-label="2 étoiles"><i data-k-star></i></label>
+                <input type="radio" name="r" id="r1" value="1"><label for="r1" aria-label="1 étoile"><i data-k-star></i></label>
+              </div>
+            </fieldset>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Statuts ============ -->
+    <section class="doc-section" id="statuts">
+      <header><div><h2 class="k-h1">Statuts</h2><p class="k-body-sm" style="margin-top:6px">Un seul style de badge : fond teinté, icône et libellé. Le statut « En cours » pulse quand le suivi GPS est actif.</p></div></header>
+      <div class="doc-block">
+        <div class="doc-block__head"><span class="k-label">Statuts de livraison</span><code>.k-badge--pending · accepted · transit · done · error · offline · sync</code></div>
+        <div class="doc-block__body doc-block__body--white"><div class="doc-wrap">
+          <span class="k-badge k-badge--pending"><i data-k-icon="clock"></i>En attente</span>
+          <span class="k-badge k-badge--accepted"><i data-k-icon="check"></i>Acceptée</span>
+          <span class="k-badge k-badge--transit k-badge--live"><span class="k-badge__dot"></span>En cours de livraison</span>
+          <span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Livraison terminée</span>
+          <span class="k-badge k-badge--error"><i data-k-icon="circle-x"></i>Annulée</span>
+          <span class="k-badge k-badge--offline"><i data-k-icon="wifi-off"></i>Hors ligne</span>
+          <span class="k-badge k-badge--sync"><i data-k-icon="refresh-cw"></i>En attente de synchronisation</span>
+        </div></div>
+        <div class="doc-block__note">Variante neutre pour les informations non critiques : <span class="k-badge k-badge--outline"><i data-k-icon="radio"></i>GPS actif</span></div>
+      </div>
+      <div class="doc-block">
+        <div class="doc-block__head"><span class="k-label">Compteurs</span><code>.k-count · .k-dot · .k-trend</code></div>
+        <div class="doc-block__body doc-block__body--white"><div class="doc-wrap">
+          <span class="k-count">3</span><span class="k-count">12</span><span class="k-dot"></span>
+          <span class="k-trend k-trend--up"><i data-k-icon="trending-up" class="k-icon--sm"></i>+12 %</span>
+          <span class="k-trend k-trend--down"><i data-k-icon="trending-down" class="k-icon--sm"></i>−4 %</span>
+          <span class="k-plate">2ET 9133</span>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ============ Cartes et listes ============ -->
+    <section class="doc-section" id="contenus">
+      <header><div><h2 class="k-h1">Cartes et listes</h2><p class="k-body-sm" style="margin-top:6px">Fond blanc, bordure douce et ombre légère. Les textes trop longs sont coupés avec « … ».</p></div></header>
+      <div class="doc-cols">
+        <div class="doc-block">
+          <div class="doc-block__head"><span class="k-label">Carte de commande</span><code>.k-card .k-order</code></div>
+          <div class="doc-block__body"><div class="k-stack" style="--k-gap:12px">
+            <a class="k-card k-card--interactive k-order" href="#">
+              <div class="k-order__head">
+                <div style="min-width:0"><div class="k-h3 k-num">#KIYA-4821</div><div class="k-caption">Arrivée vers 14:48 · Express</div></div>
+                <span class="k-badge k-badge--transit k-badge--live"><span class="k-badge__dot"></span>En route</span>
+              </div>
+              <div class="k-order__route">
+                <i class="is-pick"></i><span><b>Pharmacie Camp Guézo</b> · Ganhi</span>
+                <i class="is-drop"></i><span><b>Haie Vive</b> · Rue 312, Cotonou</span>
+              </div>
+              <div class="k-order__foot">
+                <div class="k-courier"><span class="k-avatar k-avatar--sm">MK</span><span class="k-body-sm">Moussa Kora</span></div>
+                <span class="k-title k-num">1 500 FCFA</span>
+              </div>
+            </a>
+            <a class="k-card k-card--interactive k-order" href="#">
+              <div class="k-order__head">
+                <div style="min-width:0"><div class="k-title k-truncate">Akpakpa → Étoile Rouge, Carrefour Saint-Michel</div><div class="k-caption">29 nov. · #KIYA-4752</div></div>
+                <span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Terminée</span>
+              </div>
+              <div class="k-order__foot"><span class="k-caption">Payée · Mobile Money</span><span class="k-title k-num">1 800 FCFA</span></div>
+            </a>
+          </div></div>
+        </div>
+        <div class="k-stack" style="--k-gap:20px">
+          <div class="doc-block">
+            <div class="doc-block__head"><span class="k-label">Liste</span><code>.k-list .k-item</code></div>
+            <div class="doc-block__body"><div class="k-list">
+              <a class="k-item" href="#"><span class="k-item__icon k-item__icon--accent"><i data-k-icon="store"></i></span><span class="k-item__body"><span class="k-item__title">Cuisine Ganhi</span><span class="k-item__sub">Av. Steinmetz · point de collecte principal</span></span><span class="k-item__end"><i data-k-icon="chevron-right"></i></span></a>
+              <a class="k-item" href="#"><span class="k-item__icon"><i data-k-icon="map-pin"></i></span><span class="k-item__body"><span class="k-item__title">Kiosque Fidjrossè</span><span class="k-item__sub">Route des Pêches</span></span><span class="k-item__end"><i data-k-icon="chevron-right"></i></span></a>
+              <button class="k-item"><span class="k-item__icon"><i data-k-icon="plus"></i></span><span class="k-item__body"><span class="k-item__title">Ajouter un point de collecte</span></span></button>
+            </div></div>
+          </div>
+          <div class="doc-block">
+            <div class="doc-block__head"><span class="k-label">Livreur</span><code>.k-courier · .k-avatar</code></div>
+            <div class="doc-block__body"><div class="k-card">
+              <div class="k-courier">
+                <span class="k-avatar k-avatar--lg">MK<span class="k-avatar__status"></span></span>
+                <div class="k-courier__meta">
+                  <div class="k-courier__name">Moussa Kora</div>
+                  <div class="k-courier__sub"><span class="k-stars"><i data-k-star></i>4,9</span>·<span>Moto KIYA</span><span class="k-plate">2ET 9133</span></div>
+                </div>
+                <button class="k-btn k-btn--icon" aria-label="Envoyer un message"><i data-k-icon="message-circle"></i></button>
+                <button class="k-btn k-btn--icon k-btn--tonal" aria-label="Appeler Moussa Kora"><i data-k-icon="phone"></i></button>
+              </div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-block">
+        <div class="doc-block__head"><span class="k-label">Indicateurs</span><code>.k-kpi · .k-progress</code></div>
+        <div class="doc-block__body"><div class="doc-cols" style="--cols:4;gap:12px">
+          <div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="package" class="k-icon--sm"></i>Courses du jour</span><span class="k-kpi__value">14</span><span class="k-kpi__meta">11 livrées · 3 en cours</span></div>
+          <div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="wallet" class="k-icon--sm"></i>Revenus du jour</span><span class="k-kpi__value">11 200<small>FCFA</small></span><span class="k-kpi__meta">8 courses terminées</span></div>
+          <div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="receipt" class="k-icon--sm"></i>Facturation</span><span class="k-kpi__value">19 500<small>FCFA</small></span><span class="k-row" style="--k-gap:6px"><span class="k-trend k-trend--up">+12 %</span><span class="k-kpi__meta">vs hier</span></span></div>
+          <div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="bike" class="k-icon--sm"></i>Objectif du jour</span><span class="k-kpi__value">8<small>/ 12</small></span><div class="k-progress"><span style="width:66%"></span></div></div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ============ Étapes et chronologie ============ -->
+    <section class="doc-section" id="parcours">
+      <header><div><h2 class="k-h1">Étapes et chronologie</h2><p class="k-body-sm" style="margin-top:6px">L'indicateur d'étapes structure la création de livraison. La chronologie trace chaque changement de statut avec son heure.</p></div></header>
+      <div class="doc-cols">
+        <div class="doc-block">
+          <div class="doc-block__head"><span class="k-label">Indicateur d'étapes</span><code>.k-stepper .k-step.is-done|is-current</code></div>
+          <div class="doc-block__body doc-block__body--white"><div class="k-stack">
+            <ol class="k-stepper" aria-label="Étapes de la commande">
+              <li class="k-step is-done"><span>Itinéraire</span></li>
+              <li class="k-step is-current" aria-current="step"><span>Colis</span></li>
+              <li class="k-step"><span>Paiement</span></li>
+            </ol>
+            <ol class="k-stepper" aria-label="Étapes de la commande">
+              <li class="k-step is-done"><span>Itinéraire</span></li>
+              <li class="k-step is-done"><span>Colis</span></li>
+              <li class="k-step is-current" aria-current="step"><span>Paiement</span></li>
+            </ol>
+          </div></div>
+        </div>
+        <div class="doc-block">
+          <div class="doc-block__head"><span class="k-label">Chronologie</span><code>.k-timeline .k-tl</code></div>
+          <div class="doc-block__body doc-block__body--white">
+            <ol class="k-timeline">
+              <li class="k-tl is-done"><span class="k-tl__mark"><i data-k-icon="check"></i></span><span class="k-tl__title">Commande acceptée</span><span class="k-tl__time">14:15</span><span class="k-tl__sub">Mobile Money validé · 1 500 FCFA</span></li>
+              <li class="k-tl is-done"><span class="k-tl__mark"><i data-k-icon="check"></i></span><span class="k-tl__title">Colis récupéré (QR de retrait)</span><span class="k-tl__time">14:21</span><span class="k-tl__sub">Pharmacie Camp Guézo, Ganhi</span></li>
+              <li class="k-tl is-current"><span class="k-tl__mark"><i data-k-icon="bike"></i></span><span class="k-tl__title">En cours de livraison</span><span class="k-tl__time">14:32</span><span class="k-tl__sub">Boulevard Saint-Michel vers Haie Vive</span></li>
+              <li class="k-tl is-todo"><span class="k-tl__mark"></span><span class="k-tl__title">Remise au destinataire</span><span class="k-tl__time">~14:48</span></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Retours d'état ============ -->
+    <section class="doc-section" id="retours">
+      <header><div><h2 class="k-h1">Retours d'état</h2><p class="k-body-sm" style="margin-top:6px">Chargement, liste vide, erreur, réseau instable et réussite : la charte demande de prévoir tous ces états.</p></div></header>
+      <div class="doc-cols">
+        <div class="doc-block">
+          <div class="doc-block__head"><span class="k-label">Alertes</span><code>.k-alert --success · --warning · --error · --brand</code></div>
+          <div class="doc-block__body doc-block__body--white"><div class="k-stack" style="--k-gap:10px">
+            <div class="k-alert k-alert--success" role="status"><i data-k-icon="circle-check"></i><div><span class="k-alert__title">Colis récupéré à 14:21</span>Suivi GPS activé. En route vers le destinataire.</div></div>
+            <div class="k-alert k-alert--warning"><i data-k-icon="wifi-off"></i><div><span class="k-alert__title">Hors ligne, en attente de synchronisation</span>Le scan est enregistré sur l'appareil. Il sera confirmé au retour du réseau.</div></div>
+            <div class="k-alert k-alert--error" role="alert"><i data-k-icon="circle-alert"></i><div><span class="k-alert__title">QR d'une autre commande</span>Vérifiez la référence #KIYA-4821 avant de réessayer.<div class="k-alert__actions"><button class="k-link">Utiliser le code OTP</button></div></div></div>
+            <div class="k-alert"><i data-k-icon="info"></i><div>Les coordonnées exactes du client s'affichent après acceptation de la mission.</div></div>
+            <div class="k-alert k-alert--brand"><i data-k-icon="qr-code"></i><div><span class="k-alert__title">QR de remise prêt</span>Présentez ce code au livreur à son arrivée.</div></div>
+          </div></div>
+        </div>
+        <div class="k-stack" style="--k-gap:20px">
+          <div class="doc-block">
+            <div class="doc-block__head"><span class="k-label">Bandeau réseau</span><code>.k-netbar --sync · --ok</code></div>
+            <div class="doc-block__body doc-block__body--white" style="padding:0"><div class="k-stack" style="--k-gap:1px;background:var(--k-line)">
+              <div class="k-netbar"><i data-k-icon="wifi-off"></i>Pas de connexion. Mode hors ligne.<button class="k-netbar__action">Réessayer</button></div>
+              <div class="k-netbar k-netbar--sync"><i data-k-icon="refresh-cw"></i>Synchronisation de 2 événements…</div>
+              <div class="k-netbar k-netbar--ok"><i data-k-icon="circle-check"></i>Connexion rétablie. Tout est synchronisé.</div>
+            </div></div>
+          </div>
+          <div class="doc-block">
+            <div class="doc-block__head"><span class="k-label">Messages temporaires</span><code>KiyaDS.toast()</code></div>
+            <div class="doc-block__body doc-block__body--white"><div class="doc-wrap">
+              <button class="k-btn k-btn--sm" data-demo-toast="success">Réussite</button>
+              <button class="k-btn k-btn--sm" data-demo-toast="error">Erreur</button>
+              <button class="k-btn k-btn--sm" data-demo-toast="offline">Hors ligne</button>
+              <button class="k-btn k-btn--sm" data-demo-toast="undo">Avec action</button>
+            </div></div>
+          </div>
+          <div class="doc-block">
+            <div class="doc-block__head"><span class="k-label">Chargement</span><code>.k-skeleton · .k-spinner</code></div>
+            <div class="doc-block__body doc-block__body--white"><div class="k-card k-card--flat"><div class="k-row">
+              <span class="k-skeleton k-skeleton--circle" style="width:40px;height:40px"></span>
+              <div class="k-stack k-grow" style="--k-gap:8px"><span class="k-skeleton k-skeleton--title"></span><span class="k-skeleton k-skeleton--text" style="width:85%"></span></div>
+              <span class="k-spinner" role="status" aria-label="Chargement"></span>
+            </div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-cols">
+        <div class="doc-block">
+          <div class="doc-block__head"><span class="k-label">Liste vide</span><code>.k-empty</code></div>
+          <div class="doc-block__body doc-block__body--white"><div class="k-empty">
+            <span class="k-empty__art"><i data-k-icon="inbox"></i></span>
+            <span class="k-empty__title">Aucune livraison pour l'instant</span>
+            <span class="k-empty__text">Vos colis envoyés apparaîtront ici, avec leur suivi en direct.</span>
+            <a class="k-btn k-btn--primary" href="#"><i data-k-icon="package-plus"></i>Envoyer un colis</a>
+          </div></div>
+        </div>
+        <div class="doc-block">
+          <div class="doc-block__head"><span class="k-label">Aucun résultat / erreur de chargement</span><code>.k-empty</code></div>
+          <div class="doc-block__body doc-block__body--white"><div class="k-empty">
+            <span class="k-empty__art" style="background:radial-gradient(circle at 50% 40%,#fff 0 40%,var(--k-error-bg) 41%);color:var(--k-error);box-shadow:inset 0 0 0 1px #F8CDCD"><i data-k-icon="circle-alert"></i></span>
+            <span class="k-empty__title">Impossible de charger les commandes</span>
+            <span class="k-empty__text">Vérifiez votre connexion puis réessayez. Vos données ne sont pas perdues.</span>
+            <button class="k-btn"><i data-k-icon="refresh-cw"></i>Réessayer</button>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Panneaux et fenêtres ============ -->
+    <section class="doc-section" id="superpositions">
+      <header><div><h2 class="k-h1">Panneaux et fenêtres</h2><p class="k-body-sm" style="margin-top:6px">Panneau du bas pour les choix, fenêtre centrée pour les confirmations irréversibles. Fermeture par la touche Échap, la croix ou un clic sur le fond.</p></div></header>
+      <div class="phone-row">
+        <div>
+          <div class="phone"><div class="phone__screen">
+            <div class="phone__status"><span>14:32</span><span>4G · 92 %</span></div>
+            <div class="phone__scroll"><div class="k-content">
+              <h3 class="k-h2">Panneau du bas</h3>
+              <p class="k-body-sm">Choix d'une adresse, d'un mode de paiement, d'un filtre.</p>
+              <button class="k-btn k-btn--primary" data-k-open="demo-sheet"><i data-k-icon="map-pin"></i>Choisir sur la carte</button>
+              <button class="k-btn" data-k-open="demo-perm"><i data-k-icon="camera"></i>Demande d'autorisation</button>
+            </div></div>
+            <div class="k-sheet k-sheet--local" id="demo-sheet" hidden aria-labelledby="demo-sheet-t">
+              <div class="k-sheet__handle"></div>
+              <div class="k-sheet__head"><h3 class="k-sheet__title" id="demo-sheet-t">Destination</h3><button class="k-btn k-btn--icon k-btn--sm k-btn--ghost" data-k-close aria-label="Fermer"><i data-k-icon="x"></i></button></div>
+              <div class="k-sheet__body">
+                <div class="k-search" style="max-width:none"><i data-k-icon="search"></i><input class="k-input" placeholder="Quartier, rue, repère…"></div>
+                <div class="k-chips" data-k-single>
+                  <button class="k-chip" aria-pressed="true">Haie Vive</button><button class="k-chip" aria-pressed="false">Ganhi</button><button class="k-chip" aria-pressed="false">Fidjrossè</button><button class="k-chip" aria-pressed="false">Cadjèhoun</button><button class="k-chip" aria-pressed="false">Akpakpa</button>
+                </div>
+                <div class="k-list">
+                  <button class="k-item"><span class="k-item__icon"><i data-k-icon="history"></i></span><span class="k-item__body"><span class="k-item__title">Haie Vive, Rue 312</span><span class="k-item__sub">Utilisée récemment</span></span></button>
+                  <button class="k-item"><span class="k-item__icon"><i data-k-icon="map-pin"></i></span><span class="k-item__body"><span class="k-item__title">Pharmacie Camp Guézo</span><span class="k-item__sub">Ganhi, Cotonou</span></span></button>
+                </div>
+              </div>
+              <div class="k-sheet__foot"><button class="k-btn k-btn--primary k-btn--block" data-k-close>Confirmer la destination</button></div>
+            </div>
+            <div class="k-sheet k-sheet--local" id="demo-perm" hidden aria-labelledby="demo-perm-t">
+              <div class="k-sheet__handle"></div>
+              <div class="k-sheet__body" style="padding-top:28px">
+                <div class="k-permission">
+                  <span class="k-permission__art"><i data-k-icon="camera"></i></span>
+                  <h3 class="k-h2" id="demo-perm-t" style="margin-top:16px">Autoriser la caméra</h3>
+                  <p class="k-body-sm">KIYA utilise la caméra uniquement pour scanner les QR de retrait et de remise.</p>
+                  <ul class="k-permission__list">
+                    <li><i data-k-icon="check"></i>Aucune photo n'est enregistrée sans votre action.</li>
+                    <li><i data-k-icon="check"></i>Le code OTP de secours reste disponible.</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="k-sheet__foot"><button class="k-btn k-btn--primary k-btn--block" data-k-close>Autoriser</button><button class="k-btn k-btn--ghost k-btn--block" data-k-close>Utiliser le code OTP</button></div>
+            </div>
+          </div></div>
+          <p class="k-caption phone-cap">.k-sheet--local · .k-permission</p>
+        </div>
+        <div>
+          <div class="phone"><div class="phone__screen">
+            <div class="phone__status"><span>14:32</span><span>4G · 92 %</span></div>
+            <div class="phone__scroll"><div class="k-content">
+              <h3 class="k-h2">Confirmation</h3>
+              <p class="k-body-sm">Pour les actions irréversibles : annuler une course, modifier un tarif ou un rôle.</p>
+              <button class="k-btn k-btn--danger" data-k-open="demo-modal"><i data-k-icon="circle-x"></i>Annuler la course</button>
+            </div></div>
+            <div class="k-modal k-modal--local" id="demo-modal" hidden role="alertdialog" aria-labelledby="demo-modal-t" aria-describedby="demo-modal-d">
+              <span class="k-modal__icon"><i data-k-icon="triangle-alert"></i></span>
+              <h3 class="k-modal__title" id="demo-modal-t">Annuler la course #KIYA-4821 ?</h3>
+              <p class="k-modal__text" id="demo-modal-d">Le livreur Moussa Kora est déjà en route. Des frais de déplacement de 500 FCFA peuvent s'appliquer.</p>
+              <div class="k-modal__actions"><button class="k-btn" data-k-close>Garder</button><button class="k-btn k-btn--danger-solid" data-k-close>Annuler</button></div>
+            </div>
+          </div></div>
+          <p class="k-caption phone-cap">.k-modal--local</p>
+        </div>
+        <div style="flex:1;min-width:280px">
+          <div class="doc-block">
+            <div class="doc-block__head"><span class="k-label">Confirmation tracée (admin)</span><code>.k-modal__trace</code></div>
+            <div class="doc-block__body" style="position:relative;min-height:300px">
+              <div class="k-modal is-open" style="position:relative;left:auto;top:auto;transform:none;width:100%">
+                <span class="k-modal__icon k-modal__icon--brand"><i data-k-icon="shield-check"></i></span>
+                <h3 class="k-modal__title">Modifier le tarif Express ?</h3>
+                <p class="k-modal__text">1 500 FCFA → 1 700 FCFA pour la zone Cotonou Centre, à partir de demain 00:00.</p>
+                <div class="k-modal__trace"><i data-k-icon="history" class="k-icon--sm"></i>Action enregistrée au journal d'audit avec votre nom et l'heure.</div>
+                <div class="k-modal__actions"><button class="k-btn">Annuler</button><button class="k-btn k-btn--primary">Confirmer</button></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Coque mobile ============ -->
+    <section class="doc-section" id="navigation">
+      <header><div><h2 class="k-h1">Coque mobile</h2><p class="k-body-sm" style="margin-top:6px">En-tête unique avec le logo, le rôle et les notifications. Barre du bas à 4 onglets, chaque profil a la sienne.</p></div></header>
+      <div class="doc-block">
+        <div class="doc-block__head"><span class="k-label">En-têtes</span><code>.k-appbar · .k-wordmark · .k-role</code></div>
+        <div class="doc-block__body"><div class="k-stack" style="--k-gap:12px;max-width:400px">
+          <div class="k-appbar" style="position:relative;border:1px solid var(--k-line);border-radius:16px">
+            <span class="k-wordmark">KIYA</span><span class="k-role">Particulier</span>
+            <div class="k-appbar__end"><button class="k-btn k-btn--icon k-btn--ghost k-has-count" aria-label="Notifications"><i data-k-icon="bell"></i><span class="k-count">2</span></button></div>
+          </div>
+          <div class="k-appbar" style="position:relative;border:1px solid var(--k-line);border-radius:16px">
+            <span class="k-wordmark">KIYA</span><span class="k-role k-role--business">Entreprise</span>
+            <div class="k-appbar__end"><button class="k-btn k-btn--icon k-btn--ghost" aria-label="Notifications"><i data-k-icon="bell"></i></button></div>
+          </div>
+          <div class="k-appbar" style="position:relative;border:1px solid var(--k-line);border-radius:16px">
+            <span class="k-wordmark">KIYA</span><span class="k-role k-role--courier">Livreur</span>
+            <div class="k-appbar__end"><span class="k-badge k-badge--done"><span class="k-badge__dot"></span>En ligne</span></div>
+          </div>
+          <div class="k-appbar" style="position:relative;border:1px solid var(--k-line);border-radius:16px">
+            <button class="k-btn k-btn--icon k-btn--ghost" aria-label="Retour"><i data-k-icon="arrow-left"></i></button>
+            <div class="k-appbar__title">Nouvelle livraison<span class="k-appbar__sub">Cotonou · FCFA</span></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="doc-cols">
+        <div class="doc-block">
+          <div class="doc-block__head"><span class="k-label">Barre client</span><code>.k-tabbar</code></div>
+          <div class="doc-block__body"><nav class="k-tabbar" style="position:relative;border:1px solid var(--k-line);border-radius:16px" aria-label="Navigation client">
+            <a class="k-tab" href="#" aria-current="page"><span class="k-tab__pill"><i data-k-icon="home"></i></span>Accueil</a>
+            <a class="k-tab" href="#"><span class="k-tab__pill"><i data-k-icon="list"></i></span>Commandes</a>
+            <a class="k-tab" href="#"><span class="k-tab__pill"><i data-k-icon="navigation"></i></span>Suivi<span class="k-count">1</span></a>
+            <a class="k-tab" href="#"><span class="k-tab__pill"><i data-k-icon="user"></i></span>Profil</a>
+          </nav></div>
+        </div>
+        <div class="doc-block">
+          <div class="doc-block__head"><span class="k-label">Barre livreur</span><code>.k-tabbar</code></div>
+          <div class="doc-block__body"><nav class="k-tabbar" style="position:relative;border:1px solid var(--k-line);border-radius:16px" aria-label="Navigation livreur">
+            <a class="k-tab" href="#"><span class="k-tab__pill"><i data-k-icon="clipboard-list"></i></span>Missions</a>
+            <a class="k-tab" href="#" aria-current="page"><span class="k-tab__pill"><i data-k-icon="navigation"></i></span>Carte</a>
+            <a class="k-tab" href="#"><span class="k-tab__pill"><i data-k-icon="scan-line"></i></span>Scanner</a>
+            <a class="k-tab" href="#"><span class="k-tab__pill"><i data-k-icon="wallet"></i></span>Revenus</a>
+          </nav></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Carte et QR ============ -->
+    <section class="doc-section" id="carte">
+      <header><div><h2 class="k-h1">Carte et QR</h2><p class="k-body-sm" style="margin-top:6px">Fond de carte stylisé de Cotonou, repères distincts pour la collecte et la destination, et la moto du livreur. Le QR utilise une vraie image.</p></div></header>
+      <div class="doc-block">
+        <div class="doc-block__head"><span class="k-label">Carte de suivi</span><code>.k-map[data-k-map][data-k-route]</code></div>
+        <div class="doc-block__body">
+          <div class="k-map" data-k-map data-k-route="16,74 26,62 26,44 46,40 62,36 70,22" data-k-progress="0.55" style="height:340px" role="img" aria-label="Itinéraire de Ganhi à Haie Vive, livreur à mi-parcours">
+            <span class="k-map__label" style="--x:12%;--y:88%">Ganhi</span>
+            <span class="k-map__label" style="--x:48%;--y:56%">Cadjèhoun</span>
+            <span class="k-map__label" style="--x:58%;--y:12%">Haie Vive</span>
+            <span class="k-map__label k-map__label--water" style="--x:52%;--y:95%">Lagune de Cotonou</span>
+            <div class="k-pin k-pin--pick" style="--x:16%;--y:74%"><span class="k-pin__head"><i data-k-icon="package"></i></span><span class="k-pin__label">Collecte</span></div>
+            <div class="k-pin k-pin--drop" style="--x:70%;--y:22%"><span class="k-pin__head"><i data-k-icon="home"></i></span><span class="k-pin__label">Haie Vive</span></div>
+            <div class="k-courier-dot"><span><i data-k-icon="bike"></i></span></div>
+            <div class="k-map__overlay k-map__overlay--tl"><span class="k-map-pill"><span class="k-badge__dot" style="background:var(--k-success)"></span>Suivi GPS actif</span></div>
+            <div class="k-map__overlay k-map__overlay--tr"><div class="k-map-ctrl"><button aria-label="Zoom avant"><i data-k-icon="plus"></i></button><button aria-label="Zoom arrière"><i data-k-icon="minus"></i></button><button aria-label="Recentrer"><i data-k-icon="locate"></i></button></div></div>
+            <div class="k-map__overlay k-map__overlay--bl"><div class="k-map-eta"><i data-k-icon="clock" style="color:var(--k-orange)"></i><div><div class="k-map-eta__value">12 min</div><div class="k-map-eta__label">Arrivée vers 14:48 · 1,8 km</div></div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="doc-cols" style="--cols:3">
+        <div class="doc-block">
+          <div class="doc-block__head"><span class="k-label">QR de remise</span><code>.k-qr</code></div>
+          <div class="doc-block__body"><div class="k-qr">
+            <span class="k-overline">Commande #KIYA-4821</span>
+            <div class="k-qr__frame"><img src="../assets/kiya-qr-remise-demo.png" alt="QR de remise de la commande KIYA-4821"></div>
+            <span class="k-body-sm" style="text-align:center">Présentez ce code à Moussa Kora à son arrivée.</span>
+            <div class="k-qr__digits" aria-label="Code de secours 482910"><span>4</span><span>8</span><span>2</span><span>9</span><span>1</span><span>0</span></div>
+            <span class="k-caption">Code de secours si le scan ne fonctionne pas</span>
+          </div></div>
+        </div>
+        <div class="doc-block">
+          <div class="doc-block__head"><span class="k-label">Viseur de scan</span><code>.k-scanner</code></div>
+          <div class="doc-block__body"><div class="k-scanner" role="img" aria-label="Caméra active, cadrez le QR">
+            <div class="k-scanner__top"><button class="k-scanner__btn" aria-label="Fermer"><i data-k-icon="x"></i></button><button class="k-scanner__btn" aria-label="Lampe"><i data-k-icon="flashlight"></i></button></div>
+            <div class="k-scanner__window"><i></i><i></i><i></i><i></i><span class="k-scanner__line"></span></div>
+            <p class="k-scanner__hint">Placez le QR du destinataire dans le cadre</p>
+          </div></div>
+        </div>
+        <div class="doc-block">
+          <div class="doc-block__head"><span class="k-label">Scan réussi</span><code>.k-scanner--ok</code></div>
+          <div class="doc-block__body"><div class="k-scanner k-scanner--ok" role="img" aria-label="QR lu avec succès">
+            <div class="k-scanner__window" style="display:grid;place-items:center"><i></i><i></i><i></i><i></i><span style="width:64px;height:64px;border-radius:50%;background:var(--k-success);display:grid;place-items:center"><i data-k-icon="check" class="k-icon--xl" style="color:#fff"></i></span></div>
+            <p class="k-scanner__hint"><b>Remise confirmée</b> · 14:48 · GPS arrêté</p>
+          </div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Web et administration ============ -->
+    <section class="doc-section" id="web">
+      <header><div><h2 class="k-h1">Web et administration</h2><p class="k-body-sm" style="margin-top:6px">Tableaux compacts mais aérés, filtres visibles, statut avec libellé et page claire en cas d'accès refusé.</p></div></header>
+      <div class="doc-block">
+        <div class="doc-block__head"><span class="k-label">Barre d'outils et tableau</span><code>.k-toolbar · .k-search · .k-daterange · .k-table</code></div>
+        <div class="doc-block__body"><div class="k-stack">
+          <div class="k-toolbar">
+            <div class="k-search"><i data-k-icon="search"></i><input class="k-input" placeholder="Référence, client, livreur…" aria-label="Rechercher"></div>
+            <button class="k-daterange"><i data-k-icon="calendar"></i>Aujourd'hui, 7 déc.<i data-k-icon="chevron-down"></i></button>
+            <div class="k-chips" data-k-single>
+              <button class="k-chip" aria-pressed="true">Toutes <span class="k-chip__count">48</span></button>
+              <button class="k-chip" aria-pressed="false">En attente <span class="k-chip__count">5</span></button>
+              <button class="k-chip" aria-pressed="false">En cours <span class="k-chip__count">12</span></button>
+            </div>
+            <button class="k-btn k-btn--sm" style="margin-left:auto"><i data-k-icon="download" class="k-icon--sm"></i>Exporter</button>
+          </div>
+          <div class="k-table-wrap">
+            <table class="k-table">
+              <thead><tr><th><input type="checkbox" aria-label="Tout sélectionner"></th><th>Référence</th><th>Client / partenaire</th><th>Trajet</th><th>Livreur</th><th>Statut</th><th class="is-num">Montant</th><th>Heure</th></tr></thead>
+              <tbody>
+                <tr aria-selected="true"><td><input type="checkbox" checked aria-label="Sélectionner KIYA-4821"></td><td class="k-table__ref">#KIYA-4821</td><td>Rodrigue Mensah</td><td>Ganhi → Haie Vive</td><td><span class="k-row" style="--k-gap:8px"><span class="k-avatar k-avatar--sm">MK</span>Moussa Kora</span></td><td><span class="k-badge k-badge--transit k-badge--live"><span class="k-badge__dot"></span>En cours</span></td><td class="is-num">1 500 FCFA</td><td class="k-num">14:15</td></tr>
+                <tr><td><input type="checkbox" aria-label="Sélectionner CMD-909"></td><td class="k-table__ref">CMD-909</td><td>Maquis Le Cotonois</td><td>Ganhi → Akpakpa</td><td class="k-muted">Non affecté</td><td><span class="k-badge k-badge--pending"><i data-k-icon="clock"></i>En attente</span></td><td class="is-num">1 800 FCFA</td><td class="k-num">14:22</td></tr>
+                <tr><td><input type="checkbox" aria-label="Sélectionner KIYA-4789"></td><td class="k-table__ref">#KIYA-4789</td><td>Clarisse Houngbédji</td><td>Fidjrossè → Cadjèhoun</td><td><span class="k-row" style="--k-gap:8px"><span class="k-avatar k-avatar--sm k-avatar--dark">AD</span>Aïcha Dossou</span></td><td><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Terminée</span></td><td class="is-num">1 200 FCFA</td><td class="k-num">11:40</td></tr>
+                <tr><td><input type="checkbox" aria-label="Sélectionner KIYA-4770"></td><td class="k-table__ref">#KIYA-4770</td><td>Boutique Zé</td><td>Cadjèhoun → Calavi</td><td class="k-muted">—</td><td><span class="k-badge k-badge--error"><i data-k-icon="circle-x"></i>Annulée</span></td><td class="is-num">2 500 FCFA</td><td class="k-num">09:05</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div></div>
+      </div>
+      <div class="doc-block">
+        <div class="doc-block__head"><span class="k-label">Accès non autorisé</span><code>.k-denied</code></div>
+        <div class="doc-block__body doc-block__body--white"><div class="k-denied">
+          <span class="k-denied__icon"><i data-k-icon="lock" class="k-icon--lg"></i></span>
+          <h3 class="k-h2">Cette page n'est pas disponible pour votre rôle</h3>
+          <p class="k-body-sm" style="max-width:440px">Votre rôle <b>Dispatcher</b> ne donne pas accès aux paramètres de sécurité. Demandez à un super administrateur si vous en avez besoin.</p>
+          <div class="k-row"><a class="k-btn" href="#"><i data-k-icon="arrow-left"></i>Retour au tableau de bord</a><button class="k-btn k-btn--tonal">Demander l'accès</button></div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- ============ Exemple assemblé ============ -->
+    <section class="doc-section" id="exemple">
+      <header><div><h2 class="k-h1">Exemple assemblé</h2><p class="k-body-sm" style="margin-top:6px">Accueil client reconstruit avec les composants. C'est un aperçu de la phase 2, l'écran actuel n'est pas encore modifié.</p></div></header>
+      <div class="phone-row">
+        <div>
+          <div class="phone"><div class="phone__screen">
+            <div class="phone__status"><span>14:32</span><span>4G · 92 %</span></div>
+            <div class="k-app" style="flex:1;min-height:0">
+              <header class="k-appbar">
+                <span class="k-wordmark">KIYA</span><span class="k-role">Particulier</span>
+                <div class="k-appbar__end"><button class="k-btn k-btn--icon k-btn--ghost k-has-count" aria-label="Notifications, 2 non lues"><i data-k-icon="bell"></i><span class="k-count">2</span></button></div>
+              </header>
+              <div class="phone__scroll"><div class="k-content">
+                <div class="k-hello">
+                  <span class="k-hello__loc"><i data-k-icon="map-pin"></i>Haie Vive, Cotonou</span>
+                  <h1 class="k-display">Bonjour, Rodrigue</h1>
+                </div>
+                <a class="k-btn k-btn--primary k-btn--lg k-btn--block" href="#"><i data-k-icon="package-plus"></i>Envoyer un colis</a>
+                <section class="k-stack" style="--k-gap:12px">
+                  <div class="k-section-head"><h2 class="k-h3">En cours</h2></div>
+                  <a class="k-card k-card--interactive k-order" href="#">
+                    <div class="k-map" data-k-map data-k-route="12,80 30,60 50,52 70,30 86,22" data-k-progress="0.6" style="min-height:0;height:120px;margin:-4px -4px 0">
+                      <div class="k-pin k-pin--drop" style="--x:86%;--y:22%"><span class="k-pin__head"><i data-k-icon="home"></i></span></div>
+                      <div class="k-courier-dot"><span><i data-k-icon="bike"></i></span></div>
+                      <div class="k-map__overlay k-map__overlay--bl"><span class="k-map-pill"><i data-k-icon="clock" class="k-icon--sm" style="color:var(--k-orange)"></i>12 min</span></div>
+                    </div>
+                    <div class="k-order__head">
+                      <div style="min-width:0"><div class="k-title k-num">#KIYA-4821</div><div class="k-caption">Arrivée vers 14:48</div></div>
+                      <span class="k-badge k-badge--transit k-badge--live"><span class="k-badge__dot"></span>En route</span>
+                    </div>
+                    <div class="k-order__foot">
+                      <div class="k-courier"><span class="k-avatar k-avatar--sm">MK</span><span class="k-body-sm">Moussa Kora · <span class="k-plate">2ET 9133</span></span></div>
+                      <i data-k-icon="chevron-right" style="color:var(--k-text-3)"></i>
+                    </div>
+                  </a>
+                </section>
+                <section class="k-stack" style="--k-gap:12px">
+                  <div class="k-section-head"><h2 class="k-h3">Commandes récentes</h2><a class="k-link" href="#">Tout voir</a></div>
+                  <div class="k-list">
+                    <a class="k-item" href="#"><span class="k-item__icon"><i data-k-icon="package-check"></i></span><span class="k-item__body"><span class="k-item__title">Fidjrossè → Cadjèhoun</span><span class="k-item__sub">Hier · 1 200 FCFA</span></span><span class="k-badge k-badge--done"><i data-k-icon="check"></i>Livrée</span></a>
+                    <a class="k-item" href="#"><span class="k-item__icon"><i data-k-icon="package-check"></i></span><span class="k-item__body"><span class="k-item__title">Akpakpa → Étoile Rouge</span><span class="k-item__sub">29 nov. · 1 800 FCFA</span></span><span class="k-badge k-badge--done"><i data-k-icon="check"></i>Livrée</span></a>
+                  </div>
+                </section>
+              </div></div>
+              <nav class="k-tabbar" aria-label="Navigation client">
+                <a class="k-tab" href="#" aria-current="page"><span class="k-tab__pill"><i data-k-icon="home"></i></span>Accueil</a>
+                <a class="k-tab" href="#"><span class="k-tab__pill"><i data-k-icon="list"></i></span>Commandes</a>
+                <a class="k-tab" href="#"><span class="k-tab__pill"><i data-k-icon="navigation"></i></span>Suivi<span class="k-count">1</span></a>
+                <a class="k-tab" href="#"><span class="k-tab__pill"><i data-k-icon="user"></i></span>Profil</a>
+              </nav>
+            </div>
+          </div></div>
+          <p class="k-caption phone-cap">Accueil client · nouvelle version</p>
+        </div>
+        <div style="flex:1;min-width:280px" class="k-stack">
+          <div class="k-card k-card--lg">
+            <h3 class="k-h3">Utilisation dans un écran</h3>
+            <pre style="margin:12px 0 0;padding:14px;border-radius:12px;background:var(--k-surface-2);font:12px/1.6 ui-monospace,Consolas,monospace;overflow:auto">&lt;link rel="stylesheet" href="../assets/kiya-ds.css"&gt;
+&lt;script src="../assets/kiya-ds.js" defer&gt;&lt;/script&gt;
+
+&lt;body class="k-root"&gt;
+  &lt;div class="k-app"&gt;
+    &lt;header class="k-appbar"&gt;…&lt;/header&gt;
+    &lt;main class="k-content"&gt;…&lt;/main&gt;
+    &lt;nav class="k-tabbar"&gt;…&lt;/nav&gt;
+  &lt;/div&gt;
+&lt;/body&gt;</pre>
+          </div>
+          <div class="k-alert k-alert--brand"><i data-k-icon="info"></i><div><span class="k-alert__title">Ce qui change en phase 2</span>Les 19 écrans existants passeront sur ces composants. Les anciennes feuilles (kiya-legacy, kiya-pro, kiya-client…) seront retirées écran par écran.</div></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Démonstration des messages temporaires
+    const msgs = {
+      success: ['Livraison confirmée · #KIYA-4821', { type: 'success' }],
+      error: ['Paiement Mobile Money refusé. Réessayez.', { type: 'error' }],
+      offline: ['Hors ligne · le scan sera synchronisé', { type: 'offline' }],
+      undo: ['Point de collecte supprimé', { action: 'Annuler', onAction: () => KiyaDS.toast('Suppression annulée', { type: 'success' }) }]
+    };
+    document.querySelectorAll('[data-demo-toast]').forEach((b) => b.addEventListener('click', () => {
+      const [m, o] = msgs[b.dataset.demoToast]; KiyaDS.toast(m, o);
+    }));
+
+    // Lien actif de la navigation
+    const links = [...document.querySelectorAll('.doc-nav a[href^="#"]')];
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        links.forEach((l) => l.classList.toggle('is-active', l.getAttribute('href') === '#' + en.target.id));
+      });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    document.querySelectorAll('.doc-section').forEach((s) => obs.observe(s));
+  });
+</script>
+</body>
+</html>

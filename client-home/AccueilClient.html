@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Accueil — KIYA Client</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-flow.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-client.js" defer></script>
+</head>
+<body class="k-root k-device-page">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+
+        <header class="k-appbar">
+          <span class="k-wordmark">KIYA</span>
+          <span class="k-role">Particulier</span>
+          <div class="k-appbar__end">
+            <a class="k-btn k-btn--icon k-btn--ghost k-has-count" href="../client-notifications/Notifications.html" aria-label="Notifications, 2 non lues"><i data-k-icon="bell"></i><span class="k-count">2</span></a>
+          </div>
+        </header>
+
+        <main class="k-scroll" data-client-view="list" data-tracking-url="../client-live-tracking/SuiviEnDirect.html" tabindex="-1">
+          <div class="k-content">
+
+            <div class="k-hello k-enter">
+              <span class="k-hello__loc"><i data-k-icon="map-pin"></i>Cotonou · Haie Vive</span>
+              <h1 class="k-display">Bonjour, Rodrigue</h1>
+              <p class="k-body-sm">Envoyez un colis en ville ou suivez votre course en temps réel.</p>
+            </div>
+
+            <a class="k-btn k-btn--primary k-btn--lg k-btn--block" href="../client-create-delivery/CreerLivraison.html"><i data-k-icon="package-plus"></i>Envoyer un colis</a>
+
+            <div class="k-grid-2">
+              <a class="k-card k-card--interactive k-stack" style="--k-gap:10px" href="../client-live-tracking/SuiviEnDirect.html">
+                <span class="k-item__icon k-item__icon--accent"><i data-k-icon="navigation"></i></span>
+                <span><span class="k-title" style="display:block">Suivre un colis</span><span class="k-caption">Position et étapes</span></span>
+              </a>
+              <a class="k-card k-card--interactive k-stack" style="--k-gap:10px" href="#historique">
+                <span class="k-item__icon"><i data-k-icon="history"></i></span>
+                <span><span class="k-title" style="display:block">Historique</span><span class="k-caption">Vos envois récents</span></span>
+              </a>
+            </div>
+
+            <!-- Livraison en cours (remplie par le script) -->
+            <section id="client-active-order" class="k-stack" style="--k-gap:12px" aria-labelledby="client-active-heading" hidden>
+              <div class="k-section-head"><h2 id="client-active-heading" class="k-h3">En cours</h2></div>
+              <a id="client-active-link" class="k-card k-card--interactive k-order" href="../client-live-tracking/SuiviEnDirect.html">
+                <div class="k-map" data-k-map data-k-route="10,82 28,62 48,54 70,32 88,22" data-k-progress="0" style="min-height:0;height:128px;margin:-4px -4px 0" aria-hidden="true">
+                  <div class="k-pin k-pin--pick" style="--x:10%;--y:82%"><span class="k-pin__head"><i data-k-icon="package"></i></span></div>
+                  <div class="k-pin k-pin--drop" style="--x:88%;--y:22%"><span class="k-pin__head"><i data-k-icon="home"></i></span></div>
+                  <div class="k-courier-dot" hidden><span><i data-k-icon="bike"></i></span></div>
+                </div>
+                <div class="k-order__head">
+                  <div style="min-width:0">
+                    <div id="client-active-ref" class="k-title k-num"></div>
+                    <div id="client-active-drop" class="k-caption k-truncate"></div>
+                  </div>
+                  <span id="client-active-status"></span>
+                </div>
+                <div class="k-order__foot">
+                  <div class="k-courier" style="min-width:0"><span id="client-active-avatar" class="k-avatar k-avatar--sm">MK</span><span id="client-active-courier" class="k-body-sm k-truncate"></span></div>
+                  <span class="k-row" style="--k-gap:4px;color:var(--k-orange-40);font:600 14px/20px var(--k-font-body)">Suivre<i data-k-icon="chevron-right" class="k-icon--sm"></i></span>
+                </div>
+              </a>
+            </section>
+
+            <!-- Commandes récentes -->
+            <section id="historique" class="k-stack" style="--k-gap:12px" aria-labelledby="historique-heading">
+              <div class="k-section-head">
+                <h2 id="historique-heading" class="k-h3">Commandes récentes</h2>
+                <button id="client-list-toggle" class="k-link" type="button" aria-expanded="false" aria-controls="client-list" hidden>Tout voir</button>
+              </div>
+              <div id="client-list" class="k-list" aria-live="polite">
+                <div class="k-item"><span class="k-skeleton" style="width:40px;height:40px;border-radius:12px"></span><span class="k-item__body"><span class="k-skeleton k-skeleton--title"></span><span class="k-skeleton k-skeleton--text" style="width:70%;margin-top:6px"></span></span></div>
+                <div class="k-item"><span class="k-skeleton" style="width:40px;height:40px;border-radius:12px"></span><span class="k-item__body"><span class="k-skeleton k-skeleton--title"></span><span class="k-skeleton k-skeleton--text" style="width:55%;margin-top:6px"></span></span></div>
+              </div>
+              <div id="client-list-empty" class="k-card k-card--flat" hidden>
+                <div class="k-empty" style="padding:24px 8px">
+                  <span class="k-empty__art"><i data-k-icon="inbox"></i></span>
+                  <span class="k-empty__title">Aucune commande pour l’instant</span>
+                  <span class="k-empty__text">Vos envois apparaîtront ici avec leur statut.</span>
+                </div>
+              </div>
+              <p id="client-list-status" class="k-status-line" role="status"></p>
+            </section>
+
+          </div>
+        </main>
+
+        <nav class="k-tabbar" aria-label="Navigation principale">
+          <a class="k-tab" href="AccueilClient.html" aria-current="page"><span class="k-tab__pill"><i data-k-icon="home"></i></span>Accueil</a>
+          <a class="k-tab" href="../client-create-delivery/CreerLivraison.html"><span class="k-tab__pill"><i data-k-icon="package-plus"></i></span>Envoyer</a>
+          <a class="k-tab" href="../client-history/Historique.html"><span class="k-tab__pill"><i data-k-icon="history"></i></span>Commandes</a>
+          <a class="k-tab" href="../client-profile/ProfilEtAide.html"><span class="k-tab__pill"><i data-k-icon="user"></i></span>Profil</a>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Client · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

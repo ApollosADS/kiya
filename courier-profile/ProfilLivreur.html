@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Profil livreur — KIYA Pro</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root k-device-page" data-screen="courier-profile">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+        <header class="k-appbar">
+          <a class="k-btn k-btn--icon k-btn--ghost" href="../courier-home/AccueilLivreur.html" aria-label="Retour"><i data-k-icon="arrow-left"></i></a>
+          <div class="k-appbar__title">Mon profil</div>
+          
+        </header>
+        <main class="k-scroll" tabindex="-1">
+          <div class="k-content">
+            <div class="k-profile-head">
+              <span class="k-avatar k-avatar--xl">MK</span>
+              <div><h1 class="k-h2">Moussa Kora</h1><p class="k-body-sm">Livreur KIYA depuis mars 2026</p></div>
+              <div class="k-row" style="--k-gap:8px;justify-content:center"><span class="k-badge k-badge--done"><i data-k-icon="shield-check"></i>Identité vérifiée</span><span class="k-badge k-badge--outline"><span class="k-stars"><i data-k-star></i></span>4,9</span></div>
+            </div>
+            <section class="k-card k-row k-row--between">
+              <div><div class="k-title" data-availability-label>Disponible</div><span class="k-caption">Recevoir de nouvelles missions</span></div>
+              <label class="k-switch"><input type="checkbox" checked data-availability aria-label="Disponibilité"><span class="k-switch__track"></span></label>
+            </section>
+            <div class="k-grid-2"><div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="package" class="k-icon--sm"></i>Missions</span><span class="k-kpi__value">1 284</span><span class="k-kpi__meta">depuis l’inscription</span></div><div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="clock" class="k-icon--sm"></i>Ponctualité</span><span class="k-kpi__value">96 %</span><span class="k-kpi__meta">30 derniers jours</span></div></div>
+            <section class="k-card k-stack" style="--k-gap:4px"><h2 class="k-h3">Véhicule</h2>
+              <dl class="k-dl"><div><dt>Moto</dt><dd>Spiro Ekon · électrique</dd></div><div><dt>Plaque</dt><dd><span class="k-plate">2ET 9133</span></dd></div><div><dt>Batterie</dt><dd>78 % · échange à la station Ganhi</dd></div><div><dt>Assurance</dt><dd>Valide jusqu’au 31/03/2027</dd></div></dl>
+            </section>
+            <section class="k-card" aria-label="Compte"><div class="k-settings">
+              <button class="k-setting" type="button" style="width:100%;border:0;background:none;text-align:left;font:inherit;color:inherit;cursor:pointer" data-k-soon="La gestion des documents"><span class="k-item__icon"><i data-k-icon="file-text"></i></span><span class="k-setting__body"><span class="k-title" style="display:block">Documents</span><span class="k-caption">Permis, CNI, assurance · à jour</span></span><i data-k-icon="chevron-right" style="color:var(--k-text-3)"></i></button>
+              <a class="k-setting" href="../courier-earnings/Revenus.html" style="color:inherit;text-decoration:none"><span class="k-item__icon"><i data-k-icon="wallet"></i></span><span class="k-setting__body"><span class="k-title" style="display:block">Compte de versement</span><span class="k-caption">MTN MoMo •• 22 10</span></span><i data-k-icon="chevron-right" style="color:var(--k-text-3)"></i></a>
+              <a class="k-setting" href="../courier-history/HistoriqueMissions.html" style="color:inherit;text-decoration:none"><span class="k-item__icon"><i data-k-icon="history"></i></span><span class="k-setting__body"><span class="k-title" style="display:block">Historique des missions</span><span class="k-caption">46 cette semaine</span></span><i data-k-icon="chevron-right" style="color:var(--k-text-3)"></i></a>
+              <a class="k-setting" href="../courier-device-issues/CameraEtGPS.html" style="color:inherit;text-decoration:none"><span class="k-item__icon"><i data-k-icon="camera"></i></span><span class="k-setting__body"><span class="k-title" style="display:block">Caméra et GPS</span><span class="k-caption">Autorisations de l’application</span></span><i data-k-icon="chevron-right" style="color:var(--k-text-3)"></i></a>
+              <div class="k-setting"><span class="k-item__icon"><i data-k-icon="bell"></i></span><span class="k-setting__body"><span class="k-title" style="display:block">Son des nouvelles missions</span><span class="k-caption">Vibration et sonnerie</span></span><label class="k-switch"><input type="checkbox" checked aria-label="Son des nouvelles missions"><span class="k-switch__track"></span></label></div>
+            </div></section>
+            <div class="k-btn-group">
+              <a class="k-btn" href="#" data-toast="Appel simulé vers le support livreurs." data-toast-type="info"><i data-k-icon="phone"></i>Support</a>
+              <a class="k-btn k-btn--danger" href="#" data-toast="Alerte d’urgence envoyée à KIYA Control (simulation)." data-toast-type="error"><i data-k-icon="siren"></i>Urgence</a>
+            </div>
+            <a class="k-btn k-btn--ghost k-btn--block" href="../courier-login/ConnexionLivreur.html"><i data-k-icon="log-out"></i>Se déconnecter</a>
+          </div>
+        </main>
+        <nav class="k-tabbar" aria-label="Navigation livreur">
+          <a class="k-tab" href="../courier-home/AccueilLivreur.html"><span class="k-tab__pill"><i data-k-icon="clipboard-list"></i></span>Missions</a>
+          <a class="k-tab" href="../courier-mission-navigation/NavigationMission.html"><span class="k-tab__pill"><i data-k-icon="navigation"></i></span>Mission</a>
+          <a class="k-tab" href="../courier-qr-scan/ScanQRCode.html"><span class="k-tab__pill"><i data-k-icon="scan-line"></i></span>Scanner</a>
+          <a class="k-tab" href="../courier-earnings/Revenus.html" aria-current="page"><span class="k-tab__pill"><i data-k-icon="wallet"></i></span>Revenus</a>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Pro · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Historique des missions — KIYA Pro</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root k-device-page" data-screen="courier-history">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+        <header class="k-appbar">
+          <a class="k-btn k-btn--icon k-btn--ghost" href="../courier-home/AccueilLivreur.html" aria-label="Retour"><i data-k-icon="arrow-left"></i></a>
+          <div class="k-appbar__title">Historique<span class="k-appbar__sub">Missions terminées</span></div>
+          
+        </header>
+        <main class="k-scroll" tabindex="-1">
+          <div class="k-content">
+            <div class="k-grid-2"><div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="clipboard-list" class="k-icon--sm"></i>Missions cette semaine</span><span class="k-kpi__value">46</span><span class="k-kpi__meta">44 livrées</span></div><div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="circle-check" class="k-icon--sm"></i>Taux de réussite</span><span class="k-kpi__value">95,7 %</span><span class="k-kpi__meta">objectif 95 %</span></div></div>
+            <div class="k-search"><i data-k-icon="search"></i><input class="k-input" type="search" placeholder="Référence ou quartier" aria-label="Rechercher une mission" data-list-search="courier-history"></div>
+            <div class="k-chips" data-k-single role="group" aria-label="Filtrer" data-list-filter="courier-history">
+              <button class="k-chip" type="button" aria-pressed="true" data-cat="all">Toutes</button>
+              <button class="k-chip" type="button" aria-pressed="false" data-cat="done">Livrées</button>
+              <button class="k-chip" type="button" aria-pressed="false" data-cat="issue">Incidents</button>
+            </div>
+            <div class="k-stack" style="--k-gap:12px" id="courier-history">
+              <div class="k-stack" style="--k-gap:8px" data-group><span class="k-group-label">Aujourd’hui</span><div class="k-list">
+                  <div class="k-item" data-cat="done" data-search="KY-00258 Haie Vive → Fidjrossè"><span class="k-item__icon"><i data-k-icon="package"></i></span><span class="k-item__body"><span class="k-item__title k-num">KY-00258</span><span class="k-item__sub">Haie Vive → Fidjrossè · 14:05</span></span><span class="k-stack" style="--k-gap:4px;align-items:flex-end;flex:none"><span class="k-amount">1 500 FCFA</span><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Livrée</span></span></div>
+                  <div class="k-item" data-cat="done" data-search="KY-00255 Ganhi → Akpakpa"><span class="k-item__icon"><i data-k-icon="package"></i></span><span class="k-item__body"><span class="k-item__title k-num">KY-00255</span><span class="k-item__sub">Ganhi → Akpakpa · 12:48</span></span><span class="k-stack" style="--k-gap:4px;align-items:flex-end;flex:none"><span class="k-amount">1 800 FCFA</span><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Livrée</span></span></div>
+                  <div class="k-item" data-cat="issue" data-search="KY-00252 Cadjèhoun → Zogbo"><span class="k-item__icon"><i data-k-icon="package"></i></span><span class="k-item__body"><span class="k-item__title k-num">KY-00252</span><span class="k-item__sub">Cadjèhoun → Zogbo · 11:20</span></span><span class="k-stack" style="--k-gap:4px;align-items:flex-end;flex:none"><span class="k-amount">600 FCFA</span><span class="k-badge k-badge--error"><i data-k-icon="circle-x"></i>Non remis</span></span></div>
+              </div></div>
+              <div class="k-stack" style="--k-gap:8px" data-group><span class="k-group-label">Hier</span><div class="k-list">
+                  <div class="k-item" data-cat="done" data-search="KY-00231 Ganhi → Haie Vive"><span class="k-item__icon"><i data-k-icon="package"></i></span><span class="k-item__body"><span class="k-item__title k-num">KY-00231</span><span class="k-item__sub">Ganhi → Haie Vive · 19:42</span></span><span class="k-stack" style="--k-gap:4px;align-items:flex-end;flex:none"><span class="k-amount">1 500 FCFA</span><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Livrée</span></span></div>
+                  <div class="k-item" data-cat="done" data-search="KY-00229 Agla → Fidjrossè"><span class="k-item__icon"><i data-k-icon="package"></i></span><span class="k-item__body"><span class="k-item__title k-num">KY-00229</span><span class="k-item__sub">Agla → Fidjrossè · 17:15</span></span><span class="k-stack" style="--k-gap:4px;align-items:flex-end;flex:none"><span class="k-amount">2 000 FCFA</span><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Livrée</span></span></div>
+                  <div class="k-item" data-cat="issue" data-search="KY-00226 Akpakpa → Ganhi"><span class="k-item__icon"><i data-k-icon="package"></i></span><span class="k-item__body"><span class="k-item__title k-num">KY-00226</span><span class="k-item__sub">Akpakpa → Ganhi · 15:02</span></span><span class="k-stack" style="--k-gap:4px;align-items:flex-end;flex:none"><span class="k-amount">700 FCFA</span><span class="k-badge k-badge--offline"><i data-k-icon="history"></i>Retournée</span></span></div>
+              </div></div>
+            </div>
+            <div class="k-card k-card--flat" data-list-empty="courier-history" hidden><div class="k-empty" style="padding:24px 8px"><span class="k-empty__art"><i data-k-icon="inbox"></i></span><span class="k-empty__title">Aucune mission</span></div></div>
+          </div>
+        </main>
+        <nav class="k-tabbar" aria-label="Navigation livreur">
+          <a class="k-tab" href="../courier-home/AccueilLivreur.html" aria-current="page"><span class="k-tab__pill"><i data-k-icon="clipboard-list"></i></span>Missions</a>
+          <a class="k-tab" href="../courier-mission-navigation/NavigationMission.html"><span class="k-tab__pill"><i data-k-icon="navigation"></i></span>Mission</a>
+          <a class="k-tab" href="../courier-qr-scan/ScanQRCode.html"><span class="k-tab__pill"><i data-k-icon="scan-line"></i></span>Scanner</a>
+          <a class="k-tab" href="../courier-earnings/Revenus.html"><span class="k-tab__pill"><i data-k-icon="wallet"></i></span>Revenus</a>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Pro · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

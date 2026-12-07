@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Factures — KIYA Entreprise</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root k-device-page" data-screen="partner-invoices">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+        <header class="k-appbar">
+          <span class="k-wordmark">KIYA</span>
+          <span class="k-role k-role--business">Entreprise</span>
+          <div class="k-appbar__end"><a class="k-btn k-btn--icon k-btn--ghost" href="../client-notifications/Notifications.html" aria-label="Notifications"><i data-k-icon="bell"></i></a></div>
+        </header>
+        <main class="k-scroll" tabindex="-1">
+          <div class="k-content">
+            <section class="k-card k-card--dark k-stack" style="--k-gap:10px">
+              <span class="k-caption" style="color:rgba(255,255,255,.72)">Solde à régler</span>
+              <span class="k-amount" style="font-size:30px;color:#fff">438 000 FCFA</span>
+              <span class="k-body-sm" style="color:rgba(255,255,255,.8)">Facture de novembre · échéance le 10 décembre 2026</span>
+              <button class="k-btn k-btn--primary" type="button" data-k-open="pay-sheet" style="align-self:flex-start"><i data-k-icon="smartphone"></i>Régler par Mobile Money</button>
+            </section>
+            <div class="k-chips" data-k-single role="group" aria-label="Filtrer les factures" data-list-filter="invoices">
+              <button class="k-chip" type="button" aria-pressed="true" data-cat="all">Toutes</button>
+              <button class="k-chip" type="button" aria-pressed="false" data-cat="due">À payer</button>
+              <button class="k-chip" type="button" aria-pressed="false" data-cat="paid">Payées</button>
+            </div>
+            <div class="k-list" id="invoices">
+              <button class="k-item" type="button" data-cat="open" data-search="FAC-2026-12 Décembre 2026 (en cours)" data-toast="Facture FAC-2026-12 : PDF simulé, aucun fichier n’est créé." data-toast-type="info" style="width:100%;text-align:left;border:0;font:inherit;background:var(--k-surface)">
+                <span class="k-item__icon"><i data-k-icon="file-text"></i></span>
+                <span class="k-item__body"><span class="k-item__title">Décembre 2026 (en cours)</span><span class="k-item__sub"><span class="k-num">FAC-2026-12</span> · 86 courses</span></span>
+                <span class="k-stack" style="--k-gap:4px;align-items:flex-end;flex:none"><span class="k-amount">124 500 FCFA</span><span class="k-badge k-badge--pending"><i data-k-icon="clock"></i>À venir</span></span>
+              </button>
+              <button class="k-item" type="button" data-cat="due" data-search="FAC-2026-11 Novembre 2026" data-toast="Facture FAC-2026-11 : PDF simulé, aucun fichier n’est créé." data-toast-type="info" style="width:100%;text-align:left;border:0;font:inherit;background:var(--k-surface)">
+                <span class="k-item__icon"><i data-k-icon="file-text"></i></span>
+                <span class="k-item__body"><span class="k-item__title">Novembre 2026</span><span class="k-item__sub"><span class="k-num">FAC-2026-11</span> · 312 courses</span></span>
+                <span class="k-stack" style="--k-gap:4px;align-items:flex-end;flex:none"><span class="k-amount">438 000 FCFA</span><span class="k-badge k-badge--error"><i data-k-icon="circle-alert"></i>À payer avant le 10/12</span></span>
+              </button>
+              <button class="k-item" type="button" data-cat="paid" data-search="FAC-2026-10 Octobre 2026" data-toast="Facture FAC-2026-10 : PDF simulé, aucun fichier n’est créé." data-toast-type="info" style="width:100%;text-align:left;border:0;font:inherit;background:var(--k-surface)">
+                <span class="k-item__icon"><i data-k-icon="file-text"></i></span>
+                <span class="k-item__body"><span class="k-item__title">Octobre 2026</span><span class="k-item__sub"><span class="k-num">FAC-2026-10</span> · 287 courses</span></span>
+                <span class="k-stack" style="--k-gap:4px;align-items:flex-end;flex:none"><span class="k-amount">401 500 FCFA</span><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Payée</span></span>
+              </button>
+              <button class="k-item" type="button" data-cat="paid" data-search="FAC-2026-09 Septembre 2026" data-toast="Facture FAC-2026-09 : PDF simulé, aucun fichier n’est créé." data-toast-type="info" style="width:100%;text-align:left;border:0;font:inherit;background:var(--k-surface)">
+                <span class="k-item__icon"><i data-k-icon="file-text"></i></span>
+                <span class="k-item__body"><span class="k-item__title">Septembre 2026</span><span class="k-item__sub"><span class="k-num">FAC-2026-09</span> · 251 courses</span></span>
+                <span class="k-stack" style="--k-gap:4px;align-items:flex-end;flex:none"><span class="k-amount">352 000 FCFA</span><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Payée</span></span>
+              </button>
+            </div>
+            <div class="k-card k-card--flat" data-list-empty="invoices" hidden><div class="k-empty" style="padding:24px 8px"><span class="k-empty__art"><i data-k-icon="receipt"></i></span><span class="k-empty__title">Aucune facture</span></div></div>
+            <section class="k-card k-stack" style="--k-gap:4px"><h2 class="k-h3">Informations de facturation</h2>
+              <dl class="k-dl"><div><dt>Raison sociale</dt><dd>Le Cotonois SARL</dd></div><div><dt>IFU</dt><dd class="k-num">3202612345678</dd></div><div><dt>Envoi</dt><dd>compta@lecotonois.bj (fictif)</dd></div><div><dt>Tarif</dt><dd>Grille entreprise · −10 %</dd></div></dl>
+            </section>
+          </div>
+        </main>
+        <nav class="k-tabbar" aria-label="Navigation entreprise">
+          <a class="k-tab" href="../partner-home/AccueilPartenaire.html"><span class="k-tab__pill"><i data-k-icon="home"></i></span>Accueil</a>
+          <a class="k-tab" href="../client-create-delivery/CreerLivraison.html?sender=partenaire"><span class="k-tab__pill"><i data-k-icon="package-plus"></i></span>Expédier</a>
+          <a class="k-tab" href="../partner-orders/CommandesEntreprise.html"><span class="k-tab__pill"><i data-k-icon="clipboard-list"></i></span>Commandes</a>
+          <a class="k-tab" href="../partner-invoices/Factures.html" aria-current="page"><span class="k-tab__pill"><i data-k-icon="receipt"></i></span>Factures</a>
+        </nav>
+        <div class="k-sheet k-sheet--local" id="pay-sheet" hidden aria-labelledby="pay-title">
+          <div class="k-sheet__handle"></div>
+          <div class="k-sheet__head"><h2 class="k-sheet__title" id="pay-title">Régler la facture</h2><button class="k-btn k-btn--icon k-btn--sm k-btn--ghost" type="button" data-k-close aria-label="Fermer"><i data-k-icon="x"></i></button></div>
+          <div class="k-sheet__body">
+            <div class="k-card k-card--muted k-row k-row--between"><span class="k-body-sm">FAC-2026-11</span><span class="k-amount">438 000 FCFA</span></div>
+            <div class="k-segmented" role="group" aria-label="Opérateur"><button type="button" aria-pressed="true">MTN MoMo</button><button type="button" aria-pressed="false">Moov Money</button><button type="button" aria-pressed="false">Virement</button></div>
+            <div class="k-field"><label for="inv-phone">Numéro payeur</label><div class="k-input-prefix"><span>+229</span><input id="inv-phone" class="k-input k-num" type="tel" value="01 66 00 12 34"></div></div>
+            <div class="k-alert"><i data-k-icon="info"></i><div>Paiement simulé : aucun débit réel n’est effectué.</div></div>
+          </div>
+          <div class="k-sheet__foot"><a class="k-btn k-btn--primary k-btn--block" href="../client-payment/PaiementMobileMoney.html?etat=pending">Payer 438 000 FCFA</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Entreprise · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

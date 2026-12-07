@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Code de réception — KIYA Pro</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-flow.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-pro.js" defer></script>
+</head>
+<body class="k-root k-device-page" data-pro-page="code" data-home="../courier-home/AccueilLivreur.html" data-mission="../courier-mission-navigation/NavigationMission.html" data-scan="../courier-qr-scan/ScanQRCode.html" data-code="../courier-otp-fallback/CodeOTPSecours.html" data-resolution="../courier-proof-resolution/PreuveEtIncident.html">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+
+        <header class="k-appbar">
+          <a class="k-btn k-btn--icon k-btn--ghost" data-pro-route="scan" href="../courier-qr-scan/ScanQRCode.html" aria-label="Retour au scanner"><i data-k-icon="arrow-left"></i></a>
+          <div class="k-appbar__title">Code de réception<span id="code-ref" class="k-appbar__sub k-num">Chargement…</span></div>
+        </header>
+        <div class="k-netbar" data-pro-netbar hidden><span data-pro-netbar-icon style="display:contents"></span><span data-pro-netbar-text></span><button class="k-netbar__action" type="button" data-pro-sync hidden>Synchroniser</button></div>
+
+        <main class="k-scroll" data-pro-content tabindex="-1">
+          <div class="k-content" style="gap:20px">
+            <div class="k-alert" data-pro-feedback role="status" tabindex="-1" hidden></div>
+
+            <div class="k-stack" style="--k-gap:12px;align-items:center;text-align:center;padding-top:8px" data-code-instructions>
+              <span class="k-empty__art" style="margin:0"><i data-k-icon="key-round"></i></span>
+              <h1 class="k-h2">Demandez le code au destinataire</h1>
+              <p class="k-body-sm">Il l’a reçu par SMS avec son lien de suivi. Ce code remplace le scan du QR de remise.</p>
+            </div>
+
+            <form class="k-stack" style="--k-gap:16px;align-items:stretch" data-legacy-code-form data-pro-form="receipt-code" novalidate>
+              <input type="hidden" name="code">
+              <div class="k-otp" data-pro-otp role="group" aria-label="Code à 6 chiffres" style="margin:0 auto;width:100%">
+                <input inputmode="numeric" autocomplete="one-time-code" placeholder=" " aria-label="Chiffre 1">
+                <input inputmode="numeric" placeholder=" " aria-label="Chiffre 2">
+                <input inputmode="numeric" placeholder=" " aria-label="Chiffre 3">
+                <input inputmode="numeric" placeholder=" " aria-label="Chiffre 4">
+                <input inputmode="numeric" placeholder=" " aria-label="Chiffre 5">
+                <input inputmode="numeric" placeholder=" " aria-label="Chiffre 6">
+              </div>
+              <span class="k-help" style="text-align:center">Démo : le code de KY-00258 est 482619.</span>
+              <label class="k-check"><input type="checkbox" name="received" required><span>J’ai remis le colis au destinataire.</span></label>
+              <button id="confirm-otp-btn" class="k-btn k-btn--primary k-btn--lg k-btn--block" type="submit"><i data-k-icon="check"></i><span id="confirm-otp-label">Valider la remise</span></button>
+            </form>
+
+            <div class="k-card k-card--flat" data-legacy-code-hint hidden>
+              <div class="k-empty" style="padding:20px 8px">
+                <span class="k-empty__art"><i data-k-icon="route"></i></span>
+                <span class="k-empty__title">Code indisponible pour l’instant</span>
+                <span class="k-empty__text">Le code se saisit une fois arrivé chez le destinataire, après le retrait du colis.</span>
+                <a class="k-btn k-btn--tonal" data-pro-route="mission" href="../courier-mission-navigation/NavigationMission.html">Voir la mission</a>
+              </div>
+            </div>
+
+            <!-- Livraison terminée -->
+            <section id="delivery-done-card" class="k-card k-stack" style="--k-gap:14px;align-items:center;text-align:center" hidden>
+              <span class="k-empty__art" style="margin:0;background:var(--k-success-bg);color:var(--k-success-fg)"><i data-k-icon="circle-check"></i></span>
+              <h2 id="done-title" class="k-h2">Livraison terminée</h2>
+              <span id="done-time" class="k-badge k-badge--done" hidden></span>
+              <p id="done-body" class="k-body-sm"></p>
+              <p id="done-footer" class="k-caption"></p>
+              <a class="k-btn k-btn--primary k-btn--lg k-btn--block" data-pro-route="home" href="../courier-home/AccueilLivreur.html"><i data-k-icon="clipboard-list"></i>Retour aux missions</a>
+            </section>
+
+            <div class="k-btn-group" data-code-alternatives>
+              <a class="k-btn" data-pro-route="scan" data-pro-type="receipt-qr" href="../courier-qr-scan/ScanQRCode.html"><i data-k-icon="scan-line"></i>Scanner le QR</a>
+              <a class="k-btn" data-pro-route="resolution" href="../courier-proof-resolution/PreuveEtIncident.html"><i data-k-icon="triangle-alert"></i>Incident</a>
+            </div>
+          </div>
+        </main>
+
+        <nav class="k-tabbar" aria-label="Navigation livreur">
+          <a class="k-tab" data-pro-route="home" href="../courier-home/AccueilLivreur.html"><span class="k-tab__pill"><i data-k-icon="clipboard-list"></i></span>Missions</a>
+          <a class="k-tab" data-pro-route="mission" href="../courier-mission-navigation/NavigationMission.html"><span class="k-tab__pill"><i data-k-icon="navigation"></i></span>Mission</a>
+          <a class="k-tab" data-pro-route="scan" href="../courier-qr-scan/ScanQRCode.html" aria-current="page"><span class="k-tab__pill"><i data-k-icon="scan-line"></i></span>Scanner</a>
+          <a class="k-tab" href="../courier-earnings/Revenus.html"><span class="k-tab__pill"><i data-k-icon="wallet"></i></span>Revenus</a>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Pro · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

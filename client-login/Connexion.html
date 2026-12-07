@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Connexion — KIYA Client</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root k-device-page" data-screen="login" data-next="../client-otp/CodeVerification.html">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+        <header class="k-appbar">
+          <a class="k-btn k-btn--icon k-btn--ghost" href="../client-onboarding/Bienvenue.html" aria-label="Retour"><i data-k-icon="arrow-left"></i></a>
+          <div class="k-appbar__title">Connexion</div>
+          
+        </header>
+        <main class="k-scroll" tabindex="-1">
+          <form class="k-content" style="gap:20px" data-login-form novalidate>
+            <div class="k-stack" style="--k-gap:8px;padding-top:8px">
+              <h1 class="k-display">Entrez votre numéro</h1>
+              <p class="k-body">Nous vous envoyons un code par SMS pour vous connecter. Pas de mot de passe à retenir.</p>
+            </div>
+            <div class="k-field">
+              <label for="login-phone">Numéro de téléphone</label>
+              <div class="k-input-prefix"><span>BJ +229</span><input id="login-phone" class="k-input k-num" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="01 97 00 00 00" required aria-describedby="login-help"></div>
+              <span id="login-help" class="k-help">10 chiffres, commençant par 01.</span>
+            </div>
+            <label class="k-check"><input type="checkbox" name="terms" required><span>J’accepte les <a class="k-link" href="#" data-k-soon="Les conditions d’utilisation">conditions d’utilisation</a> et la <a class="k-link" href="#" data-k-soon="La politique de confidentialité">politique de confidentialité</a>.</span></label>
+            <p class="k-status-line k-status-line--error" data-login-status role="status"></p>
+            <div class="k-alert"><i data-k-icon="info"></i><div>Démo : saisissez n’importe quel numéro à 10 chiffres. Aucun SMS n’est envoyé.</div></div>
+          </form>
+        </main>
+        <footer class="k-actionbar" style="flex-direction:column;align-items:stretch;gap:8px">
+          <button class="k-btn k-btn--primary k-btn--lg k-btn--block" type="button" data-login-submit>Recevoir le code<i data-k-icon="arrow-right"></i></button>
+          <a class="k-btn k-btn--ghost k-btn--block" href="../web-tracking/SuiviColis.html"><i data-k-icon="search"></i>Suivre un colis sans compte</a>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Client · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

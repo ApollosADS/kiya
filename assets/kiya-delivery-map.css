@@ -1,0 +1,286 @@
+.delivery-map-overlay[hidden],
+.delivery-map-trigger[hidden] {
+  display: none;
+}
+
+.delivery-map-sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.delivery-address-field {
+  display: grid;
+  gap: 4px;
+  min-inline-size: 0;
+}
+
+.delivery-address-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.delivery-map-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 5px;
+  min-block-size: 44px;
+  padding-inline: 11px;
+  border: 1px solid #e5e7eb;
+  border-radius: 999px;
+  background: #fff;
+  color: #933100;
+  font-size: .75rem;
+  font-weight: 700;
+}
+
+.delivery-map-trigger i,
+.delivery-map-trigger svg {
+  inline-size: 14px;
+  block-size: 14px;
+}
+
+.delivery-map-trigger:hover {
+  background: #ffe9db;
+}
+
+body[data-delivery-map-open] {
+  overflow: hidden;
+}
+
+.delivery-map-overlay {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding-block-start: 22px;
+  background: rgb(24 19 17 / 58%);
+}
+
+.delivery-map-sheet {
+  display: flex;
+  flex-direction: column;
+  inline-size: 100%;
+  max-block-size: 100%;
+  overflow: hidden;
+  border-radius: 24px 24px 0 0;
+  background: #fffcfa;
+  color: #201915;
+  box-shadow: 0 -10px 42px rgb(23 14 8 / 23%);
+  animation: delivery-map-enter 200ms cubic-bezier(.22, .61, .36, 1) both;
+}
+
+@keyframes delivery-map-enter {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.delivery-map-header {
+  display: grid;
+  gap: 8px;
+  padding: 9px 16px 13px;
+  background: #fffcfa;
+}
+
+.delivery-map-handle {
+  justify-self: center;
+  inline-size: 38px;
+  block-size: 4px;
+  border-radius: 8px;
+  background: #c9c0ba;
+}
+
+.delivery-map-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.delivery-map-heading h2 {
+  margin: 0;
+  font-family: var(--heading, "Bricolage Grotesque", "Segoe UI", sans-serif);
+  font-size: 1.06rem;
+  font-weight: 760;
+  line-height: 1.2;
+}
+
+.delivery-map-close {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 44px;
+  block-size: 44px;
+  border: 1px solid #e9dad2;
+  border-radius: 12px;
+  color: #4e413a;
+  background: #fff;
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.delivery-map-header p {
+  margin: 0;
+  color: #62544b;
+  font-size: .82rem;
+  line-height: 1.45;
+}
+
+.delivery-map-body {
+  min-block-size: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 16px 16px;
+  padding-block-end: max(16px, env(safe-area-inset-bottom));
+}
+
+.delivery-map-canvas {
+  position: relative;
+  isolation: isolate;
+  block-size: 196px;
+  overflow: hidden;
+  border: 1px solid #ded6cf;
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 70% 3%, #cbdde4 0 18%, transparent 18.5%),
+    linear-gradient(168deg, #e5e8e2 0 78%, #d4e2e7 78.5%);
+}
+
+.delivery-map-canvas::before {
+  position: absolute;
+  content: 'Cotonou';
+  z-index: 1;
+  inset: 8px auto auto 9px;
+  padding: 3px 7px;
+  border: 1px solid #e1dcd4;
+  border-radius: 6px;
+  background: #fffefa;
+  color: #38494c;
+  font-size: .72rem;
+  font-weight: 750;
+}
+
+.delivery-map-streets {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(37deg, transparent 43%, #fbfaf6 43.4% 45.5%, transparent 45.9%),
+    repeating-linear-gradient(172deg, transparent 0 30px, #fffdf7 31px 35px, transparent 36px 53px),
+    repeating-linear-gradient(83deg, transparent 0 38px, #fffefa 39px 44px, transparent 45px 64px);
+  opacity: .9;
+  clip-path: polygon(0 0, 60% 0, 56% 20%, 90% 21%, 100% 5%, 100% 76%, 0 100%);
+}
+
+.delivery-map-water {
+  position: absolute;
+  inset: auto 9px 4px auto;
+  color: #476777;
+  font-size: .66rem;
+}
+
+.delivery-map-pin {
+  position: absolute;
+  inset: var(--pin-top) auto auto var(--pin-left);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 3px;
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 5px 4px;
+  transform: translate(-50%, -50%);
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #48230d;
+  font-size: .62rem;
+  font-weight: 750;
+  line-height: 1.05;
+  text-shadow: 0 1px 2px #fffaf7, 0 0 5px #fffaf7;
+  white-space: nowrap;
+}
+
+.delivery-map-pin::before {
+  content: '';
+  inline-size: 11px;
+  block-size: 11px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #ce4508;
+  box-shadow: 0 1px 2px #4d321577;
+}
+
+.delivery-map-close:hover,
+.delivery-map-pin:hover {
+  background: #fff0e6;
+}
+
+.delivery-map-pin:focus-visible,
+.delivery-map-close:focus-visible,
+.delivery-map-trigger:focus-visible,
+.delivery-map-list button:focus-visible {
+  outline: 2px solid #9b3206;
+  outline-offset: -2px;
+}
+
+.delivery-map-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.delivery-map-list button {
+  display: grid;
+  inline-size: 100%;
+  min-block-size: 52px;
+  align-content: center;
+  gap: 1px;
+  padding: 7px 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  color: #201915;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.delivery-map-list li { display: grid; min-inline-size: 0; }
+
+.delivery-map-list button:hover {
+  background: #fff7f1;
+  border-color: #cd7853;
+}
+
+.delivery-map-list strong {
+  font-size: .84rem;
+  line-height: 1.25;
+}
+
+.delivery-map-list span {
+  color: #62544b;
+  font-size: .74rem;
+  line-height: 1.25;
+}
+
+@media (min-width: 36rem) {
+  .delivery-map-overlay {
+    position: absolute;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .delivery-map-sheet {
+    animation: none;
+  }
+}

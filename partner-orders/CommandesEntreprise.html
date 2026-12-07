@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Commandes — KIYA Entreprise</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root k-device-page" data-screen="partner-orders">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+        <header class="k-appbar">
+          <span class="k-wordmark">KIYA</span>
+          <span class="k-role k-role--business">Entreprise</span>
+          <div class="k-appbar__end"><a class="k-btn k-btn--icon k-btn--ghost" href="../client-notifications/Notifications.html" aria-label="Notifications"><i data-k-icon="bell"></i></a></div>
+        </header>
+        <main class="k-scroll" tabindex="-1">
+          <div class="k-content">
+            <div class="k-grid-2"><div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="package" class="k-icon--sm"></i>Aujourd’hui</span><span class="k-kpi__value">14</span><span class="k-kpi__meta">+3 vs hier</span></div><div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="bike" class="k-icon--sm"></i>En cours</span><span class="k-kpi__value">3</span><span class="k-kpi__meta">1 en attente</span></div></div>
+            <div class="k-search"><i data-k-icon="search"></i><input class="k-input" type="search" placeholder="Référence, client, quartier…" aria-label="Rechercher une commande" data-list-search="partner-orders"></div>
+            <div class="k-chips" data-k-single role="group" aria-label="Filtrer" data-list-filter="partner-orders">
+              <button class="k-chip" type="button" aria-pressed="true" data-cat="all">Toutes <span class="k-chip__count">6</span></button>
+              <button class="k-chip" type="button" aria-pressed="false" data-cat="active">En cours <span class="k-chip__count">3</span></button>
+              <button class="k-chip" type="button" aria-pressed="false" data-cat="done">Livrées <span class="k-chip__count">2</span></button>
+              <button class="k-chip" type="button" aria-pressed="false" data-cat="issue">Incidents <span class="k-chip__count">1</span></button>
+            </div>
+            <div class="k-row k-row--between"><span class="k-group-label" style="margin:0">Aujourd’hui · 7 déc.</span><span class="k-caption" data-list-count="partner-orders"></span></div>
+            <div class="k-list" id="partner-orders">
+                <a class="k-item" href="../partner-delivery-detail/DetailLivraison.html?ref=KY-00262" data-cat="active" data-search="KY-00262 Commande #A-1184 · 2 plats Aïcha T. · Fidjrossè">
+                  <span class="k-item__icon k-item__icon--accent"><i data-k-icon="package"></i></span>
+                  <span class="k-item__body"><span class="k-item__title">Commande #A-1184 · 2 plats</span><span class="k-item__sub"><span class="k-num">KY-00262</span> · Aïcha T. · Fidjrossè · 14:20</span></span>
+                  <span class="k-stack" style="--k-gap:4px;align-items:flex-end;flex:none"><span class="k-badge k-badge--transit"><i data-k-icon="bike"></i>En route</span><span class="k-caption k-num">1 500 FCFA</span></span>
+                </a>
+                <a class="k-item" href="../partner-delivery-detail/DetailLivraison.html?ref=KY-00261" data-cat="active wait" data-search="KY-00261 Commande #A-1183 · boissons Koffi D. · Cadjèhoun">
+                  <span class="k-item__icon"><i data-k-icon="package"></i></span>
+                  <span class="k-item__body"><span class="k-item__title">Commande #A-1183 · boissons</span><span class="k-item__sub"><span class="k-num">KY-00261</span> · Koffi D. · Cadjèhoun · 14:12</span></span>
+                  <span class="k-stack" style="--k-gap:4px;align-items:flex-end;flex:none"><span class="k-badge k-badge--pending"><i data-k-icon="clock"></i>En attente</span><span class="k-caption k-num">1 000 FCFA</span></span>
+                </a>
+                <a class="k-item" href="../partner-delivery-detail/DetailLivraison.html?ref=KY-00260" data-cat="active" data-search="KY-00260 Commande #A-1182 · menu midi Sènan H. · Ganhi">
+                  <span class="k-item__icon"><i data-k-icon="package"></i></span>
+                  <span class="k-item__body"><span class="k-item__title">Commande #A-1182 · menu midi</span><span class="k-item__sub"><span class="k-num">KY-00260</span> · Sènan H. · Ganhi · 13:58</span></span>
+                  <span class="k-stack" style="--k-gap:4px;align-items:flex-end;flex:none"><span class="k-badge k-badge--accepted"><i data-k-icon="check"></i>Acceptée</span><span class="k-caption k-num">1 200 FCFA</span></span>
+                </a>
+                <a class="k-item" href="../partner-delivery-detail/DetailLivraison.html?ref=KY-00256" data-cat="done" data-search="KY-00256 Commande #A-1179 · 3 plats Mariam B. · Akpakpa">
+                  <span class="k-item__icon"><i data-k-icon="package"></i></span>
+                  <span class="k-item__body"><span class="k-item__title">Commande #A-1179 · 3 plats</span><span class="k-item__sub"><span class="k-num">KY-00256</span> · Mariam B. · Akpakpa · 12:41</span></span>
+                  <span class="k-stack" style="--k-gap:4px;align-items:flex-end;flex:none"><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Livrée</span><span class="k-caption k-num">1 800 FCFA</span></span>
+                </a>
+                <a class="k-item" href="../partner-delivery-detail/DetailLivraison.html?ref=KY-00253" data-cat="done" data-search="KY-00253 Commande #A-1176 · dessert Rodrigue M. · Haie Vive">
+                  <span class="k-item__icon"><i data-k-icon="package"></i></span>
+                  <span class="k-item__body"><span class="k-item__title">Commande #A-1176 · dessert</span><span class="k-item__sub"><span class="k-num">KY-00253</span> · Rodrigue M. · Haie Vive · 12:05</span></span>
+                  <span class="k-stack" style="--k-gap:4px;align-items:flex-end;flex:none"><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Livrée</span><span class="k-caption k-num">1 000 FCFA</span></span>
+                </a>
+                <a class="k-item" href="../partner-delivery-detail/DetailLivraison.html?ref=KY-00249" data-cat="issue" data-search="KY-00249 Commande #A-1172 · plat du jour Bio G. · Zogbo">
+                  <span class="k-item__icon"><i data-k-icon="package"></i></span>
+                  <span class="k-item__body"><span class="k-item__title">Commande #A-1172 · plat du jour</span><span class="k-item__sub"><span class="k-num">KY-00249</span> · Bio G. · Zogbo · 11:30</span></span>
+                  <span class="k-stack" style="--k-gap:4px;align-items:flex-end;flex:none"><span class="k-badge k-badge--error"><i data-k-icon="circle-x"></i>Non remis</span><span class="k-caption k-num">1 200 FCFA</span></span>
+                </a>
+            </div>
+            <div class="k-card k-card--flat" data-list-empty="partner-orders" hidden><div class="k-empty" style="padding:24px 8px"><span class="k-empty__art"><i data-k-icon="inbox"></i></span><span class="k-empty__title">Aucune commande</span><span class="k-empty__text">Aucune commande ne correspond à ce filtre.</span></div></div>
+            <button class="k-btn k-btn--block" type="button" data-toast="Export CSV simulé : aucun fichier n’est créé."><i data-k-icon="download"></i>Exporter la journée</button>
+          </div>
+        </main>
+        <nav class="k-tabbar" aria-label="Navigation entreprise">
+          <a class="k-tab" href="../partner-home/AccueilPartenaire.html"><span class="k-tab__pill"><i data-k-icon="home"></i></span>Accueil</a>
+          <a class="k-tab" href="../client-create-delivery/CreerLivraison.html?sender=partenaire"><span class="k-tab__pill"><i data-k-icon="package-plus"></i></span>Expédier</a>
+          <a class="k-tab" href="../partner-orders/CommandesEntreprise.html" aria-current="page"><span class="k-tab__pill"><i data-k-icon="clipboard-list"></i></span>Commandes</a>
+          <a class="k-tab" href="../partner-invoices/Factures.html"><span class="k-tab__pill"><i data-k-icon="receipt"></i></span>Factures</a>
+        </nav>
+        <a class="k-fab" href="../client-create-delivery/CreerLivraison.html?sender=partenaire" aria-label="Nouvelle expédition"><i data-k-icon="plus"></i></a>
+
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Entreprise · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Paiements et remboursements — KIYA Control</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root" data-screen="admin-payments">
+  <div class="k-admin">
+    <aside class="k-admin__side" aria-label="Menu KIYA Control">
+      <div class="k-admin__brand"><span class="k-wordmark">KIYA</span><span class="k-role">Control</span></div>
+      <nav class="k-admin__nav" aria-label="Navigation administration">
+        <span class="k-admin__navlabel">Pilotage</span>
+        <a href="../admin-overview/VueEnsemble.html"><i data-k-icon="layout-grid"></i>Vue d’ensemble</a>
+        <a href="../admin-dispatch/DashboardAdminDispatch.html"><i data-k-icon="map"></i>Supervision<span class="k-count" data-control-notifications hidden></span></a>
+        <a href="../admin-orders/GestionCommandes.html"><i data-k-icon="package"></i>Commandes</a>
+        <span class="k-admin__navlabel">Personnes</span>
+        <a href="../admin-couriers/GestionLivreurs.html"><i data-k-icon="bike"></i>Livreurs</a>
+        <a href="../admin-clients/GestionClients.html"><i data-k-icon="users"></i>Clients</a>
+        <a href="../admin-partners-finance/PartenairesEtFinances.html"><i data-k-icon="store"></i>Partenaires et finances</a>
+        <span class="k-admin__navlabel">Finance</span>
+        <a href="../admin-payments/PaiementsRemboursements.html" aria-current="page"><i data-k-icon="wallet"></i>Paiements</a>
+        <a href="../admin-reports/RapportsExport.html"><i data-k-icon="chart-column"></i>Rapports et export</a>
+        <span class="k-admin__navlabel">Système</span>
+        <a href="../admin-roles-audit/RolesEtAudit.html"><i data-k-icon="shield-check"></i>Rôles et audit</a>
+        <a href="../admin-settings/Parametres.html"><i data-k-icon="settings"></i>Paramètres</a>
+      </nav>
+      <div class="k-admin__user">
+        <span class="k-avatar" aria-hidden="true">AB</span>
+        <div style="min-width:0"><div class="k-label k-truncate">Adjovi Béatrice</div><div class="k-caption k-truncate">Dispatcher · chargée clientèle</div></div>
+        <a class="k-btn k-btn--icon k-btn--ghost k-btn--sm" href="../admin-login/ConnexionAdmin.html" aria-label="Se déconnecter" style="margin-left:auto"><i data-k-icon="log-out"></i></a>
+      </div>
+    </aside>
+
+    <div style="min-width:0;display:flex;flex-direction:column">
+      <header class="k-admin__top">
+        <div><h1 class="k-h2">Paiements et remboursements</h1><p class="k-caption">Transactions du lundi 7 décembre 2026</p></div>
+        <button class="k-btn" type="button" data-toast="Rapprochement Mobile Money lancé (simulation)." data-toast-type="info"><i data-k-icon="refresh-cw"></i>Rapprocher</button>
+        <div class="k-admin__actions">
+          <a class="k-btn k-btn--icon k-btn--ghost" href="../admin-orders/GestionCommandes.html" aria-label="Dossiers à traiter"><i data-k-icon="bell"></i></a>
+        </div>
+      </header>
+
+      <main id="main" class="k-admin__main" tabindex="-1">
+        <div class="k-admin__grid">
+          <div class="k-span-12 k-kpi-row"><div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="wallet" class="k-icon--sm"></i>Encaissé aujourd’hui</span><span class="k-kpi__value">268 400 FCFA</span></div><div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="smartphone" class="k-icon--sm"></i>Mobile Money</span><span class="k-kpi__value">158 400 FCFA</span><span class="k-kpi__meta">112 transactions</span></div><div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="banknote" class="k-icon--sm"></i>Espèces à reverser</span><span class="k-kpi__value">36 000 FCFA</span><span class="k-kpi__meta">3 livreurs</span></div><div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="refresh-cw" class="k-icon--sm"></i>Remboursements</span><span class="k-kpi__value">2 demandes</span><span class="k-kpi__meta">2 500 FCFA</span></div></div>
+          <div class="k-span-12 k-row k-row--between" style="flex-wrap:wrap;gap:12px">
+            <div class="k-chips" data-k-single role="group" aria-label="Filtrer" data-list-filter="payments"><button class="k-chip" type="button" aria-pressed="true" data-cat="all">Toutes</button><button class="k-chip" type="button" aria-pressed="false" data-cat="refund">Remboursements</button><button class="k-chip" type="button" aria-pressed="false" data-cat="cash">Espèces</button><button class="k-chip" type="button" aria-pressed="false" data-cat="failed">Échecs</button><button class="k-chip" type="button" aria-pressed="false" data-cat="paid">Payées</button></div>
+            <div class="k-row" style="--k-gap:10px"><span class="k-caption" data-list-count="payments"></span><div class="k-search" style="min-width:260px"><i data-k-icon="search"></i><input class="k-input" type="search" placeholder="Transaction, référence, client…" aria-label="Rechercher" data-list-search="payments"></div></div>
+          </div>
+          <div class="k-table-wrap k-span-12" tabindex="0" role="region" aria-label="Transactions">
+            <table class="k-table">
+              <thead><tr><th scope="col">Transaction</th><th scope="col">Commande</th><th scope="col">Client</th><th scope="col">Mode</th><th scope="col" class="is-num">Montant</th><th scope="col">État</th><th scope="col">Action</th></tr></thead>
+              <tbody id="payments">
+                <tr data-cat="paid" data-search="MP-8F2A KY-00262 Le Cotonois SARL MTN MoMo"><td class="k-num">MP-8F2A</td><td class="k-num">KY-00262</td><td class="k-wrap">Le Cotonois SARL</td><td>MTN MoMo</td><td class="is-num k-amount">1 500 FCFA</td><td data-state-cell><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Payé</span></td><td><span class="k-caption">—</span></td></tr>
+                <tr data-cat="cash" data-search="ES-3301 KY-00255 Mariam B. Espèces"><td class="k-num">ES-3301</td><td class="k-num">KY-00255</td><td class="k-wrap">Mariam B.</td><td>Espèces</td><td class="is-num k-amount">1 800 FCFA</td><td data-state-cell><span class="k-badge k-badge--pending"><i data-k-icon="clock"></i>À reverser</span></td><td><span class="k-caption">—</span></td></tr>
+                <tr data-cat="refund" data-search="MP-7C11 KY-00249 Bio G. Moov Money"><td class="k-num">MP-7C11</td><td class="k-num">KY-00249</td><td class="k-wrap">Bio G.</td><td>Moov Money</td><td class="is-num k-amount">1 200 FCFA</td><td data-state-cell><span class="k-badge k-badge--error"><i data-k-icon="circle-alert"></i>Remboursement demandé</span></td><td><button class="k-btn k-btn--sm" type="button" data-refund="KY-00249" data-amount="1 200 FCFA"><i data-k-icon="refresh-cw"></i>Rembourser</button></td></tr>
+                <tr data-cat="refund" data-search="MP-6D90 KY-00244 Rodrigue Mensah MTN MoMo"><td class="k-num">MP-6D90</td><td class="k-num">KY-00244</td><td class="k-wrap">Rodrigue Mensah</td><td>MTN MoMo</td><td class="is-num k-amount">1 300 FCFA</td><td data-state-cell><span class="k-badge k-badge--error"><i data-k-icon="circle-alert"></i>Remboursement demandé</span></td><td><button class="k-btn k-btn--sm" type="button" data-refund="KY-00244" data-amount="1 300 FCFA"><i data-k-icon="refresh-cw"></i>Rembourser</button></td></tr>
+                <tr data-cat="failed" data-search="MP-6A02 KY-00241 Aïcha Tossou Celtiis Cash"><td class="k-num">MP-6A02</td><td class="k-num">KY-00241</td><td class="k-wrap">Aïcha Tossou</td><td>Celtiis Cash</td><td class="is-num k-amount">1 000 FCFA</td><td data-state-cell><span class="k-badge k-badge--error"><i data-k-icon="circle-x"></i>Échec MM-402</span></td><td><span class="k-caption">—</span></td></tr>
+                <tr data-cat="paid" data-search="MP-5E77 KY-00219 Rodrigue Mensah MTN MoMo"><td class="k-num">MP-5E77</td><td class="k-num">KY-00219</td><td class="k-wrap">Rodrigue Mensah</td><td>MTN MoMo</td><td class="is-num k-amount">1 500 FCFA</td><td data-state-cell><span class="k-badge k-badge--sync"><i data-k-icon="refresh-cw"></i>Remboursé</span></td><td><span class="k-caption">—</span></td></tr>
+                <tr class="k-table__empty" data-list-empty-row hidden><td colspan="7">Aucun résultat pour ce filtre.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="k-modal" id="refund-modal" hidden role="dialog" aria-modal="true" aria-labelledby="rf-title">
+    <span class="k-modal__icon"><i data-k-icon="refresh-cw"></i></span>
+    <h2 class="k-modal__title" id="rf-title">Rembourser <span class="k-num" data-refund-ref>KY-00249</span></h2>
+    <p class="k-modal__text">Montant remboursé : <b data-refund-amount>1 200 FCFA</b>, sur le compte Mobile Money d’origine. Cette action ne peut pas être annulée.</p>
+    <div class="k-field" style="text-align:left"><label for="rf-note">Motif (obligatoire)</label><textarea id="rf-note" class="k-input" rows="3" placeholder="Ex. : colis endommagé, photo reçue du client"></textarea><span class="k-help">Visible dans le journal d’audit.</span></div>
+    <p class="k-status-line k-status-line--error" data-refund-status role="status"></p>
+    <div class="k-modal__actions"><button class="k-btn" type="button" data-k-close>Annuler</button><button class="k-btn k-btn--primary" type="button" data-refund-confirm>Confirmer le remboursement</button></div>
+  </div>
+</body>
+</html>

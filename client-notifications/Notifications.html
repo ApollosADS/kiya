@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Notifications — KIYA Client</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root k-device-page" data-screen="notifications">
+  <div class="k-device">
+    <div class="k-device__screen">
+      <div class="k-device__status" aria-hidden="true"><span data-k-clock>14:32</span><span class="k-device__sys"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 20.6 1 7.6A16.4 16.4 0 0 1 12 3.4c4.2 0 8 1.6 11 4.2z"/></svg><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.5 21.5h-19l19-19z"/></svg><span class="k-battery"><span style="--k-lvl:.92"></span></span><span>92 %</span></span></div>
+      <div class="k-app">
+        <header class="k-appbar">
+          <a class="k-btn k-btn--icon k-btn--ghost" href="../client-home/AccueilClient.html" aria-label="Retour"><i data-k-icon="arrow-left"></i></a>
+          <div class="k-appbar__title">Notifications<span class="k-appbar__sub"><span data-notif-count>2 non lues</span></span></div>
+          <div class="k-appbar__end"><button class="k-btn k-btn--sm k-btn--ghost" type="button" data-notif-read>Tout lire</button></div>
+        </header>
+        <main class="k-scroll" tabindex="-1">
+          <div class="k-content">
+            <span class="k-group-label">Aujourd’hui</span>
+            <div class="k-list" data-notif-list>
+              <a class="k-item is-unread" href="../client-live-tracking/SuiviEnDirect.html?ref=KY-00258"><span class="k-item__icon k-item__icon--accent"><i data-k-icon="bike"></i></span><span class="k-item__body"><span class="k-item__title">Moussa est en route</span><span class="k-item__sub">KY-00258 · arrivée estimée dans 12 min</span></span><span class="k-item__meta">14:28</span></a>
+              <a class="k-item is-unread" href="../client-live-tracking/SuiviEnDirect.html?ref=KY-00258"><span class="k-item__icon"><i data-k-icon="package-check"></i></span><span class="k-item__body"><span class="k-item__title">Colis récupéré</span><span class="k-item__sub">KY-00258 · le livreur a scanné le QR de retrait</span></span><span class="k-item__meta">14:21</span></a>
+              <a class="k-item" href="../client-order-detail/DetailCommande.html?ref=KY-00258"><span class="k-item__icon"><i data-k-icon="circle-check"></i></span><span class="k-item__body"><span class="k-item__title">Paiement reçu</span><span class="k-item__sub">1 500 FCFA · MTN MoMo</span></span><span class="k-item__meta">14:15</span></a>
+            </div>
+            <span class="k-group-label">Hier</span>
+            <div class="k-list">
+              <a class="k-item" href="../client-rating/NoterLivreur.html"><span class="k-item__icon"><i data-k-icon="star"></i></span><span class="k-item__body"><span class="k-item__title">Notez votre livraison</span><span class="k-item__sub">KY-00231 · Moussa Kora</span></span><span class="k-item__meta">19:50</span></a>
+              <a class="k-item" href="../client-order-detail/DetailCommande.html?ref=KY-00231"><span class="k-item__icon"><i data-k-icon="circle-check"></i></span><span class="k-item__body"><span class="k-item__title">Livraison terminée</span><span class="k-item__sub">KY-00231 · remise confirmée par QR</span></span><span class="k-item__meta">19:42</span></a>
+            </div>
+            <span class="k-group-label">Cette semaine</span>
+            <div class="k-list">
+              <a class="k-item" href="../client-create-delivery/CreerLivraison.html"><span class="k-item__icon"><i data-k-icon="tag"></i></span><span class="k-item__body"><span class="k-item__title">Express à prix standard</span><span class="k-item__sub">Ce week-end à Cotonou · offre fictive</span></span><span class="k-item__meta">Lun.</span></a>
+              <a class="k-item" href="../client-profile/ProfilEtAide.html"><span class="k-item__icon"><i data-k-icon="shield-check"></i></span><span class="k-item__body"><span class="k-item__title">Nouvel appareil connecté</span><span class="k-item__sub">Android · Cotonou. Ce n’est pas vous ? Contactez le support.</span></span><span class="k-item__meta">Lun.</span></a>
+            </div>
+          </div>
+        </main>
+        <nav class="k-tabbar" aria-label="Navigation principale">
+          <a class="k-tab" href="../client-home/AccueilClient.html" aria-current="page"><span class="k-tab__pill"><i data-k-icon="home"></i></span>Accueil</a>
+          <a class="k-tab" href="../client-create-delivery/CreerLivraison.html"><span class="k-tab__pill"><i data-k-icon="package-plus"></i></span>Envoyer</a>
+          <a class="k-tab" href="../client-history/Historique.html"><span class="k-tab__pill"><i data-k-icon="history"></i></span>Commandes</a>
+          <a class="k-tab" href="../client-profile/ProfilEtAide.html"><span class="k-tab__pill"><i data-k-icon="user"></i></span>Profil</a>
+        </nav>
+
+      </div>
+    </div>
+  </div>
+  <p class="k-device-note">KIYA Client · maquette, données fictives · <a href="../index.html">Retour au portail</a></p>
+</body>
+</html>

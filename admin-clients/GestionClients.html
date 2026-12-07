@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFFFFF">
+  <title>Clients — KIYA Control</title>
+  <link rel="stylesheet" href="../assets/kiya-ds.css">
+  <script src="../assets/kiya-ds.js" defer></script>
+  <script src="../assets/kiya-app.js" defer></script>
+  <script src="../assets/kiya-app-screens.js" defer></script>
+</head>
+<body class="k-root" data-screen="admin-clients">
+  <div class="k-admin">
+    <aside class="k-admin__side" aria-label="Menu KIYA Control">
+      <div class="k-admin__brand"><span class="k-wordmark">KIYA</span><span class="k-role">Control</span></div>
+      <nav class="k-admin__nav" aria-label="Navigation administration">
+        <span class="k-admin__navlabel">Pilotage</span>
+        <a href="../admin-overview/VueEnsemble.html"><i data-k-icon="layout-grid"></i>Vue d’ensemble</a>
+        <a href="../admin-dispatch/DashboardAdminDispatch.html"><i data-k-icon="map"></i>Supervision<span class="k-count" data-control-notifications hidden></span></a>
+        <a href="../admin-orders/GestionCommandes.html"><i data-k-icon="package"></i>Commandes</a>
+        <span class="k-admin__navlabel">Personnes</span>
+        <a href="../admin-couriers/GestionLivreurs.html"><i data-k-icon="bike"></i>Livreurs</a>
+        <a href="../admin-clients/GestionClients.html" aria-current="page"><i data-k-icon="users"></i>Clients</a>
+        <a href="../admin-partners-finance/PartenairesEtFinances.html"><i data-k-icon="store"></i>Partenaires et finances</a>
+        <span class="k-admin__navlabel">Finance</span>
+        <a href="../admin-payments/PaiementsRemboursements.html"><i data-k-icon="wallet"></i>Paiements</a>
+        <a href="../admin-reports/RapportsExport.html"><i data-k-icon="chart-column"></i>Rapports et export</a>
+        <span class="k-admin__navlabel">Système</span>
+        <a href="../admin-roles-audit/RolesEtAudit.html"><i data-k-icon="shield-check"></i>Rôles et audit</a>
+        <a href="../admin-settings/Parametres.html"><i data-k-icon="settings"></i>Paramètres</a>
+      </nav>
+      <div class="k-admin__user">
+        <span class="k-avatar" aria-hidden="true">AB</span>
+        <div style="min-width:0"><div class="k-label k-truncate">Adjovi Béatrice</div><div class="k-caption k-truncate">Dispatcher · chargée clientèle</div></div>
+        <a class="k-btn k-btn--icon k-btn--ghost k-btn--sm" href="../admin-login/ConnexionAdmin.html" aria-label="Se déconnecter" style="margin-left:auto"><i data-k-icon="log-out"></i></a>
+      </div>
+    </aside>
+
+    <div style="min-width:0;display:flex;flex-direction:column">
+      <header class="k-admin__top">
+        <div><h1 class="k-h2">Clients</h1><p class="k-caption">Particuliers et entreprises</p></div>
+        <button class="k-btn" type="button" data-toast="Export CSV simulé : aucun fichier n’est créé."><i data-k-icon="download"></i>Exporter</button>
+        <div class="k-admin__actions">
+          <a class="k-btn k-btn--icon k-btn--ghost" href="../admin-orders/GestionCommandes.html" aria-label="Dossiers à traiter"><i data-k-icon="bell"></i></a>
+        </div>
+      </header>
+
+      <main id="main" class="k-admin__main" tabindex="-1">
+        <div class="k-admin__grid">
+          <div class="k-span-12 k-kpi-row"><div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="users" class="k-icon--sm"></i>Clients</span><span class="k-kpi__value">2 846</span><span class="k-kpi__meta">+64 ce mois-ci</span></div><div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="store" class="k-icon--sm"></i>Entreprises</span><span class="k-kpi__value">118</span><span class="k-kpi__meta">2 à valider</span></div><div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="package" class="k-icon--sm"></i>Commandes / client</span><span class="k-kpi__value">3,4</span><span class="k-kpi__meta">sur 30 jours</span></div><div class="k-kpi"><span class="k-kpi__label"><i data-k-icon="star" class="k-icon--sm"></i>Satisfaction</span><span class="k-kpi__value">4,7 / 5</span></div></div>
+          <div class="k-span-12 k-row k-row--between" style="flex-wrap:wrap;gap:12px">
+            <div class="k-chips" data-k-single role="group" aria-label="Filtrer" data-list-filter="clients"><button class="k-chip" type="button" aria-pressed="true" data-cat="all">Tous</button><button class="k-chip" type="button" aria-pressed="false" data-cat="person">Particuliers</button><button class="k-chip" type="button" aria-pressed="false" data-cat="business">Entreprises</button><button class="k-chip" type="button" aria-pressed="false" data-cat="pending">À valider</button></div>
+            <div class="k-row" style="--k-gap:10px"><span class="k-caption" data-list-count="clients"></span><div class="k-search" style="min-width:260px"><i data-k-icon="search"></i><input class="k-input" type="search" placeholder="Nom ou téléphone…" aria-label="Rechercher" data-list-search="clients"></div></div>
+          </div>
+          <div class="k-table-wrap k-span-8" tabindex="0" role="region" aria-label="Liste des clients">
+            <table class="k-table">
+              <thead><tr><th scope="col">Client</th><th scope="col">Type</th><th scope="col">Téléphone</th><th scope="col" class="is-num">Commandes</th><th scope="col" class="is-num">Total</th><th scope="col">État</th></tr></thead>
+              <tbody id="clients">
+                <tr data-cat="person" data-search="Rodrigue Mensah 01 97 00 00 00"><td><button class="k-table__btn" type="button" data-detail="{&quot;name&quot;: &quot;Rodrigue Mensah&quot;, &quot;phone&quot;: &quot;+229 01 97 00 00 00&quot;, &quot;type&quot;: &quot;Particulier&quot;, &quot;orders&quot;: &quot;12 commandes&quot;, &quot;spent&quot;: &quot;15 400 FCFA&quot;, &quot;state&quot;: &quot;Actif&quot;}">Rodrigue Mensah</button></td><td>Particulier</td><td class="k-num">01 97 00 00 00</td><td class="is-num">12</td><td class="is-num k-amount">15 400 FCFA</td><td><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Actif</span></td></tr>
+                <tr data-cat="business" data-search="Le Cotonois SARL 01 66 00 12 34"><td><button class="k-table__btn" type="button" data-detail="{&quot;name&quot;: &quot;Le Cotonois SARL&quot;, &quot;phone&quot;: &quot;+229 01 66 00 12 34&quot;, &quot;type&quot;: &quot;Entreprise&quot;, &quot;orders&quot;: &quot;312 commandes&quot;, &quot;spent&quot;: &quot;438 000 FCFA&quot;, &quot;state&quot;: &quot;Facture en retard&quot;}">Le Cotonois SARL</button></td><td>Entreprise</td><td class="k-num">01 66 00 12 34</td><td class="is-num">312</td><td class="is-num k-amount">438 000 FCFA</td><td><span class="k-badge k-badge--error"><i data-k-icon="circle-alert"></i>Facture en retard</span></td></tr>
+                <tr data-cat="business" data-search="Pharmacie Camp Guézo 01 21 30 12 00"><td><button class="k-table__btn" type="button" data-detail="{&quot;name&quot;: &quot;Pharmacie Camp Guézo&quot;, &quot;phone&quot;: &quot;+229 01 21 30 12 00&quot;, &quot;type&quot;: &quot;Entreprise&quot;, &quot;orders&quot;: &quot;96 commandes&quot;, &quot;spent&quot;: &quot;112 800 FCFA&quot;, &quot;state&quot;: &quot;Actif&quot;}">Pharmacie Camp Guézo</button></td><td>Entreprise</td><td class="k-num">01 21 30 12 00</td><td class="is-num">96</td><td class="is-num k-amount">112 800 FCFA</td><td><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Actif</span></td></tr>
+                <tr data-cat="person" data-search="Aïcha Tossou 01 95 41 07 22"><td><button class="k-table__btn" type="button" data-detail="{&quot;name&quot;: &quot;Aïcha Tossou&quot;, &quot;phone&quot;: &quot;+229 01 95 41 07 22&quot;, &quot;type&quot;: &quot;Particulier&quot;, &quot;orders&quot;: &quot;4 commandes&quot;, &quot;spent&quot;: &quot;5 000 FCFA&quot;, &quot;state&quot;: &quot;Actif&quot;}">Aïcha Tossou</button></td><td>Particulier</td><td class="k-num">01 95 41 07 22</td><td class="is-num">4</td><td class="is-num k-amount">5 000 FCFA</td><td><span class="k-badge k-badge--done"><i data-k-icon="circle-check"></i>Actif</span></td></tr>
+                <tr data-cat="business pending" data-search="Boutique Mode Akpakpa 01 64 88 19 05"><td><button class="k-table__btn" type="button" data-detail="{&quot;name&quot;: &quot;Boutique Mode Akpakpa&quot;, &quot;phone&quot;: &quot;+229 01 64 88 19 05&quot;, &quot;type&quot;: &quot;Entreprise&quot;, &quot;orders&quot;: &quot;0 commandes&quot;, &quot;spent&quot;: &quot;0 FCFA&quot;, &quot;state&quot;: &quot;À valider&quot;}">Boutique Mode Akpakpa</button></td><td>Entreprise</td><td class="k-num">01 64 88 19 05</td><td class="is-num">0</td><td class="is-num k-amount">0 FCFA</td><td><span class="k-badge k-badge--pending"><i data-k-icon="clock"></i>À valider</span></td></tr>
+                <tr data-cat="person" data-search="Kevin Dossa 01 93 12 55 70"><td><button class="k-table__btn" type="button" data-detail="{&quot;name&quot;: &quot;Kevin Dossa&quot;, &quot;phone&quot;: &quot;+229 01 93 12 55 70&quot;, &quot;type&quot;: &quot;Particulier&quot;, &quot;orders&quot;: &quot;2 commandes&quot;, &quot;spent&quot;: &quot;1 500 FCFA&quot;, &quot;state&quot;: &quot;Bloqué&quot;}">Kevin Dossa</button></td><td>Particulier</td><td class="k-num">01 93 12 55 70</td><td class="is-num">2</td><td class="is-num k-amount">1 500 FCFA</td><td><span class="k-badge k-badge--offline"><i data-k-icon="lock"></i>Bloqué</span></td></tr>
+                <tr class="k-table__empty" data-list-empty-row hidden><td colspan="6">Aucun résultat pour ce filtre.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="k-span-4 k-sticky">
+            <div class="k-card k-card--flat" data-detail-empty><div class="k-empty" style="padding:32px 12px"><span class="k-empty__art"><i data-k-icon="users"></i></span><span class="k-empty__title">Aucun client sélectionné</span><span class="k-empty__text">Choisissez un client pour voir son compte.</span></div></div>
+            <article class="k-card k-stack" style="--k-gap:14px" id="detail-panel" hidden aria-live="polite">
+              <div class="k-row" style="--k-gap:12px"><span class="k-avatar k-avatar--lg" data-d-avatar>RM</span><div><h2 class="k-h3" data-d="name"></h2><p class="k-caption" data-d="type"></p></div></div>
+              <dl class="k-dl"><div><dt>Téléphone</dt><dd class="k-num" data-d="phone"></dd></div><div><dt>État</dt><dd data-d="state"></dd></div><div><dt>Commandes</dt><dd data-d="orders"></dd></div><div><dt>Total dépensé</dt><dd data-d="spent"></dd></div></dl>
+              <div class="k-btn-group"><a class="k-btn k-btn--sm" href="../admin-orders/GestionCommandes.html"><i data-k-icon="package"></i>Commandes</a><a class="k-btn k-btn--sm" href="../admin-payments/PaiementsRemboursements.html"><i data-k-icon="wallet"></i>Paiements</a></div>
+              <button class="k-btn k-btn--ghost k-btn--sm" type="button" data-toast="Note interne ajoutée au dossier client."><i data-k-icon="message-circle"></i>Ajouter une note interne</button>
+            </article>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+</body>
+</html>
